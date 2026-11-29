@@ -14,7 +14,7 @@
 <script src="./engine.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F6F3EC;
@@ -29,7 +29,7 @@
 html,body{margin:0;padding:0}
 body{
   background:var(--paper);color:var(--ink);
-  font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  font-family:"M PLUS Rounded 1c","Hiragino Sans","Noto Sans JP",sans-serif;
   font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
   padding-bottom:calc(64px + env(safe-area-inset-bottom));
 }
@@ -393,7 +393,7 @@ details.rules .note{color:var(--sub);font-size:.8rem}
 .rec-list{margin:0 0 1.2rem}
 .rec-list h2{font-size:1rem;margin:0 0 .3rem;letter-spacing:.06em}
 .rec-slot{font-size:.76rem;color:var(--sub);margin:.6rem 0 .1rem;letter-spacing:.1em}
-.rec{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.5rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--rule)}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.5rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--rule)}
 .rec .rn{font-weight:700;line-height:1.35;word-break:break-word}
 .rec .rn small{display:block;font-weight:400;font-size:.76rem;color:var(--sub)}
 .rec .q{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--rule);background:#fff;font-size:1.1rem;cursor:pointer;color:var(--sub)}
@@ -547,7 +547,29 @@ body.anim-off *{animation:none!important;transition:none!important}
 body{line-height:1.65}
 .head h1{letter-spacing:.12em}
 nav.tabs button[aria-selected="true"]{box-shadow:inset 0 3px 0 var(--shu)}
-</style>
+
+/* 時間帯の絵・砂時計・⋯(r127) */
+.tz2{flex:0 0 auto;width:1.45rem;height:1.45rem;border-radius:50%;display:inline-grid;place-items:center}.tz2 svg{width:14px;height:14px}
+.tz2.am{background:#FBF1DD;color:#B57B14}.tz2.pm{background:#E6F0F8;color:#3E7AAE}.tz2.all{background:#EEF0E6;color:#6F7A4A}.tz2.ev{background:#E8EAF4;color:#4A5590}.tz2.etc{background:#F1EEE7;color:#9A9184}
+.tz2.big{width:1.75rem;height:1.75rem;background:#fff}.tz2.big svg{width:16px;height:16px}
+.hg2{display:inline-grid;place-items:center;vertical-align:-.2rem;margin-left:.3rem}.hg2 svg{width:16px;height:16px}.hg2.one{color:#D2453A}.hg2.two{color:#E0A13A}
+.zh2{display:flex;align-items:center;gap:.5rem;margin:0 0 .35rem}
+.zfill{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.9);overflow:hidden}.zfill i{display:block;height:100%;border-radius:999px;background:#B9AE98}.zfill.over i{background:var(--reach,#B5432F)}
+.zfill.gap{background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 6px,transparent 6px 10px)}
+.zrng{font-size:.7rem;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tmore2{flex:0 0 auto;align-self:flex-start;margin-top:.3rem!important;border:none;background:none;width:2rem;height:2rem;border-radius:8px;color:#9A9184;display:grid;place-items:center;cursor:pointer;margin-left:.15rem}
+.tmore2 svg{width:16px;height:16px}.tmore2[aria-expanded="true"]{background:var(--ink);color:#fff}
+.tpick{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin:.35rem 0 .2rem}
+.tp{display:flex;flex-direction:column;align-items:center;gap:.15rem;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:.3rem .1rem .25rem;font:inherit;font-size:.64rem;cursor:pointer;color:var(--ink);white-space:nowrap}
+.tp i{width:1.35rem;height:1.35rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal}.tp i svg{width:11px;height:11px}
+.tp.ok i{background:#3D8A5A}.tp.no i{background:#B5432F}.tp.na i{background:#2E3A5C}.tp.rec i{background:#fff;border:1.5px solid #C9C0B0;color:var(--sub)}
+.rec .rmore{border:none;background:none;width:2rem;height:2rem;border-radius:8px;color:#9A9184;display:grid;place-items:center;padding:0}.rec .rmore svg{width:16px;height:16px}
+.rec-grp+.rec-grp{margin-top:.5rem}
+details.ck-bulk2{margin:.1rem 0 .5rem}details.ck-bulk2>summary{display:inline-block;list-style:none;cursor:pointer;border:1px solid var(--rule);background:#fff;border-radius:999px;padding:.05rem .75rem;font-size:.78rem;color:var(--sub)}
+details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .ck-bulk{margin-top:.4rem}
+/* 記録の板:下から出す */
+#ck-detail:not(:empty){position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.14);padding:.6rem 1rem calc(1rem + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+#sheet-dim{position:fixed;inset:0;z-index:59;background:rgba(38,34,30,.28)}#sheet-dim[hidden]{display:none}</style>
 </head>
 <body>
 <div class="wrap">
@@ -812,7 +834,7 @@ nav.tabs button[aria-selected="true"]{box-shadow:inset 0 3px 0 var(--shu)}
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-11-12 r126";
+const APP_VERSION = "2026-11-29 r127";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -842,6 +864,16 @@ const CHECK_SLOTS = ["朝", "昼", "一日中", "夜"];
 const SLOT_ORDER = ["朝", "昼", "夜", "一日中"];
 const CHECK_OPTS = ["完了", "進行中", "不実行", "今日は該当しない"];      // 不完全な完了・超過完了は、量か%(実行率)で表す
 const LIVE = ["新規", "進行中", "定着", "熟達", "実験", "随時", "要再設定"];
+/* 絵:時間帯(朝=日の出、昼=太陽、一日中=時計、夜=月)、砂時計(黄=明日リーチ、赤=今日で要再設定)、⋯ */
+const RM_IC = { am: '<path d="M4 17h16"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 5v3M5.6 9.6l1.8 1.4M18.4 9.6l-1.8 1.4"/>', pm: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  all: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', ev: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>', etc: '<circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/>',
+  hour: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>', hour1: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/><path d="M9.5 19.5h5l-2.5-3z" fill="currentColor"/>',
+  dots: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M7 7l10 10M17 7L7 17"/>', z: '<path d="M8 8h8l-8 8h8"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>' };
+const rmIc = (k, w) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2.2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + RM_IC[k] + "</svg>";
+const SLOT_IC = { "朝": "am", "昼": "pm", "一日中": "all", "夜": "ev" };
+const slotIc = slot => '<span class="tz2 ' + (SLOT_IC[slot] || "etc") + '" title="' + esc(slot || "その他") + '">' + rmIc(SLOT_IC[slot] || "etc", 2) + "</span>";
+// 砂時計:1=今日やらないと要再設定に落ちる(赤)、2=今日やらないと明日リーチ(黄)
+const hgHtml = n => !n ? "" : '<span class="hg2 ' + (n === 1 ? "one" : "two") + '" title="' + (n === 1 ? "今日やらないと要再設定に落ちる" : "今日やらないと明日リーチ") + '">' + rmIc(n === 1 ? "hour1" : "hour", 2) + "</span>";
 const PLAN_STATUS_PATH = "roadmap/plan_status.json";
 const ZOOMS = { "週": 30, "月": 9, "四半期": 3.2, "年": 1.3 };      // 1日あたりの幅(px)
 const LANE_COLORS = ["#2F5DA8","#3D8A5A","#B07D2A","#7A4FA0","#2C8C99","#A0485F","#5A5FA8","#4F7A2F","#8A6A2F","#2F6F7A"];
@@ -2060,11 +2092,10 @@ function renderToday(){
     const nowHere = real && b.start <= nowMin && nowMin < b.end;
     if (!b.items.length && !(nowHere && !b.gap)) continue;
     const zc = b.gap ? "gap" : ({ "朝": "z-asa", "昼": "z-hiru", "夜": "z-yoru" }[b.name] || "z-etc");
-    html += '<div class="block zone ' + zc + '"><div class="block-head"><h2>' + (b.gap ? "空き時間" : esc(b.name)) + '</h2>' +
-            '<span class="span">' + fmt(b.start) + "–" + fmt(b.end) + (b.gap ? "" : "　" +
-            (b.overflow > 0 ? '<span class="over">' + dur(b.used) + " / " + dur(b.end - b.start) + "</span>"
-                            : dur(b.used) + " / " + dur(b.end - b.start))) +
-            "</span></div>";
+    const zk = b.gap ? "all" : (SLOT_IC[b.name] || "all"), zf = b.gap ? 0 : Math.min(100, (b.used || 0) / Math.max(1, b.end - b.start) * 100);
+    html += '<div class="block zone ' + zc + '"><div class="zh2" title="' + esc((b.gap ? "空き時間" : b.name) + " " + (b.gap ? "" : dur(b.used) + " / " + dur(b.end - b.start))) + '"><span class="tz2 big ' + zk + '">' + rmIc(zk, 2) + "</span>" +
+            (b.gap ? '<span class="zfill gap"></span>' : '<span class="zfill' + (b.overflow > 0 ? " over" : "") + '"><i style="width:' + zf.toFixed(1) + '%"></i></span>') +
+            '<span class="zrng">' + fmt(b.start) + "–" + fmt(b.end) + "</span></div>";
     if (!b.items.length && nowHere) html += '<div class="now-line"><span>いま ' + fmt(nowMin) + "</span></div>";
     let nowShown = false;
     for (const it of b.items) {
@@ -2176,7 +2207,7 @@ function stopHtml(it, time, places){
   } else {
     meta.push("<span>" + dur(c.min) + "</span>");
     if (c.mode) meta.push("<span>" + esc(c.mode) + "</span>");
-    if (it.task.reach) meta.push('<span class="reach">今日やらないと要再設定に落ちる</span>'); else if (it.task.preReach) meta.push('<span class="prereach">今日やらないと明日リーチ</span>');
+
     const tk = taskByName(it.task.name), pos = cyclePos(tk);
     if (pos) meta.push('<button type="button" class="cyc-pos" data-tjopen="' + esc(tk.def.id) + '" aria-label="サイクルの現在地と今日の手順">' + cycleChipHtml(pos) + "</button>");
     if (!c.configured) meta.push('<span class="unset">未設定</span>');
@@ -2198,9 +2229,12 @@ function stopHtml(it, time, places){
   return pre + '<div class="stop' + (done ? " done" : "") + '" style="--c:' + color + '">' +
     '<span class="t">' + esc(done ? "済" : time) + '</span><span class="line"></span>' +
     '<div class="body"><div class="row-in"><div class="txt">' +
-    '<div class="name">' + (done ? nameHtml(it.task.name) : tjNameHtml(taskByName(it.task.name), it.task.name)) + '</div><div class="meta">' + meta.join("") + "</div>" + nag +
+    '<div class="name">' + (done ? nameHtml(it.task.name) : tjNameHtml(taskByName(it.task.name), it.task.name) + hgHtml(it.task.reach ? 1 : it.task.preReach ? 2 : 0)) + '</div><div class="meta">' + meta.join("") + "</div>" + nag +
     '</div>' + (() => { const gt = done && taskByName(it.task.name), gm = gt && growMark(gt.status); return '<button type="button" class="tick' + (done ? " on" : "") + (gm ? " " + gm[0] : "") + '" ' + act + ">" + (done ? (gm ? gm[1] : "✓") : "○") + "</button>"; })() +
-    "</div></div></div>";
+    (() => { const tk = taskByName(it.task.name); return tk && tk.row ? '<button type="button" class="tmore2" data-tmenu="' + esc(it.task.name) + '" aria-expanded="' + (state.tmenu === it.task.name) + '" aria-label="付け方を選ぶ">' + rmIc("dots") + "</button>" : ""; })() +
+    "</div>" + (() => { const tk = taskByName(it.task.name); if (!tk || !tk.row || state.tmenu !== it.task.name) return "";
+      return '<div class="tpick">' + [["完了", "完了", "ok", "check"], ["不実行", "不実行", "no", "x"], ["今日は該当しない", "該当しない", "na", "z"]].map(([v, l, k, icn]) => '<button type="button" class="tp ' + k + '" data-tset="' + esc(v) + '" data-tid="' + esc(tk.def.id) + '"><i>' + rmIc(icn, 3) + "</i>" + l + "</button>").join("") +
+        '<button type="button" class="tp rec" data-record="' + esc(tk.def.id) + '"><i>' + rmIc("pen", 2.4) + "</i>記録</button></div>"; })() + "</div></div>";
 }
 
 
@@ -3608,30 +3642,31 @@ function renderTodayRecords(list){
   let html = '<div class="rec-list"><h2>' + (yday ? "昨日(" + day.slice(5).replace("-", "/") + ")の記録" : "今日の記録") + '　<span style="font-size:.8rem;color:var(--sub);font-weight:400">' +
              fin.length + " / " + (today.length - naN) + (naN ? "(該当しない " + naN + ")" : "") + (filtering ? "　絞り込み " + open.length + "件" : "") + "</span></h2>" +
              (yday ? '<p class="notice" style="font-size:.84rem">昨日の記録を直しています。直すと、今日の累計・連続・状況もすぐに数え直されます。国力には明日の朝の計算から入ります。</p>' : "") +
-             (open.length > 1 ? '<div class="ck-bulk"><span>' + (filtering ? "絞り込んだ " : "表示中の ") + "<b>" + open.length + "</b>件をまとめて</span>" +
-               [["完了", "完了"], ["不実行", "不実行"], ["今日は該当しない", "該当しない"], ["", "付けていない状態に戻す"]].map(([v, l]) => '<button type="button" class="btn ghost sm" data-ck-bulk="' + esc(v) + '">' + l + "</button>").join("") + "</div>" : "");
+             (open.length > 1 ? '<details class="ck-bulk2"><summary>まとめて ▾</summary><div class="ck-bulk"><span>' + (filtering ? "絞り込んだ " : "表示中の ") + "<b>" + open.length + "</b>件をまとめて</span>" +
+               [["完了", "完了"], ["不実行", "不実行"], ["今日は該当しない", "該当しない"], ["", "付けていない状態に戻す"]].map(([v, l]) => '<button type="button" class="btn ghost sm" data-ck-bulk="' + esc(v) + '">' + l + "</button>").join("") + "</div></details>" : "");
   const recRow = t => {
     const done = isDone(t), miss = t.check === "不実行", na = isNA(t), od = isOd(t);
-    const sub = [t.check || "未着手"];
+    const sub = [t.check && t.check !== "未着手" ? t.check : ""];
     if (mode !== "slot") sub.push(t.def.slot || "");
-    if (isReach(t)) sub.push("今日やらないと要再設定に落ちる"); else if (isPreReach(t)) sub.push("今日やらないと明日リーチ");
+
     if (mode === "settle") sub.push(t.status + " 連続" + t.streak);
     if (isCompletion(t)) sub.push("進捗 " + Math.round(t.progress || 0) + "%");
     { const rc = (t.row && t.row.rec) || {}; if (t.row && t.row.ratio != null && (rc.did != null && rc.did !== "" || rc.ratio != null && rc.ratio !== "")) sub.push("実行率 " + Math.round(t.row.ratio * 1000) / 10 + "%"); }
     const pos = yday ? null : cyclePos(t);
     if (t.row && t.row.prevBooking) sub.push("予約:" + t.row.prevBooking);
-    return '<div class="rec' + (na ? " na" : "") + '" data-recrow="' + esc(t.def.id) + '"><div class="rn">' + (yday ? nameHtml(t.def.name) : tjNameHtml(t, t.def.name)) + "<small>" + esc(sub.filter(Boolean).join("　")) + "</small>" +
+    const subT = sub.filter(Boolean).join("　");
+    return '<div class="rec' + (na ? " na" : "") + '" data-recrow="' + esc(t.def.id) + '">' + slotIc(t.def.slot) + '<div class="rn">' + (yday ? nameHtml(t.def.name) : tjNameHtml(t, t.def.name)) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) + (subT ? "<small>" + esc(subT) + "</small>" : "") +
       (pos ? '<button type="button" class="cyc-pos" data-tjopen="' + esc(t.def.id) + '" aria-label="サイクルの現在地と今日の手順">' + cycleChipHtml(pos) + "</button>" : "") + "</div>" +
       '<button type="button" class="q' + (done ? " on" : miss ? " ng" : na ? " na" : "") + (od && !done && !miss ? " od" : "") + (done && growMark(t.status) ? " " + growMark(t.status)[0] : "") + '" data-quick="' + esc(t.def.id) +
       '" aria-label="' + esc(t.def.name) + (od && !done && !miss ? "(随時・眠っている)" : "") + (done ? "を今日は該当しないにする" : na ? "を未実行にする" : miss ? "の記録を消す" : "を完了にする") + '">' + (done ? (growMark(t.status) ? growMark(t.status)[1] : "✓") : miss ? "✕" : od ? '<span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>' : na ? "―" : "○") + "</button>" +
-      '<button type="button" class="more" data-record="' + esc(t.def.id) + '">記録</button></div>';
+      '<button type="button" class="more rmore" data-record="' + esc(t.def.id) + '" aria-label="記録">' + rmIc("dots") + "</button></div>";
   };
   const byName = (a, b) => a.def.name.localeCompare(b.def.name, "ja");
   if (mode === "slot") {
     for (const slot of CHECK_SLOTS.concat(["その他"])) {
       const arr = open.filter(t => (CHECK_SLOTS.includes(t.def.slot) ? t.def.slot : "その他") === slot).sort(byName);
       if (!arr.length) continue;
-      html += '<div class="rec-slot">' + slot + "</div>" + tgRows(arr, t => t.def.name, t => recRow(t), { done: isDone, showNext: true, scope: "ck" });
+      html += '<div class="rec-grp">' + tgRows(arr, t => t.def.name, t => recRow(t), { done: isDone, showNext: true, scope: "ck" }) + "</div>";
     }
   } else {
     const score = mode === "prio" ? prioScore : settleScore;
@@ -3703,6 +3738,10 @@ function taskRowHtml(t){
 function renderRecordSheet(){
   const box = document.getElementById("ck-detail");
   if (!box) return;
+  if (box.parentNode !== document.body) document.body.appendChild(box);
+  let dim = document.getElementById("sheet-dim");
+  if (!dim) { dim = document.createElement("div"); dim.id = "sheet-dim"; dim.addEventListener("click", () => { state.recordOpen = null; renderRecordSheet(); }); document.body.appendChild(dim); }
+  dim.hidden = !state.recordOpen;
   const t0 = state.recordOpen && taskStates().find(x => x.def.id === state.recordOpen);
   const t = t0 && dayView(t0, checkDay());
   if (!t || !t.row) { box.innerHTML = ""; return; }
@@ -4849,6 +4888,14 @@ function bind(){
   };
   document.getElementById("notices").addEventListener("click", replanBox);
   document.getElementById("plan").addEventListener("click", e => {
+    // 今日から付ける:⋯ で開き、完了・不実行・該当しない・記録
+    const tm = e.target.closest("[data-tmenu]"); if (tm) { state.tmenu = state.tmenu === tm.dataset.tmenu ? null : tm.dataset.tmenu; renderToday(); return; }
+    const ts = e.target.closest("[data-tset]");
+    if (ts) { const id = ts.dataset.tid, v = ts.dataset.tset, day = taskDay(), t0 = taskStates().find(x => x.def.id === id); if (!t0) return;
+      const before = (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || {}).check || null; state.tmenu = null;
+      commitAppLog(day, () => setAppRecord(day, id, { check: v }));
+      showToast("「" + t0.def.name + "」を" + (v === "今日は該当しない" ? "該当しない" : v) + "にしました", () => commitAppLog(day, () => setAppRecord(day, id, { check: before }))); return; }
+    const rc = e.target.closest("[data-record]"); if (rc) { state.tmenu = null; state.recordOpen = rc.dataset.record; renderRecordSheet(); renderToday(); return; }
     if (replanBox(e)) return;
     const tjb = e.target.closest("[data-tjopen]"); if (tjb) { openTejun(tjb.dataset.tjopen); return; }
     const scs = e.target.closest("[data-sc-scout], [data-sc-came]");
@@ -5129,8 +5176,6 @@ function bind(){
     if (r) {
       state.recordOpen = r.dataset.record;
       renderRecordSheet();
-      const box = document.getElementById("ck-detail");
-      if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
     }
   });
 
