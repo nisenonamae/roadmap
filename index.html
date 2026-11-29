@@ -569,7 +569,107 @@ details.ck-bulk2{margin:.1rem 0 .5rem}details.ck-bulk2>summary{display:inline-bl
 details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .ck-bulk{margin-top:.4rem}
 /* 記録の板:下から出す */
 #ck-detail:not(:empty){position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.14);padding:.6rem 1rem calc(1rem + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
-#sheet-dim{position:fixed;inset:0;z-index:59;background:rgba(38,34,30,.28)}#sheet-dim[hidden]{display:none}</style>
+#sheet-dim{position:fixed;inset:0;z-index:59;background:rgba(38,34,30,.28)}#sheet-dim[hidden]{display:none}
+/* r128 タスクの画面・直す板・設定の入口 */
+.tk-find{margin-left:auto;border:1px solid var(--rule);background:#fff;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;color:var(--sub);padding:0}.tk-find svg{width:16px;height:16px}
+.mmark{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#fff}.mmark svg{width:62%;height:62%}.mmark b{font-size:.8rem}.mmark.sm{width:1.45rem;height:1.45rem;border-radius:7px}
+.udot{display:inline-block;flex:0 0 auto;width:.5rem;height:.5rem;border-radius:50%;background:#E0A13A;box-shadow:0 0 0 2px #FBEBC8}
+.tkf{display:flex;background:#EDE8DE;border-radius:999px;padding:3px;gap:2px;margin:0 0 .6rem}
+.tkf-b{flex:1;display:flex;align-items:center;justify-content:center;gap:.3rem;border:none;background:none;border-radius:999px;padding:.25rem .2rem;color:var(--sub);font-size:.78rem;font-variant-numeric:tabular-nums}
+.tkf-b svg{width:14px;height:14px}.tkf-b.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}.tkf-b.fall.on{color:#B5432F}.tkf-b.live.on{color:#3D7A55}
+.mstrip2{display:flex;gap:.4rem;overflow-x:auto;margin:0 0 .6rem;padding:4px}
+.mstrip2 button{flex:0 0 auto;border:none;background:none;padding:0;border-radius:10px}
+.mstrip-b .mmark{opacity:.45}.mstrip-b.on .mmark{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.urgk{width:1.9rem;height:1.9rem;display:grid!important;place-items:center;background:#FBEDE9!important;color:#D2453A;opacity:.6}.urgk svg{width:16px;height:16px}.urgk.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px #D2453A}
+.pmap2{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:.45rem .6rem .5rem;margin-bottom:.6rem}
+.pline2{display:flex;align-items:center;gap:.35rem;margin:.18rem 0;flex-wrap:wrap}
+.pline2 .k{font-size:.62rem;font-weight:700;width:3.1rem;flex:0 0 auto;color:var(--sub)}.pline2 .k.s{color:#A33A2E}.pline2 .k.w{color:#2F4F8A}
+.pt2{position:relative;min-width:2.2rem;border:1.5px solid var(--rule);background:#fff;border-radius:8px;padding:.05rem .45rem;font-size:.74rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pt2.s.on{background:#A33A2E;border-color:#A33A2E;color:#fff}.pt2.w.on,.pt2.o.on{background:#2F4F8A;border-color:#2F4F8A;color:#fff}
+.pt2 .u{position:absolute;right:-3px;top:-3px;width:.5rem;height:.5rem;border-radius:50%;background:#D2453A;border:1.5px solid #fff}
+.pall{border:1.5px solid var(--rule);background:var(--sheet);border-radius:8px;padding:.05rem .55rem;font-size:.72rem;color:var(--sub)}.pall.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tkrows{background:#fff;border-radius:12px;padding:.1rem .45rem;border:1px solid var(--rule)}
+.tkr{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.9rem;padding:.3rem .1rem;border:none;background:none;text-align:left;color:inherit}
+.tkr+.tkr{border-top:1px solid var(--rule)}.tkr:active{background:#F3EFE6}
+.tkr .nm{flex:1;min-width:0;font-size:.88rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis}.tkr .nm small{display:block;font-size:.66rem;color:#9A9184}
+.ring2{flex:0 0 auto;position:relative;width:2rem;height:2rem}.ring2 svg{width:100%;height:100%;transform:rotate(-90deg)}.ring2 b{position:absolute;inset:0;display:grid;place-items:center;font-size:.68rem;font-variant-numeric:tabular-nums}
+.tk-other{margin-top:.9rem}
+#tk-dim{position:fixed;inset:0;z-index:59;background:rgba(38,34,30,.28)}#tk-dim[hidden]{display:none}
+#tk-detail:not(:empty){position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:88vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.14);max-width:760px;margin:0 auto;padding:0 0 calc(1rem + env(safe-area-inset-bottom))}
+#tk-detail[data-pane="build"],#tk-detail[data-pane="state"]{height:88vh}
+#tk-detail>.peditor{margin:0;border:none;box-shadow:none;padding:1rem}
+.sq-band{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff;padding:.45rem .9rem .8rem}
+.sq-band.sq-sub{padding-bottom:.55rem}
+.sq-grab{width:2.6rem;height:4px;border-radius:2px;background:rgba(255,255,255,.45);margin:.1rem auto .5rem}
+.sq-t1{display:flex;align-items:center;gap:.5rem}.sq-t1>b{flex:1;font-size:1.02rem;line-height:1.4;min-width:0}
+.sq-band .sq-mk{background:#fff;color:var(--c)}
+.sq-hg .hg2{color:#FFD66B}
+.sq-x{flex:0 0 auto;border:none;background:rgba(255,255,255,.18);color:#fff;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;padding:0}.sq-x svg{width:14px;height:14px}
+.sq-back{display:inline-flex;align-items:center;gap:.15rem;border:none;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:.15rem .7rem .15rem .4rem;font-size:.78rem}.sq-back svg{width:14px;height:14px}
+.sq-ct{text-align:center}
+.sq-lv{display:flex;align-items:center;gap:.5rem;margin-top:.55rem}
+.sq-gen{flex:0 0 auto;font-size:.66rem;background:rgba(255,255,255,.2);border-radius:6px;padding:0 .4rem}
+.sq-ranks{display:flex;align-items:center;flex:1}
+.sq-rk{display:flex;flex-direction:column;align-items:center;gap:.05rem;font-size:.56rem;opacity:.55;flex:0 0 auto}
+.sq-rk i{width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;color:var(--c)}.sq-rk i svg{width:10px;height:10px}
+.sq-rk.done{opacity:.9}.sq-rk.done i{background:#fff}.sq-rk.cur{opacity:1}.sq-rk.cur i{background:#FFD66B;border-color:#FFD66B;box-shadow:0 0 0 3px rgba(255,214,107,.35)}
+.sq-rl{flex:1;height:2px;background:rgba(255,255,255,.35);margin:0 .15rem .8rem}.sq-rl.done{background:#fff}
+.sq-xp{margin-top:.35rem;font-size:.68rem}.sq-xb{display:block;height:7px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:.15rem}.sq-xb i{display:block;height:100%;background:#FFD66B;border-radius:999px}
+.sq-body{padding:.7rem .9rem 0}
+.sq-strip{margin:0}.sq-strip-d{margin:0 0 .6rem}
+.sq-two{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.sq-card,.sq-cardx{border:1px solid var(--rule);border-radius:14px;padding:.45rem .55rem;background:var(--sheet)}
+.sq-card h5,.sq-cardx h5{display:flex;align-items:center;gap:.3rem;margin:0 0 .25rem;font-size:.7rem;color:var(--sub);font-weight:700}
+.sq-cardx{margin-bottom:.55rem;padding:.55rem .65rem}
+.sq-sky{position:relative;height:4.4rem}.sq-sky svg.arc{position:absolute;left:0;right:0;top:0;width:100%;height:3.2rem}
+.sq-p{position:absolute;transform:translate(-50%,-50%);width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--rule);color:var(--sub);padding:0}
+.sq-p svg{width:14px;height:14px}.sq-p.on{background:#3E4A8C;color:#FFE08A;border-color:#3E4A8C;box-shadow:0 0 0 3px rgba(62,74,140,.18)}
+.sq-allday{position:absolute;left:50%;bottom:0;transform:translateX(-50%);border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:0 .6rem;font-size:.64rem;color:var(--sub)}.sq-allday.on{background:#3E4A8C;border-color:#3E4A8C;color:#FFE08A}
+.sq-dial{display:flex;align-items:center;gap:.4rem}.sq-dial svg{width:3.6rem;height:3.6rem;flex:0 0 auto}.sq-dial>b{flex:1;font-size:.95rem;line-height:1.2}
+.sq-pm{display:flex;flex-direction:column;gap:.2rem}.sq-pm button{border:1px solid var(--rule);background:#fff;width:1.6rem;height:1.45rem;border-radius:7px;font-size:.8rem;line-height:1;padding:0}
+.sq-places{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-top:.5rem}
+.sq-pl{border:1.5px solid var(--rule);background:#fff;border-radius:14px;padding:.45rem .2rem .35rem;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.68rem;color:var(--sub)}
+.sq-pl i{width:2.1rem;height:2.1rem;border-radius:12px;display:grid;place-items:center;font-style:normal;background:color-mix(in srgb,var(--pc) 12%,#fff);color:var(--pc)}.sq-pl i svg{width:18px;height:18px}
+.sq-pl.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 8%,#fff);color:var(--ink);font-weight:700}
+.sq-doors{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.7rem 0 .2rem}
+.sq-door{display:flex;align-items:center;gap:.45rem;border:1px solid var(--rule);border-radius:14px;padding:.55rem .6rem;background:#fff;font-size:.8rem;font-weight:700;color:var(--ink)}
+.sq-door i{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:10px;display:grid;place-items:center;background:var(--sheet);color:var(--sub)}.sq-door i svg{width:16px;height:16px}
+.sq-day{position:relative;height:.9rem;border-radius:999px;background:linear-gradient(90deg,#2E3A5C 0 25%,#F4D98A 25% 50%,#F2B870 50% 75%,#3E4A8C 75%);opacity:.9;margin:.2rem 0 .1rem}
+.sq-day .win{position:absolute;top:-2px;bottom:-2px;border:2px solid #fff;border-radius:999px;background:rgba(255,255,255,.35);box-shadow:0 0 0 1px var(--ink)}
+.sq-day .pin{position:absolute;top:-4px;width:4px;height:calc(100% + 8px);margin-left:-2px;border-radius:2px;background:#D2453A}
+.sq-hrs{display:flex;justify-content:space-between;font-size:.58rem;color:#9A9184;margin-bottom:.3rem}
+.sq-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.35rem 0;border-top:1px solid var(--rule);font-size:.8rem}
+.sq-row>span:first-child{flex:1;min-width:0}.sq-row small{display:block;font-size:.62rem;color:#9A9184}
+.sq-row.col{flex-direction:column;align-items:stretch}
+.sq-row input,.sq-row select{font:inherit;font-size:.8rem;border:1px solid var(--rule);border-radius:8px;padding:.15rem .35rem;background:#fff;max-width:11rem}
+.sq-row input[type=time]{width:6.2rem}
+.sq-pair2{display:inline-flex;align-items:center;gap:.2rem}
+.sq-chips{display:flex;gap:.3rem;flex-wrap:wrap;margin:.15rem 0 .4rem}
+.sq-chips button{border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:.05rem .7rem;font-size:.76rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.sq-chips button.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.sq-sw{flex:0 0 auto;width:2.4rem;height:1.35rem;border-radius:999px;background:#E2DCCF;position:relative;border:none;padding:0}
+.sq-sw::after{content:"";position:absolute;left:2px;top:2px;width:1.05rem;height:1.05rem;border-radius:50%;background:#fff;transition:left .15s}
+.sq-sw.on{background:#3D7A55}.sq-sw.on::after{left:calc(100% - 1.05rem - 2px)}
+.sq-pairs{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.sq-tk{display:inline-flex;align-items:center;gap:.25rem;border:1px solid var(--rule);background:#fff;border-radius:999px;padding:.08rem .2rem .08rem .2rem;font-size:.74rem}
+.sq-tk button{border:none;background:none;color:#9A9184;padding:0 .3rem}
+.sq-pairs select{max-width:8rem}
+.sq-lab{font-size:.66rem;color:#9A9184;margin-top:.1rem}
+.sq-note{min-height:1rem;font-size:.7rem;color:#3D7A55;margin:.2rem 0 .6rem}
+.sq-legacy{padding:0}.sq-legacy .peditor{margin:0;border:none;box-shadow:none;background:none;padding:.8rem .9rem}.sq-legacy .peditor>h2,.sq-legacy .peditor>.now{display:none}
+.setseg.sm-menu{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:.1rem .5rem;margin:0 0 .8rem;gap:0;overflow:visible}
+.sm-row{display:flex;align-items:center;gap:.6rem;width:100%;border:none;background:none;text-align:left;padding:.6rem .1rem;color:inherit}
+.sm-row+.sm-row{border-top:1px solid var(--rule)}
+.sm-row i{flex:0 0 auto;width:2.1rem;height:2.1rem;border-radius:10px;display:grid;place-items:center;background:var(--sheet);color:var(--sub)}.sm-row i svg{width:18px;height:18px}
+.sm-tx{flex:1;min-width:0}.sm-tx b{display:block;font-size:.9rem}.sm-tx small{display:block;font-size:.68rem;color:#9A9184;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm-bd{flex:0 0 auto;font-size:.66rem;background:#FBEBC8;color:#8A5A12;border-radius:999px;padding:0 .5rem}
+.sm-chev{color:#C9C0B0;font-size:1.2rem}
+.setseg.sm-bar{display:flex;align-items:center;gap:.6rem;margin:0 0 .6rem;overflow:visible;background:none;border:none}
+.sm-back{display:inline-flex;align-items:center;gap:.1rem;border:1px solid var(--rule);background:#fff;border-radius:999px;padding:.15rem .75rem .15rem .4rem;font-size:.8rem;color:var(--sub)}.sm-back svg{width:14px;height:14px}
+.setseg.sm-bar b{font-size:1rem}
+.setseg .sm-row{flex:auto;border:none;border-radius:0;background:none;padding:.6rem .1rem;white-space:normal;font-size:inherit}.setseg .sm-row+.sm-row{border-top:1px solid var(--rule)}
+.setseg .sm-back{flex:none;padding:.15rem .75rem .15rem .4rem;font-size:.8rem;color:var(--sub)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -682,11 +782,13 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
   <section class="view" id="view-tasks" hidden>
     <header class="head">
       <h1>タスク</h1>
-      <div class="date" id="tk-date">—</div>
+      <button type="button" class="tk-find" data-tk-find aria-label="名前で探す・くわしく絞る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <div class="date" id="tk-date" hidden>—</div>
     </header>
     <div class="seg" role="tablist" aria-label="タスクの見方"><button type="button" data-tkview="list" aria-pressed="true">一覧</button><button type="button" data-tkview="audit" aria-pressed="false">更新の記録</button></div>
     <div id="tk-audit" hidden></div>
     <div id="tk-main">
+    <div id="tk-tools" hidden>
     <p class="note" style="margin:0 0 .8rem;font-size:.8rem;color:var(--sub)">タスクの追加・削除は、省アプリのSTAGE・WAVE(防衛省はALERT・RAID)から行います。ここでは具体的な設定を直せます。</p>
     <div class="tk-bar">
       <input id="tk-q" type="search" placeholder="名前で探す" style="flex:1 1 9rem;min-width:8rem;padding:.3rem .5rem;border:1px solid var(--rule);border-radius:3px;font:inherit;background:#fff">
@@ -700,6 +802,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
       <label>並べ方 <select id="tk-group"><option value="省">省ごと</option><option value="状況">状況ごと</option></select></label>
       <label>順番 <select id="tk-sort"><option value="name">名前順</option><option value="near">100%に近い順</option><option value="far">100%に遠い順</option></select></label>
     </div>
+    </div>
     <div id="tk-list"></div>
     <div id="tk-detail"></div>
     </div>
@@ -708,7 +811,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 
   <section class="view" id="view-settings" hidden>
     <header class="head"><h1>設定</h1><div class="date">組み立ての材料</div></header>
-    <div class="setseg" id="setseg" role="tablist"></div>
+    <div class="setseg" id="setseg"></div>
 
     <details class="sec fold-sec" data-sec="タスク"><summary><h2>タスク</h2></summary>
       <p class="hint">所要時間・場所・時間帯を入れると、順番が正確になります。ながらは「一緒にやりたいタスク」か「ながらを優先」で決まります。まだ設定していないものが上に並びます。<br>
@@ -834,7 +937,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-11-29 r127";
+const APP_VERSION = "2026-11-29 r128";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -871,6 +974,34 @@ const RM_IC = { am: '<path d="M4 17h16"/><path d="M7 17a5 5 0 0 1 10 0"/><path d
   dots: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M7 7l10 10M17 7L7 17"/>', z: '<path d="M8 8h8l-8 8h8"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>' };
 const rmIc = (k, w) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2.2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + RM_IC[k] + "</svg>";
 const SLOT_IC = { "朝": "am", "昼": "pm", "一日中": "all", "夜": "ev" };
+const MIN_GLYPH = {
+  N高: '<path d="M7 18V6l10 12V6"/>', サイエンス: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>', 人間: '<circle cx="12" cy="7" r="3.2"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',
+  健康: '<path d="M3 12h4l2-4 3 8 2-4h7"/>', 動画作成: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>', 受験: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
+  古典: '<path d="M7 4h10v16H7z"/><path d="M5 4h4M15 4h4M5 20h4M15 20h4M10 9h4M10 13h4"/>', 外交: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>',
+  娯楽: '<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="13.7" r=".9" fill="currentColor"/>',
+  家族: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>', 教養: '<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 7v13"/>',
+  数学: '<path d="M3 13l3-1 3 7 5-15h7"/>', 日本語: '<path d="M9 5H6v7M15 19h3v-7"/>', 未来: '<path d="M12 3l2.6 6 6.4.3-5 4.2 1.6 6.5L12 16.5 6.4 20 8 13.5 3 9.3 9.4 9z"/>',
+  社会: '<path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/>', やる気: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 1 2 2 2 2 2 0-3 1-5 2-7z"/>',
+  経済: '<circle cx="12" cy="12" r="8.5"/><path d="M9 7.5l3 4 3-4M12 11.5v5.5M9 12.5h6M9 15h6"/>', 英語: '<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M9.6 13.6l2.4-6 2.4 6M10.5 11.6h3"/>',
+  運営: '<path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>', 防衛: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>'
+};
+const MIN_COLORS = ["#B5432F","#2F4F8A","#3D7A55","#8A5A9E","#B07D2A","#2C7F8C","#A8476F","#5B6E2E","#7A4E2D","#3E5FA8","#B06A3B","#4D7F6E","#8C3A3A","#6A5A9E","#4F6D8A","#8A7A2E"];
+function minColor(tag){ const ms = Object.keys(state.minNames || {}).sort((a, b) => a.localeCompare(b, "ja")); const i = ms.indexOf(tag); return i < 0 ? "#6E665C" : MIN_COLORS[i % MIN_COLORS.length]; }
+function minMark(tag, cls){
+  const g = MIN_GLYPH[tag];
+  return '<span class="mmark' + (cls ? " " + cls : "") + '" style="--c:' + minColor(tag) + '" title="' + esc(minName(tag)) + '">' +
+    (g ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g + "</svg>" : "<b>" + esc(String(minName(tag)).slice(0, 1)) + "</b>") + "</span>";
+}
+// 次の状況までの進み(連続の日数で上がる:新規→進行中 3、進行中→定着 14、定着→熟達 60)
+const STEP_TO = { "新規": ["進行中", 3], "進行中": ["定着", 14], "定着": ["熟達", 60] };
+// 新規は手をつけた回数(世代内累計)、それより上は連続の日数で次へ進む
+const progOf = t => t.status === "新規" ? (t.genTotal || 0) : (t.streak || 0);
+function ringHtml(t){
+  const c = { "新規": "#C9C0B0", "進行中": "#3D7A55", "定着": "#2F5DA8", "熟達": "#8A5A9E", "要再設定": "#B5432F" }[t.status] || "#9A9184";
+  const st = STEP_TO[t.status], f = t.status === "熟達" ? 1 : st ? Math.min(1, progOf(t) / st[1]) : 0, r = 15.5, L = 2 * Math.PI * r;
+  return '<span class="ring2"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="' + r + '" fill="none" stroke="#EEE9DF" stroke-width="3.5"/>' + (f ? '<circle cx="18" cy="18" r="' + r + '" fill="none" stroke="' + c + '" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="' + (L * f).toFixed(2) + " " + L.toFixed(2) + '"/>' : "") + '</svg><b style="color:' + c + '">' + progOf(t) + "</b></span>";
+}
+function stepText(t){ const st = STEP_TO[t.status]; return st ? t.status + "・" + st[0] + "まで " + progOf(t) + "/" + st[1] : t.status; }
 const slotIc = slot => '<span class="tz2 ' + (SLOT_IC[slot] || "etc") + '" title="' + esc(slot || "その他") + '">' + rmIc(SLOT_IC[slot] || "etc", 2) + "</span>";
 // 砂時計:1=今日やらないと要再設定に落ちる(赤)、2=今日やらないと明日リーチ(黄)
 const hgHtml = n => !n ? "" : '<span class="hg2 ' + (n === 1 ? "one" : "two") + '" title="' + (n === 1 ? "今日やらないと要再設定に落ちる" : "今日やらないと明日リーチ") + '">' + rmIc(n === 1 ? "hour1" : "hour", 2) + "</span>";
@@ -3403,6 +3534,7 @@ function renderTasks(){
   state.tkFiltered = list;
   renderBulk(list);
 
+  if (!filtering) { tkBoardRender(all); return; }
   const live = list.filter(t => LIVE.includes(t.status));
   const count = st => list.filter(t => t.status === st).length;
   const waitN = list.filter(t => t.waiting).length;
@@ -3469,6 +3601,63 @@ function renderTasks(){
     "</div>" + (sel ? '<div class="tk-other-body">' + obody + "</div>" : "") + "</div>";
   box.innerHTML = html;
   renderWaveLinks(list);
+  renderTaskDetail();
+  renderRecordSheet();
+  if (!document.getElementById("tk-audit").hidden) renderAudit();
+}
+
+// タスクの画面(ふだん):絵の絞り込み → 省の記号の列 → ページの札 → 1行ずつのタスク
+function tkBoardRender(all){
+  const box = document.getElementById("tk-list"), s = state.settings, F = state.tkF || "live";
+  const urg = t => isReach(t) ? 1 : isPreReach(t) ? 2 : 0;
+  const inF = (t, k) => k === "fall" ? t.status === "要再設定" : k === "wait" ? !!t.waiting && LIVE.includes(t.status) && t.status !== "要再設定"
+    : k === "unset" ? LIVE.includes(t.status) && t.status !== "要再設定" && !cfgOf(s, t.def.name).configured
+    : LIVE.includes(t.status) && t.status !== "要再設定" && !t.waiting;
+  const ic = (d, w) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 2.2) + '" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg>";
+  const FS = [["live", ic('<path d="M8 5l11 7-11 7z"/>'), "動いている"], ["fall", ic('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>', 2.4), "要再設定"], ["wait", ic('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'), "待機中"], ["unset", '<span class="udot"></span>', "未設定"]];
+  const pool = all.filter(t => inF(t, F));
+  const mins = laneOrder(realMins(Array.from(new Set(pool.flatMap(t => t.def.ministries || []))))).filter(m => m !== "全体");
+  let sel = state.tkMinSel || lsGet("roadmap-tkmin", null);
+  if (sel !== "__urg" && !mins.includes(sel)) sel = mins[0] || "__urg";
+  const mine = pool.filter(t => sel === "__urg" ? urg(t) > 0 : (t.def.ministries || []).includes(sel));
+  const pagesOf = t => (t.def.waves || []).map(waveLabel).filter(Boolean);
+  const labels = Array.from(new Set(mine.flatMap(pagesOf))).sort((a, b) => a.localeCompare(b, "ja", { numeric: true }));
+  const hasNone = mine.some(t => !pagesOf(t).length);
+  const urgPage = l => mine.some(t => urg(t) && pagesOf(t).includes(l));
+  const pk = sel + "|" + F; state.tkPageSel = state.tkPageSel || {};
+  let pg = state.tkPageSel[pk];
+  if (pg !== "__all" && pg !== "__none" && !labels.includes(pg)) pg = labels.find(urgPage) || "__all";
+  if (pg === "__none" && !hasNone) pg = "__all";
+  if (sel === "__urg") pg = "__all";
+  const rows = mine.filter(t => pg === "__all" || (pg === "__none" ? !pagesOf(t).length : pagesOf(t).includes(pg)))
+    .sort((a, b) => ((urg(a) || 9) - (urg(b) || 9)) || a.def.name.localeCompare(b.def.name, "ja"));
+  const tok = (l, k) => '<button type="button" class="pt2 ' + k + (pg === l ? " on" : "") + '" data-tkpg="' + esc(l) + '">' + esc(l.replace(/^(STAGE|WAVE)/i, "")) + (urgPage(l) ? '<span class="u"></span>' : "") + "</button>";
+  const st = labels.filter(l => /^STAGE/i.test(l)), wv = labels.filter(l => /^WAVE/i.test(l)), ot = labels.filter(l => !/^(STAGE|WAVE)/i.test(l));
+  let h = '<div class="tkf">' + FS.map(([k, icn, l]) => '<button type="button" class="tkf-b ' + k + (F === k ? " on" : "") + '" data-tkf="' + k + '" title="' + l + '" aria-label="' + l + '">' + icn + "<span>" + all.filter(t => inF(t, k)).length + "</span></button>").join("") + "</div>" +
+    '<div class="mstrip2"><button type="button" class="urgk' + (sel === "__urg" ? " on" : "") + '" data-tkmin="__urg" title="急ぐもの(全部の省)" aria-label="急ぐもの">' + rmIc("hour1", 2.2) + "</button>" +
+      mins.map(m => '<button type="button" class="mstrip-b' + (sel === m ? " on" : "") + '" data-tkmin="' + esc(m) + '" style="--c:' + minColor(m) + '">' + minMark(m) + "</button>").join("") + "</div>";
+  if (sel !== "__urg" && (labels.length || hasNone)) h += '<div class="pmap2">' +
+      (st.length ? '<div class="pline2"><span class="k s">STAGE</span>' + st.map(l => tok(l, "s")).join("") + "</div>" : "") +
+      (wv.length ? '<div class="pline2"><span class="k w">WAVE</span>' + wv.map(l => tok(l, "w")).join("") + "</div>" : "") +
+      (ot.length ? '<div class="pline2"><span class="k"></span>' + ot.map(l => tok(l, "o")).join("") + "</div>" : "") +
+      '<div class="pline2"><button type="button" class="pall' + (pg === "__all" ? " on" : "") + '" data-tkpg="__all">全部</button>' + (hasNone ? '<button type="button" class="pall' + (pg === "__none" ? " on" : "") + '" data-tkpg="__none">結びつきなし</button>' : "") + "</div></div>";
+  h += rows.length ? '<div class="tkrows">' + rows.map(t => { const u = urg(t), unset = LIVE.includes(t.status) && !cfgOf(s, t.def.name).configured;
+      return '<button type="button" class="tkr" data-tid="' + esc(t.def.id) + '">' + (sel === "__urg" ? minMark((t.def.ministries || [])[0] || "", "sm") : "") + (unset ? '<span class="udot" title="未設定"></span>' : "") +
+        '<span class="nm">' + nameHtml(t.def.name) + "<small>" + esc(t.waiting ? "待機中・" + (waitText(t) || "") : stepText(t)) + "</small></span>" + hgHtml(u) + ringHtml(t) + "</button>"; }).join("") + "</div>"
+    : '<div class="empty">' + (sel === "__urg" ? "急ぐタスクはありません。" : "当てはまるタスクはありません。") + "</div>";
+  // そのほか(休止中・終わった・削除・WAVE・STAGE のリンク)は、今までどおり下に
+  const rest = all.filter(t => !LIVE.includes(t.status));
+  const gone = window.TaskEngine.allDefs(state.taskDefs, state.overlay, true).filter(d => ((state.overlay.tasks || {})[d.id] || {}).deleted);
+  const OTHER = [["rest", "休止中・終わった", rest.length], ["gone", "削除", gone.length], ["waves", "WAVE・STAGE", null]].filter(x => x[2] === null || x[2] > 0);
+  const osel = OTHER.some(x => x[0] === state.tkOther) ? state.tkOther : null;
+  let obody = "";
+  if (osel === "rest") obody = (state.bulk === "rest" ? bulkHtml("rest", rest.slice().sort((a, b) => a.def.name.localeCompare(b.def.name, "ja"))) : '<div class="bulkbar"><button type="button" class="btn ghost" data-bulk="rest">まとめて元に戻す</button></div>' +
+      tgRows(rest.sort((a, b) => a.def.name.localeCompare(b.def.name, "ja")), t => t.def.name, t => taskRowHtml(t), { scope: "tk", setAll: t => t.def && t.def.id }));
+  else if (osel === "gone") obody = '<p class="note" style="font-size:.78rem;color:var(--sub)">元に戻すのは、省アプリの省の地図の下の「削除したタスク」から行います。</p>' + gone.map(d => '<div class="chg"><span>' + esc(((state.overlay.tasks || {})[d.id].edits || {}).name || d.name) + "</span></div>").join("");
+  else if (osel === "waves") obody = '<div id="tk-waves"></div>';
+  h += '<div class="tk-other"><div class="tk-chips" role="group" aria-label="そのほか">' + OTHER.map(([k, l, n]) => '<button type="button" data-tk-other="' + k + '" aria-pressed="' + (osel === k) + '">' + l + (n !== null ? "<b>" + n + "</b>" : "") + "</button>").join("") + "</div>" + (osel ? '<div class="tk-other-body">' + obody + "</div>" : "") + "</div>";
+  box.innerHTML = h;
+  renderWaveLinks(all);
   renderTaskDetail();
   renderRecordSheet();
   if (!document.getElementById("tk-audit").hidden) renderAudit();
@@ -3780,11 +3969,18 @@ function renderRecordSheet(){
     '<div class="row"><button type="button" class="btn ghost" data-rec-close>閉じる</button></div></div>';
 }
 
+function sheetHost(box, on){
+  if (box.parentNode !== document.body) document.body.appendChild(box);
+  let dim = document.getElementById("tk-dim");
+  if (!dim) { dim = document.createElement("div"); dim.id = "tk-dim"; dim.addEventListener("click", () => { state.taskOpen = null; state.taskMode = null; state.sqPane = null; renderTaskDetail(); }); document.body.appendChild(dim); }
+  dim.hidden = !on;
+}
 function renderTaskDetail(){
   const box = document.getElementById("tk-detail");
-  if (state.taskMode === "new") { box.innerHTML = newTaskHtml(); return; }
+  if (state.taskMode === "new") { sheetHost(box, true); box.innerHTML = newTaskHtml(); return; }
   const t = state.taskOpen && taskStates().find(x => x.def.id === state.taskOpen);
-  if (!t) { box.innerHTML = ""; return; }
+  if (!t) { sheetHost(box, false); box.innerHTML = ""; return; }
+  sheetHost(box, true);
   const today = taskDay();
   const E = window.TaskEngine;
 
@@ -3827,7 +4023,7 @@ function renderTaskDetail(){
       : why.some(x => x.status === "進行中") ? "進行中のページに結びついているので、チェック・今日のタブに出ます(どれか1つが進行中なら出ます)。"
       : why.some(x => !x.from) ? "まだ決まりに従っていないページがあるので、今までどおりチェック・今日のタブに出ます。" : "今日は効いています。") +
     "(決まりの版 " + esc((window.TaskEngine && window.TaskEngine.ENGINE_VERSION) || "古い版") + ")</p></details>" : "";
-  box.innerHTML = '<div class="peditor tk-detail">' +
+  const legacyHtml = '<div class="peditor tk-detail">' +
     "<h2>" + nameHtml(d.name) + "</h2>" +
     '<p class="now">' + esc((d.ministries || []).map(minName).join("・") || "所属なし") + "　" + esc(d.slot || "") +
       (d.aliases && d.aliases.length ? "　前の名前:" + esc(d.aliases.join("、")) : "") + "</p>" +
@@ -3859,6 +4055,91 @@ function renderTaskDetail(){
     '<button type="button" class="btn ghost" data-tk-close>閉じる</button></div>' +
     settingsHtml(t) +
     "</div>";
+  const pane = state.sqPane;
+  const keep = box.scrollTop;
+  box.innerHTML = pane === "state" ? sqHead(t, "状況・中身") + '<div class="sq-body sq-legacy">' + legacyHtml + "</div>"
+    : pane === "build" ? sqHead(t, "組み立て") + sqBuildHtml(t)
+    : sqTopHtml(t, strip, dates);
+  box.dataset.pane = pane || "top";
+  if (box.dataset.last === (t.def.id + "|" + (pane || ""))) box.scrollTop = keep; else box.scrollTop = 0;
+  box.dataset.last = t.def.id + "|" + (pane || "");
+}
+// 板の上の帯:省の色・記号・名前・砂時計・×。big なら世代と道のりと経験値の棒も
+function sqBand(t, big){
+  const tag = (t.def.ministries || [])[0] || "", u = isReach(t) ? 1 : isPreReach(t) ? 2 : 0, st = STEP_TO[t.status];
+  const RK = ["新規", "進行中", "定着", "熟達"], cur = RK.indexOf(t.status);
+  return '<div class="sq-band" style="--c:' + minColor(tag) + '"><div class="sq-grab"></div><div class="sq-t1">' + minMark(tag, "sm sq-mk") + "<b>" + nameHtml(t.def.name) + "</b>" + (u ? '<span class="sq-hg">' + hgHtml(u) + "</span>" : "") +
+    '<button type="button" class="sq-x" data-tk-close aria-label="閉じる">' + rmIc("x", 2.6) + "</button></div>" +
+    (big ? '<div class="sq-lv"><span class="sq-gen">世代 ' + t.gen + '</span><span class="sq-ranks">' + RK.map((r, i) => (i ? '<span class="sq-rl' + (cur >= i ? " done" : "") + '"></span>' : "") +
+        '<span class="sq-rk' + (i < cur ? " done" : i === cur ? " cur" : "") + '"><i>' + (i < cur ? rmIc("check", 3.5) : "") + "</i>" + r + "</span>").join("") + "</span></div>" +
+      '<div class="sq-xp">' + (t.waiting ? "待機中" : st ? (t.status === "新規" ? "手をつけた " + progOf(t) + "回・" + st[0] + "まで あと" + Math.max(0, st[1] - progOf(t)) + "回" : "連続 " + progOf(t) + "日・" + st[0] + "まで あと" + Math.max(0, st[1] - progOf(t)) + "日") : t.status + "・連続 " + (t.streak || 0) + "日") +
+        (st ? '<span class="sq-xb"><i style="width:' + Math.min(100, progOf(t) / st[1] * 100).toFixed(1) + '%"></i></span>' : "") + "</div>" : "") + "</div>";
+}
+function sqHead(t, title){
+  return '<div class="sq-band sq-sub" style="--c:' + minColor((t.def.ministries || [])[0] || "") + '"><div class="sq-grab"></div><div class="sq-t1"><button type="button" class="sq-back" data-sq-pane="">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>もどる</button><b class="sq-ct">' + title + '</b><button type="button" class="sq-x" data-tk-close aria-label="閉じる">' + rmIc("x", 2.6) + "</button></div></div>";
+}
+// 所要時間の円:入りきらなくなったら縮尺を上げる(1時間 → 12時間 → 1週間 → 1年)
+const DIAL_SC = [[60, 12, "#F4B860", 5], [720, 12, "#E08A3C", 30], [10080, 7, "#B5432F", 360], [525600, 12, "#6A5A9E", 10080]];
+function dialScale(m){ let k = 0; while (k < DIAL_SC.length - 1 && m > DIAL_SC[k][0]) k++; return k; }
+function dialHtml(m){
+  const k = dialScale(m), [cap, ticks, col] = DIAL_SC[k], f = Math.min(1, m / cap), r = 15;
+  const tk = Array.from({ length: ticks }, (_, i) => { const a = i / ticks * 2 * Math.PI; return '<line x1="' + (20 + 17 * Math.sin(a)).toFixed(2) + '" y1="' + (20 - 17 * Math.cos(a)).toFixed(2) + '" x2="' + (20 + 18.6 * Math.sin(a)).toFixed(2) + '" y2="' + (20 - 18.6 * Math.cos(a)).toFixed(2) + '" stroke="#B9AE98" stroke-width="1"/>'; }).join("");
+  const arc = f >= 1 ? '<circle cx="20" cy="20" r="' + r + '" fill="' + col + '"/>' : f > 0 ? '<path d="M20 20 L20 ' + (20 - r) + " A" + r + " " + r + " 0 " + (f > .5 ? 1 : 0) + " 1 " + (20 + r * Math.sin(f * 2 * Math.PI)).toFixed(2) + " " + (20 - r * Math.cos(f * 2 * Math.PI)).toFixed(2) + ' Z" fill="' + col + '"/>' : "";
+  const lab = m < 60 ? m + "分" : m % 60 ? Math.floor(m / 60) + "時間" + (m % 60) + "分" : (m / 60) + "時間";
+  return '<div class="sq-dial"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fff" stroke="#E5DDCD" stroke-width="1.2"/>' + tk + arc + '<circle cx="20" cy="20" r="1.8" fill="#26221E"/></svg><b>' + lab + '</b><span class="sq-pm"><button type="button" data-sq-min="1" aria-label="ふやす">＋</button><button type="button" data-sq-min="-1" aria-label="へらす">−</button></span></div>';
+}
+const PLACE_IC = { 机: '<rect x="3" y="8" width="18" height="3" rx="1"/><path d="M5 11v8M19 11v8"/>', 台所: '<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 0-3 3-3 6s1 4 3 4v8"/>', 浴室: '<path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 4 0"/>',
+  外: '<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.5-6 2.5 2v4M9 11l3-3 3 3 3 1M12 8l-1.5 5"/>', ベッド: '<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>', 階段: '<path d="M4 20h4v-4h4v-4h4V8h4"/>', どこでも: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>' };
+const PLACE_COL = ["#2F5DA8", "#3D7A55", "#3E8A9A", "#C0612A", "#6E665C", "#7A5BA8", "#8A7A2E", "#A8476F"];
+function sqTopHtml(t, strip, dates){
+  const s = state.settings, c = cfgOf(s, t.def.name), sl = curSlot({ name: t.def.name, slot: t.def.slot }) || "一日中";
+  const P = [["朝", "am", 18, 62], ["昼", "pm", 50, 22], ["夜", "ev", 82, 62]];
+  const sky = '<div class="sq-sky"><svg class="arc" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M6 56 Q50 -14 94 56" fill="none" stroke="#E5DDCD" stroke-width="2" stroke-dasharray="3 3"/></svg>' +
+    P.map(([v, k, x, y]) => '<button type="button" class="sq-p' + (sl === v ? " on" : "") + '" style="left:' + x + "%;top:" + y + '%" data-sq-slot="' + v + '" aria-label="' + v + '">' + rmIc(k, 2.2) + "</button>").join("") +
+    '<button type="button" class="sq-allday' + (sl === "一日中" ? " on" : "") + '" data-sq-slot="一日中">一日中</button></div>';
+  const places = (s.places || []).map((p, i) => { const col = PLACE_COL[i % PLACE_COL.length]; return '<button type="button" class="sq-pl' + (c.configured && c.place === p ? " on" : "") + '" style="--pc:' + col + '" data-sq-place="' + esc(p) + '"><i>' + (PLACE_IC[p] ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + PLACE_IC[p] + "</svg>" : esc(p.slice(0, 1))) + "</i>" + esc(p) + "</button>"; }).join("");
+  return sqBand(t, true) + '<div class="sq-body"><div class="strip sq-strip">' + strip + '</div><div class="strip-d sq-strip-d">' + dates + "</div>" +
+    '<div class="sq-two"><div class="sq-card"><h5>いつ</h5>' + sky + '</div><div class="sq-card"><h5>どれくらい' + (c.configured ? "" : '<span class="udot" title="未設定"></span>') + "</h5>" + dialHtml(c.min) + "</div></div>" +
+    '<div class="sq-places">' + places + "</div>" +
+    '<div class="sq-doors"><button type="button" class="sq-door" data-sq-pane="build"><i>' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></i>組み立て</button>' +
+      '<button type="button" class="sq-door" data-sq-pane="state"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>状況・中身</button></div></div>';
+}
+// 組み立て:時刻・並べ方・ながら・しないタスク・きっかけ(押すとすぐ保存)
+function sqBuildHtml(t){
+  const s = state.settings, name = t.def.name, c = cfgOf(s, name), all = partnerNames().filter(n => n !== name);
+  const toM = v => { const m = /^(\d+):(\d+)$/.exec(v || ""); return m ? +m[1] * 60 + +m[2] : null; };
+  const fx = toM(c.fixed), ws = toM(c.winStart), we = toM(c.winEnd);
+  const dayBar = '<div class="sq-day">' + (ws != null && we != null ? '<span class="win" style="left:' + (ws / 14.4).toFixed(1) + "%;width:" + Math.max(2, ((we >= ws ? we : we + 1440) - ws) / 14.4).toFixed(1) + '%"></span>' : "") +
+    (fx != null ? '<span class="pin" style="left:' + (fx / 14.4).toFixed(1) + '%"></span>' : "") + '</div><div class="sq-hrs"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>';
+  const chips = (k, opts, cur) => '<div class="sq-chips">' + opts.map(([v, l]) => '<button type="button" class="' + (String(v) === String(cur) ? "on" : "") + '" data-sq-set="' + k + '" data-v="' + esc(v) + '">' + l + "</button>").join("") + "</div>";
+  const pairs = kind => { const mine = c[kind] || [], theirs = Object.keys(s.tasks || {}).filter(n => n !== name && (cfgOf(s, n)[kind] || []).includes(name)), list = Array.from(new Set(mine.concat(theirs)));
+    return '<div class="sq-pairs">' + list.map(n => { const tk = taskByName(n); return '<span class="sq-tk">' + (tk ? minMark((tk.def.ministries || [])[0] || "", "sm") : "") + esc(n) + '<button type="button" data-sq-pair-rm="' + kind + '" data-name="' + esc(n) + '" aria-label="外す">×</button></span>'; }).join("") +
+      '<select data-sq-pair-add="' + kind + '"><option value="">＋</option>' + all.filter(n => !list.includes(n)).map(n => "<option>" + esc(n) + "</option>").join("") + "</select></div>"; };
+  const tog = (k, on) => '<button type="button" class="sq-sw' + (on ? " on" : "") + '" data-sq-tog="' + k + '" role="switch" aria-checked="' + !!on + '"></button>';
+  return '<div class="sq-body">' +
+    '<div class="sq-cardx"><h5>時刻</h5>' + dayBar +
+      '<div class="sq-row"><span>固定の時刻</span><input type="time" data-sq-k="fixed" value="' + esc(c.fixed || "") + '"></div>' +
+      '<div class="sq-row"><span>このタスクだけの枠</span><span class="sq-pair2"><input type="time" data-sq-k="winStart" value="' + esc(c.winStart || "") + '">〜<input type="time" data-sq-k="winEnd" value="' + esc(c.winEnd || "") + '"></span></div>' +
+      '<div class="sq-row"><span>要石<small>終わっていないと、ほかに響く</small></span>' + tog("keystone", c.keystone) + "</div>" +
+      '<div class="sq-row"><span>時刻は、このタスクで決める</span><select data-sq-k="timeBy"><option value="">なし</option>' + all.map(n => "<option" + (n === c.timeBy ? " selected" : "") + ">" + esc(n) + "</option>").join("") + "</select></div></div>" +
+    '<div class="sq-cardx"><h5>並べ方</h5><div class="sq-lab">価値</div>' + chips("priority", [[-2, "−2"], [-1, "−1"], [0, "0"], [1, "+1"], [2, "+2"]], c.priority) +
+      '<div class="sq-lab">集中の型</div>' + chips("mode", MODES.map(([v, l]) => [v, l || "なし"]), c.mode) +
+      '<div class="sq-row"><span>この後に続ける</span><select data-sq-k="next"><option value="">なし</option>' + all.map(n => "<option" + (n === c.next ? " selected" : "") + ">" + esc(n) + "</option>").join("") + "</select></div></div>" +
+    '<div class="sq-cardx"><h5>ながら</h5>' + chips("nagara", [["no", "しない"], ["", "ふつう"], ["pref", "優先する"]], c.nagara || "") +
+      '<div class="sq-row col"><span>一緒にやりたい</span>' + pairs("pair") + '</div><div class="sq-row col"><span>一緒にしない</span>' + pairs("avoid") + "</div></div>" +
+    '<div class="sq-cardx"><h5>しないタスク・きっかけ</h5><div class="sq-row"><span>「〇〇をしない」にする</span>' + tog("nodo", c.nodo) + "</div>" +
+      (c.nodo ? '<div class="sq-row"><span>代わりにやること</span><input data-sq-k="instead" value="' + esc(c.instead || "") + '"></div><div class="sq-row"><span>守る時間帯</span><span class="sq-pair2"><input type="time" data-sq-k="avStart" value="' + esc(c.avStart || "") + '">〜<input type="time" data-sq-k="avEnd" value="' + esc(c.avEnd || "") + '"></span></div>' +
+        '<div class="sq-row"><span>区切りの数</span>' + chips("avSeg", [[1, "1"], [2, "2"], [3, "3"], [4, "4"]], c.avSeg) + "</div>" : "") +
+      '<div class="sq-row"><span>きっかけ</span><input data-sq-k="trigger" list="trig-list" placeholder="例:閉門したら" value="' + esc(c.trigger || "") + '"></div></div>' +
+    '<p class="sq-note" id="sq-status"></p></div>';
+}
+// 組み立ての値を変えて、すぐ保存する
+async function sqSave(name, fn, msg){
+  const st = document.getElementById("sq-status");
+  fn(); markDirty(); renderTaskDetail();
+  const ok = await saveSettings();
+  const st2 = document.getElementById("sq-status"); if (st2) st2.textContent = ok ? (msg || "保存しました") : "保存できませんでした";
+  renderSettings(); renderToday();
 }
 
 // 立て直しの材料:経験(立て直しても残る)と、実際にやれていた量
@@ -4441,6 +4722,24 @@ function renderSettings(){
   document.getElementById("w-priority").value = s.weights.priority;
   document.getElementById("w-reach").value = s.weights.reach;
   updateSaveBar();
+  renderSetMenu();
+}
+// 設定の入口:6つを縦に。今の中身を小さく、直す必要のあるものは札で
+function renderSetMenu(){
+  const box = document.getElementById("setseg"); if (!box) return;
+  const s = state.settings || {}, cur = state.setSec;
+  if (cur) { box.className = "setseg sm-bar"; box.innerHTML = '<button type="button" class="sm-back" data-seg=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>設定</button><b>' + esc(cur) + "</b>"; return; }
+  let unset = 0; try { unset = taskStates().filter(t => LIVE.includes(t.status) && t.status !== "要再設定" && !cfgOf(s, t.def.name).configured).length; } catch (e) {}
+  const bl = s.blocks || {}, w = s.weights || {};
+  const I = { タスク: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>', 流れ: '<path d="M5 6h10a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h10"/>', よく使う用事: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    時間の枠: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', 場所: '<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>', 並べ方の重み: '<path d="M12 4v16M5 8h14M5 8l-3 6h6zM19 8l-3 6h6z"/>' };
+  const SUB = { タスク: "所要時間・場所・時間帯", 流れ: (s.flows || []).length ? (s.flows || []).length + "つ" : "まだなし", よく使う用事: (s.presets || []).length ? (s.presets || []).length + "つ" : "まだなし",
+    時間の枠: ["朝", "昼", "夜"].filter(k => bl[k]).map(k => k + " " + bl[k].start + "–" + bl[k].end).join("・"), 場所: (s.places || []).join("・"),
+    並べ方の重み: "同じ場所 " + (w.place ?? "—") + "・集中の型 " + (w.mode ?? "—") + "・価値 " + (w.priority ?? "—") + "・リーチ " + (w.reach ?? "—") };
+  const names = Array.from(document.querySelectorAll("#view-settings details.fold-sec")).map(d => d.dataset.sec);
+  box.className = "setseg sm-menu";
+  box.innerHTML = names.map(n => '<button type="button" class="sm-row" data-seg="' + esc(n) + '"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (I[n] || I["タスク"]) + "</svg></i>" +
+    '<span class="sm-tx"><b>' + esc(n) + "</b><small>" + esc(SUB[n] || "") + "</small></span>" + (n === "タスク" && unset ? '<span class="sm-bd">未設定 ' + unset + "</span>" : "") + '<span class="sm-chev">›</span></button>').join("");
 }
 
 // 用事の「一緒にできるタスク」を選ぶところ(選んだ順に乗る)
@@ -4954,6 +5253,9 @@ function bind(){
   });
 
   // タスク
+  document.addEventListener("click", e => { const f = e.target.closest && e.target.closest("[data-tk-find]"); if (!f) return;
+    const tools = document.getElementById("tk-tools"); tools.hidden = !tools.hidden; if (!tools.hidden) { const q = document.getElementById("tk-q"); if (q) q.focus(); }
+    else { ["tk-q", "tk-min", "tk-stat", "tk-wave"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; }); renderTasks(); } });
   document.getElementById("tk-list").addEventListener("click", async e => {
     const we = e.target.closest("[data-wq-edit]");
     if (we) { e.preventDefault(); e.stopPropagation(); state.wqEdit = state.wqEdit === we.dataset.wqEdit ? null : we.dataset.wqEdit; renderTasks(); const i = document.querySelector('[data-wq-box] [data-wq="weight"]'); if (i) i.focus(); return; }
@@ -4967,12 +5269,13 @@ function bind(){
     const ti = e.target.closest("[data-tginfo]");
     if (ti) { const sb = ti.parentElement.querySelector("[data-tgset]"); if (sb) sb.click(); return; }
     if (e.target.closest(".wq-box")) return;
+    const tf = e.target.closest("[data-tkf]"); if (tf) { state.tkF = tf.dataset.tkf; renderTasks(); return; }
+    const tmn = e.target.closest("[data-tkmin]"); if (tmn) { state.tkMinSel = tmn.dataset.tkmin; lsSet("roadmap-tkmin", tmn.dataset.tkmin); renderTasks(); return; }
+    const tpg = e.target.closest("[data-tkpg]"); if (tpg) { state.tkPageSel = state.tkPageSel || {}; state.tkPageSel[(state.tkMinSel || lsGet("roadmap-tkmin", "")) + "|" + (state.tkF || "live")] = tpg.dataset.tkpg; renderTasks(); return; }
     const b = e.target.closest("[data-tid]"); if (!b) return;
     state.taskOpen = b.dataset.tid;
-    state.taskMode = null;
+    state.taskMode = null; state.sqPane = null;
     renderTaskDetail();
-    const box = document.getElementById("tk-detail");
-    if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
   });
   // 記録の画面
   document.getElementById("ck-detail").addEventListener("click", async e => {
@@ -5038,8 +5341,6 @@ function bind(){
   (document.getElementById("tk-new") || document.createElement("button")).addEventListener("click", () => {     // タスクを足すボタンはもう無い(省アプリから足す)
     state.taskMode = "new"; state.taskOpen = null;
     renderTaskDetail();
-    const box = document.getElementById("tk-detail");
-    if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
   });
 
   // 内省:やった分(分)を入れる
@@ -5192,8 +5493,30 @@ function bind(){
     });
   });
 
+  document.getElementById("tk-detail").addEventListener("change", e => {
+    const name = (taskStates().find(x => x.def.id === state.taskOpen) || { def: {} }).def.name; if (!name) return;
+    const k = e.target.closest && e.target.closest("[data-sq-k]");
+    if (k) { const key = k.dataset.sqK, v = k.value;
+      if (key === "next") { sqSave(name, () => { const ss = state.settings; ss.tasks = ss.tasks || {}; (ss.tasks[name] = ss.tasks[name] || {}).next = v; }); return; }
+      sqSave(name, () => { ensureTask(name)[key] = v; }); return; }
+    const pa = e.target.closest && e.target.closest("[data-sq-pair-add]");
+    if (pa && pa.value) { const other = pa.value, kind = pa.dataset.sqPairAdd; sqSave(name, () => setPairRule(name, other, kind, true)); }
+  });
   document.getElementById("tk-detail").addEventListener("click", async e => {
-    if (e.target.closest("[data-tk-close]")) { state.taskOpen = null; state.taskMode = null; renderTaskDetail(); return; }
+    if (e.target.closest("[data-tk-close]")) { state.taskOpen = null; state.taskMode = null; state.sqPane = null; renderTaskDetail(); return; }
+    const sp = e.target.closest("[data-sq-pane]"); if (sp) { state.sqPane = sp.dataset.sqPane || null; renderTaskDetail(); return; }
+    const tcur = taskStates().find(x => x.def.id === state.taskOpen), nm = tcur && tcur.def.name;
+    if (nm) {
+      const ss = e.target.closest("[data-sq-slot]"); if (ss) { await setTaskSlot(nm, ss.dataset.sqSlot); renderTaskDetail(); return; }
+      const sm = e.target.closest("[data-sq-min]");
+      if (sm) { const c = cfgOf(state.settings, nm), cur = c.min || 15, step = DIAL_SC[dialScale(cur + (+sm.dataset.sqMin > 0 ? 1 : 0))][3], nv = Math.max(1, +sm.dataset.sqMin > 0 ? (cur < step ? step : cur + step) : cur - DIAL_SC[dialScale(cur)][3]);
+        sqSave(nm, () => { ensureTask(nm).min = Math.max(1, Math.round(nv)); }); return; }
+      const spl = e.target.closest("[data-sq-place]"); if (spl) { sqSave(nm, () => { ensureTask(nm).place = spl.dataset.sqPlace; }); return; }
+      const sset = e.target.closest("[data-sq-set]");
+      if (sset) { const k = sset.dataset.sqSet, v = sset.dataset.v; sqSave(nm, () => { const t0 = ensureTask(nm); t0[k] = (k === "priority" || k === "avSeg") ? +v : v; }); return; }
+      const stg = e.target.closest("[data-sq-tog]"); if (stg) { const k = stg.dataset.sqTog; sqSave(nm, () => { const t0 = ensureTask(nm); t0[k] = !t0[k]; }); return; }
+      const prm = e.target.closest("[data-sq-pair-rm]"); if (prm) { sqSave(nm, () => setPairRule(nm, prm.dataset.name, prm.dataset.sqPairRm, false)); return; }
+    }
 
     // 状況の操作
     if (e.target.closest("[data-task-delete]")) {
@@ -5627,12 +5950,10 @@ function bind(){
   document.getElementById("te-p").addEventListener("change", e => { state.teP = e.target.value; renderSettings(); });
   // 設定の欄は、上の横並びの切り替えで1つずつ出す(最後に開いていた欄を覚えておく)
   const SEG_KEY = "roadmap-setseg", secs = Array.from(document.querySelectorAll("#view-settings details.fold-sec"));
-  const showSec = name => { secs.forEach(d => { const on = d.dataset.sec === name; d.hidden = !on; if (on) d.open = true; });
-    document.querySelectorAll("#setseg button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.seg === name))); lsSet(SEG_KEY, name); };
+  const showSec = name => { state.setSec = name || null; secs.forEach(d => { const on = d.dataset.sec === name; d.hidden = !on; if (on) d.open = true; }); renderSetMenu(); };
   document.getElementById("view-settings").classList.add("tabbed");
-  document.getElementById("setseg").innerHTML = secs.map(d => '<button type="button" role="tab" data-seg="' + esc(d.dataset.sec) + '">' + esc(d.dataset.sec) + "</button>").join("");
-  document.getElementById("setseg").addEventListener("click", e => { const b = e.target.closest("[data-seg]"); if (b) showSec(b.dataset.seg); });
-  showSec(secs.some(d => d.dataset.sec === lsGet(SEG_KEY, "")) ? lsGet(SEG_KEY, "") : "タスク");
+  document.getElementById("setseg").addEventListener("click", e => { const b = e.target.closest("[data-seg]"); if (b) showSec(b.dataset.seg || null); });
+  showSec(null);
   // 各欄の開閉を覚えておく(切り替えの形では使わない)
   const SEC_KEY = "roadmap-secs";
   const secOpen = lsGet(SEC_KEY, { "タスク": true });
