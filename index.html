@@ -669,6 +669,12 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .as-crl{font-size:.7rem;color:var(--sub);min-height:1em}
 .as-val{display:flex;align-items:center;gap:.5rem}.as-val input{flex:1;accent-color:var(--ink)}
 .sq-doors .sq-door{font-size:.74rem;padding:.5rem .4rem;gap:.3rem;white-space:nowrap;min-width:0}.as-val b{min-width:2.4rem;text-align:right;font-variant-numeric:tabular-nums}
+.as-evo{margin:.6rem 0 .2rem;border:1.5px solid var(--ink);border-radius:12px;padding:.5rem .6rem;background:#FFFCF4}.as-evo>b{font-size:.84rem}.as-evo p{font-size:.72rem;color:var(--sub);margin:.15rem 0 .35rem}
+.as-ev{display:grid;grid-template-columns:2rem 1fr 4.6rem;gap:.45rem;align-items:center;font-size:.8rem;margin:.25rem 0}
+.as-evt{position:relative;display:block}.as-evt input{width:100%;accent-color:var(--ink);position:relative;z-index:1;background:transparent}
+.as-evt i{position:absolute;top:50%;width:2px;height:16px;background:#B9B1A4;transform:translate(-1px,-50%)}.as-evt i.m50{left:25%}.as-evt i.m100{left:50%;background:#DCD5C7}
+.as-ev b{text-align:right;font-variant-numeric:tabular-nums}.as-ev b small{display:block;font-weight:400;color:var(--sub);font-size:.62rem;white-space:nowrap}
+.as-evr{font-size:.8rem;background:var(--sheet);border-radius:8px;padding:.3rem .5rem;margin-top:.25rem}.as-evr b{font-size:.95rem}.as-evr small{color:var(--sub);margin-left:.3rem}
 .as-w{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:.4rem .55rem;font-size:.78rem;margin:.5rem 0}.as-w b{font-size:1.05rem}
 .sq-doors{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem;margin:.7rem 0 .2rem}
 .sq-door{display:flex;align-items:center;gap:.45rem;border:1px solid var(--rule);border-radius:14px;padding:.55rem .6rem;background:#fff;font-size:.8rem;font-weight:700;color:var(--ink)}
@@ -977,7 +983,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-01 r130";
+const APP_VERSION = "2026-12-01 r131";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2316,7 +2322,40 @@ function sqAssumeHtml(t){
     '<div class="sq-cardx"><h5>価値</h5><p class="qq-h">この省の目的にどれだけ効くか。0 = 関係ない、50 = ふつうの日課、100 = これだけで目的が大きく進む。省どうしの比べは重要度が受け持つので、ここでは考えない。</p>' +
       '<div class="as-val"><input data-as="value" type="range" min="0" max="100" step="5" value="' + val + '"><b data-as-vl>' + val + "</b></div></div>" +
     '<div class="as-w">重み = 時間 ' + min + "分 × 負荷(身体 + 精神)× 価値 ÷ 50 = <b data-as-w>" + (w != null ? w : "—") + "</b>" + (c.configured ? "" : "<br><small>どれくらい(所要時間)がまだ決まっていません。決めると重みも決まります。</small>") + "</div>" +
+    (t.def.assume ? asEvoHtml(t.def.assume) : "") +
     '<div class="row"><button type="button" class="btn" data-as-save>' + (t.def.assume ? "直す" : "決める") + '</button></div><p class="sq-note" id="sq-status"></p></div>';
+}
+// 想定を決め直したとき:新しい想定が前の物差しで何点か(量・質)。上げた分だけ国力の土地が大きくなる(assume.evo に足していく)
+function asEvoFactor(ev){ return (ev || []).reduce((f, e) => f * Math.max(0, +e.qty || 50) / 50 * Math.max(0, +e.qual || 50) / 50, 1); }
+function asEvoHtml(a){
+  const f = asEvoFactor(a.evo), sl = (k, lab) => '<div class="as-ev"><span>' + lab + '</span><span class="as-evt"><input type="range" min="0" max="200" step="1" value="50" data-as-ev="' + k + '"><i class="m50"></i><i class="m100"></i></span><b data-as-evv="' + k + '">50<small>変えていない</small></b></div>';
+  return '<div class="as-evo" data-as-evo hidden><b>新しい想定は、前の物差しで何点?</b><p>やり方を替えて想定を上げたときの分です(50 = 前と同じ、100 = 前の2倍)。上げた分だけ、このタスクの土地が大きくなります。</p>' +
+    sl("qty", "量") + sl("qual", "質") + '<div class="as-evr">土地 <b data-as-evf>×' + f.toFixed(2) + "</b>" + (f !== 1 ? '<small>(今まで ×' + f.toFixed(2) + ")</small>" : "") + "</div></div>";
+}
+function asEvoShow(auto){
+  const t = taskStates().find(x => x.def.id === state.taskOpen), box = document.querySelector("[data-as-evo]"); if (!t || !box || !t.def.assume) return;
+  const o = t.def.assume, a = sqAssumeRead();
+  const qCh = (+o.n || null) !== (a.n || null) || (o.unit || "") !== a.unit || (o.q50 || "") !== a.q50, kCh = (o.k50 || "") !== a.k50;
+  box.hidden = !(qCh || kCh);
+  const q = box.querySelector('[data-as-ev="qty"]'), k = box.querySelector('[data-as-ev="qual"]');
+  if (auto && +o.n > 0 && a.n > 0 && (o.unit || "") === a.unit) q.value = String(Math.round(50 * a.n / +o.n));   // 数で決まる想定は自動で
+  if (auto && !qCh) q.value = "50";
+  if (auto && !kCh) k.value = "50";
+  const lab = (el, k2) => { const v = +el.value, o2 = box.querySelector('[data-as-evv="' + k2 + '"]');
+    const sub = v === 50 ? "変えていない" : k2 === "qty" && +o.n > 0 && a.n > 0 && (o.unit || "") === a.unit ? (+o.n) + (o.unit || "") + "→" + a.n + (a.unit || "") : v > 50 ? "上げた" : "下げた";
+    o2.innerHTML = v + "<small>" + esc(sub) + "</small>"; };
+  lab(q, "qty"); lab(k, "qual");
+  const f = asEvoFactor((o.evo || []).concat([{ qty: +q.value, qual: +k.value }]));
+  box.querySelector("[data-as-evf]").textContent = "×" + f.toFixed(2);
+}
+function asEvoRead(){
+  const t = taskStates().find(x => x.def.id === state.taskOpen), box = document.querySelector("[data-as-evo]");
+  const old = (t && t.def.assume && t.def.assume.evo) || [];
+  if (!box || box.hidden) return old.slice();
+  const q = +box.querySelector('[data-as-ev="qty"]').value, k = +box.querySelector('[data-as-ev="qual"]').value;
+  if (q === 50 && k === 50) return old.slice();
+  const o = t.def.assume, a = sqAssumeRead(), num = +o.n > 0 && a.n > 0 && (o.unit || "") === a.unit;
+  return old.concat([{ date: taskDay(), qty: q, qual: k, from: num ? (+o.n) + (o.unit || "") : "", to: num ? a.n + (a.unit || "") : "" }]);
 }
 function asWeightShow(){ const t = taskStates().find(x => x.def.id === state.taskOpen), el = document.querySelector("[data-as-w]"); if (!t || !el) return; const a = sqAssumeRead(); el.textContent = a.body == null || a.mind == null ? "—" : assumeWeight(a, cfgOf(state.settings, t.def.name).min || 0); }
 function sqAssumeRead(){
@@ -5685,7 +5724,9 @@ function bind(){
     });
   });
 
-  document.getElementById("tk-detail").addEventListener("input", e => { if (e.target.matches('[data-as="value"]')) { const l = document.querySelector("[data-as-vl]"); if (l) l.textContent = e.target.value; asWeightShow(); } });
+  document.getElementById("tk-detail").addEventListener("input", e => { if (e.target.matches('[data-as="value"]')) { const l = document.querySelector("[data-as-vl]"); if (l) l.textContent = e.target.value; asWeightShow(); }
+    else if (e.target.matches('[data-as="n"],[data-as="unit"],[data-as="q50"],[data-as="k50"]')) asEvoShow(true);
+    else if (e.target.matches("[data-as-ev]")) asEvoShow(false); });
   document.getElementById("tk-detail").addEventListener("change", e => {
     const name = (taskStates().find(x => x.def.id === state.taskOpen) || { def: {} }).def.name; if (!name) return;
     const k = e.target.closest && e.target.closest("[data-sq-k]");
@@ -5706,10 +5747,11 @@ function bind(){
       if (!a.q50 || !a.k50) { if (st) st.textContent = "量と質の「50」(想定)は必ず書いてください。"; return; }
       if (a.body == null || a.mind == null) { if (st) st.textContent = "きつさは身体と精神の両方を選んでください(感じないなら 0)。"; return; }
       a.at = taskDay();
-      const w = assumeWeight(a, cfgOf(state.settings, t.def.name).min || 0);
+      const ev = asEvoRead(); if (ev.length) a.evo = ev;
+      const w = assumeWeight(a, cfgOf(state.settings, t.def.name).min || 0), grew = ev.length > ((t.def.assume && t.def.assume.evo) || []).length;
       await tgSetApply([t.def.id], { assume: a, weight: w });
       if (state.qqAfter && state.qqAfter.id === t.def.id) { const q = state.qqAfter; state.qqAfter = null; state.taskOpen = null; state.sqPane = null; renderTaskDetail(); qqOpen(q.id, q.where, q.day); tkStatus("想定を決めました。量と質を付けてください。"); return; }
-      state.sqPane = null; renderTaskDetail(); tkStatus("想定を保存しました(重み " + w + ")"); return;
+      state.sqPane = null; renderTaskDetail(); tkStatus("想定を保存しました(重み " + w + (grew ? "・土地 ×" + asEvoFactor(ev).toFixed(2) : "") + ")"); return;
     }
     const tcur = taskStates().find(x => x.def.id === state.taskOpen), nm = tcur && tcur.def.name;
     if (nm) {
