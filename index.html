@@ -641,7 +641,36 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .sq-pl{border:1.5px solid var(--rule);background:#fff;border-radius:14px;padding:.45rem .2rem .35rem;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.68rem;color:var(--sub)}
 .sq-pl i{width:2.1rem;height:2.1rem;border-radius:12px;display:grid;place-items:center;font-style:normal;background:color-mix(in srgb,var(--pc) 12%,#fff);color:var(--pc)}.sq-pl i svg{width:18px;height:18px}
 .sq-pl.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 8%,#fff);color:var(--ink);font-weight:700}
-.sq-doors{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin:.7rem 0 .2rem}
+/* 量と質のチェック(想定 = 50点) */
+.qqp{margin:.45rem 0 .2rem;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:.5rem .6rem .45rem}
+.qq-h{font-size:.78rem;color:var(--sub);margin:0 0 .4rem;line-height:1.5}
+.qq-b{display:flex;gap:.4rem;flex-wrap:wrap}
+.qq-sl{margin:.1rem 0 .45rem}
+.qq-lh{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem}.qq-lh b{font-size:.84rem}
+.qq-v{font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums}.qq-v.empty{color:#B9B1A4;font-size:.78rem;font-weight:400}
+.qqt{position:relative;height:32px;margin-top:.1rem;touch-action:none;cursor:pointer}
+.qqt .bg{position:absolute;left:0;right:0;top:13px;height:6px;border-radius:3px;background:#ECE7DE}
+.qqt .fill{position:absolute;left:0;top:13px;height:6px;border-radius:3px;background:var(--ink)}
+.qqt .mid{position:absolute;left:50%;top:7px;width:2px;height:18px;background:#B9B1A4;transform:translateX(-1px)}
+.qqt .knob{position:absolute;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-10px)}
+.qq-tk{display:flex;justify-content:space-between;font-size:.64rem;color:var(--sub)}.qq-tk span{flex:1;text-align:center}.qq-tk span:first-child{text-align:left}.qq-tk span:last-child{text-align:right}.qq-tk .m{font-weight:700;color:var(--ink)}
+.qq-cnt{display:flex;align-items:center;gap:.45rem;margin-top:.15rem}.qq-cnt button{width:2.1rem;height:2.1rem;border-radius:50%;border:1.5px solid var(--rule);background:#fff;font-weight:700;font-size:1rem}.qq-cnt b{font-size:1.05rem;min-width:3.4rem;text-align:center}.qq-cnt small{color:var(--sub);font-size:.72rem}
+.qq-an{font-size:.7rem;color:var(--sub);margin:.05rem 0 .15rem;line-height:1.45}
+.stop .tick.qq-on{border-color:#3D8A5A;color:#3D8A5A;background:#EAF4EE}
+/* 想定(直す板) */
+.as-g{border-top:1px solid var(--rule);padding:.45rem 0 .2rem}.as-g>b{font-size:.8rem}
+.as-r{display:grid;grid-template-columns:2.4rem 1fr;gap:.3rem .5rem;align-items:center;margin:.28rem 0;font-size:.78rem}
+.as-r>span{color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}.as-r>span.m{color:var(--ink);font-weight:700}
+.as-r input,.as-n input{width:100%;border:1px solid var(--rule);border-radius:8px;padding:.3rem .45rem;font:inherit;font-size:.8rem;background:#fff;min-width:0}
+.as-r input.must{border-color:var(--ink)}
+.as-n{display:flex;gap:.35rem;align-items:center;font-size:.78rem;margin:.25rem 0}.as-n input{width:4.5rem}.as-n small{color:var(--sub);font-size:.68rem;flex:1}
+.as-cr{display:flex;gap:2px;margin:.2rem 0 .1rem}.as-cr button{flex:1;min-width:0;border:1.5px solid var(--rule);background:#fff;border-radius:6px;padding:.25rem 0;font-size:.78rem;font-variant-numeric:tabular-nums}
+.as-cr button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.as-crl{font-size:.7rem;color:var(--sub);min-height:1em}
+.as-val{display:flex;align-items:center;gap:.5rem}.as-val input{flex:1;accent-color:var(--ink)}
+.sq-doors .sq-door{font-size:.74rem;padding:.5rem .4rem;gap:.3rem;white-space:nowrap;min-width:0}.as-val b{min-width:2.4rem;text-align:right;font-variant-numeric:tabular-nums}
+.as-w{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:.4rem .55rem;font-size:.78rem;margin:.5rem 0}.as-w b{font-size:1.05rem}
+.sq-doors{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem;margin:.7rem 0 .2rem}
 .sq-door{display:flex;align-items:center;gap:.45rem;border:1px solid var(--rule);border-radius:14px;padding:.55rem .6rem;background:#fff;font-size:.8rem;font-weight:700;color:var(--ink)}
 .sq-door i{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:10px;display:grid;place-items:center;background:var(--sheet);color:var(--sub)}.sq-door i svg{width:16px;height:16px}
 .sq-day{position:relative;height:.9rem;border-radius:999px;background:linear-gradient(90deg,#2E3A5C 0 25%,#F4D98A 25% 50%,#F2B870 50% 75%,#3E4A8C 75%);opacity:.9;margin:.2rem 0 .1rem}
@@ -948,7 +977,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-01 r129";
+const APP_VERSION = "2026-12-01 r130";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1473,7 +1502,7 @@ function buildPlan(tasksDoc, settings, doneLocal, events, nowMin){
   // 手で付けた優先度(-2〜+2)は 0.5〜1.5 倍の係数として掛ける。
   function rawValue(task, c){
     const mw = Math.max(0, ...(task.ministries || []).map(m => +weights[m] || 0));
-    const w = (+task.weight > 0) ? +task.weight : 1;
+    const tk0 = taskByName(task.name), w = tk0 ? effW(tk0.def) : ((+task.weight > 0) ? +task.weight : 1);
     return w * Math.max(mw, 1) * (1 + 0.25 * c.priority);
   }
   // 今日の候補のうち最大を10として揃える。場所・型の加点と同じ物差しにするため
@@ -1981,7 +2010,7 @@ const GOV_EL = { "防復": ["被害を抑える", "初動", "修復", "補填"],
 function computeGovernance(){
   const E = window.TaskEngine, today = taskDay(), last = addDays(today, -1), ts = taskStates().filter(t => t.def && t.rep);
   if (!ts.length) return null;
-  const W = {}, tags = {}; ts.forEach(t => { W[t.def.id] = Math.max(0.1, +t.def.weight || 1); tags[t.def.id] = t.def.ministries || []; });
+  const W = {}, tags = {}; ts.forEach(t => { W[t.def.id] = Math.max(0.1, effW(t.def)); tags[t.def.id] = t.def.ministries || []; });
   const totalW = Object.values(W).reduce((a, b) => a + b, 0) || 1, share = id => (W[id] || 1) / totalW;
   const rows = {}; let first = last; ts.forEach(t => { const m = {}; (t.rep.days || []).forEach(r => { m[r.date] = r; if (r.date < first) first = r.date; }); rows[t.def.id] = m; });
   const keys = ["統治", "防復", "安寧"].concat(GOV_EL["防復"], GOV_EL["安寧"]), val = {}, series = {}, scenes = [];
@@ -2050,7 +2079,7 @@ function feelAt(entries, e, day){   // 時勢・偉業の記録が、その日�
 }
 function computePrestige(){
   const today = taskDay(), last = addDays(today, -1), ts = taskStates().filter(t => t.def && t.rep); if (!ts.length) return null;
-  const W = {}; ts.forEach(t => { W[t.def.id] = Math.max(0.1, +t.def.weight || 1); }); const totalW = Object.values(W).reduce((a, b) => a + b, 0) || 1;
+  const W = {}; ts.forEach(t => { W[t.def.id] = Math.max(0.1, effW(t.def)); }); const totalW = Object.values(W).reduce((a, b) => a + b, 0) || 1;
   const shareOf = list => list.reduce((a, t) => a + W[t.def.id], 0) / totalW, unit = 1 / ts.length;   // 結びつきがない約束は、タスク1つ分の重さ
   const laplace = (sum, n) => (sum + 1) / (n + 2), r1 = v => Math.round(v * 10) / 10, r3 = v => Math.round(v * 1000) / 1000;
   const execBefore = (list, day) => { let s0 = 0, n = 0; (list.length ? list : ts).forEach(t => (t.rep.days || []).forEach(r => { if (r.date < day && r.ratio != null) { s0 += Math.min(1, +r.ratio || 0); n++; } })); return laplace(s0, n); };
@@ -2169,6 +2198,132 @@ function nowMinutes(){
   return window.__roadmapNowMin != null ? window.__roadmapNowMin : (h < 5 ? h + 24 : h) * 60 + m;
 }
 
+
+/* ───────── 量と質のチェック:タスクごとに想定(50点の状態)を決め、0〜100で付ける ───────── */
+// きつさの目盛り(ボルグの CR10)。言葉の付いた数だけ言葉を出す
+const CR10 = { 0: "何も感じない", 1: "とても弱い", 2: "弱い", 3: "中くらい", 5: "強い", 7: "とても強い", 10: "これ以上ない" };
+// 重み = 想定1回分の時間(分)× 負荷(身体 + 精神)× 価値 ÷ 50
+// 物差しをそろえた重み(毎朝の計算と同じ):想定がまだのタスクは想定を決めたタスクの重みの中央値、治めているタスクの平均が 1 になるように割る
+let EFFW = { ts: null, m: {} };
+function effW(def){
+  const ts = taskStates();
+  if (EFFW.ts !== ts) {
+    const raw = d => d.weight != null && d.weight !== "" ? +d.weight || 0 : 1;
+    const as = ts.filter(t => t.def.assume).map(t => raw(t.def)).sort((a, b) => a - b), n = as.length;
+    const med = n ? (n % 2 ? as[(n - 1) / 2] : (as[n / 2 - 1] + as[n / 2]) / 2) : null, m = {};
+    ts.forEach(t => { let v = t.def.assume || med == null ? raw(t.def) : med; if (!t.def.assume && med == null && !(v > 0)) v = 1; m[t.def.id] = Math.max(0, v); });
+    const gov = ts.filter(t => !["アーカイブ", "休止中", "達成済み", "実験終了"].includes(t.status)).map(t => m[t.def.id]), sum = gov.reduce((a, b) => a + b, 0), mean = gov.length && sum > 0 ? sum / gov.length : 1;
+    Object.keys(m).forEach(k => { m[k] /= mean; }); EFFW = { ts, m };
+  }
+  return EFFW.m[def.id] != null ? EFFW.m[def.id] : ((+def.weight > 0) ? +def.weight : 1);
+}
+function assumeWeight(a, min){ if (!a) return null; return Math.round((+min || 0) * ((+a.body || 0) + (+a.mind || 0)) * ((+a.value || 0) / 50) * 10) / 10; }
+const qqRound = x => Math.round(x * 10) / 10;
+function qqTrack(k, v, ticks){
+  const has = v != null, w = has ? Math.max(0, Math.min(100, v)) : 0;
+  return '<div class="qqt" data-qq-k="' + k + '"><span class="bg"></span>' + (has ? '<span class="fill" style="width:' + w + '%"></span>' : "") + '<span class="mid"></span>' + (has ? '<span class="knob" style="left:' + w + '%"></span>' : "") + "</div>" +
+    '<div class="qq-tk">' + ticks.map((x, i) => '<span class="' + (i === 2 ? "m" : "") + '">' + esc(x) + "</span>").join("") + "</div>";
+}
+function qqSlider(label, k, v, ticks, an){
+  return '<div class="qq-sl"><div class="qq-lh"><b>' + label + '</b><span class="qq-v' + (v == null ? " empty" : "") + '" data-qq-v="' + k + '">' + (v == null ? "触って決める" : Math.round(v)) + "</span></div>" + qqTrack(k, v, ticks) + (an ? '<p class="qq-an">' + an + "</p>" : "") + "</div>";
+}
+// その行の下に出す欄。where は today(今日)・ck(チェック)・bulk(まとめて)
+function qqHtml(t, where){
+  const q = state.qq; if (!q || q.where !== where || (where !== "bulk" && q.id !== t.def.id)) return "";
+  const x = '<button type="button" class="btn ghost sm" data-qq-x>やめる</button>';
+  if (where === "bulk") return '<div class="qqp"><p class="qq-h">' + q.ids.length + "件をまとめて完了にします。量と質を入れると完了になります(想定がまだのタスクは外します)。</p>" +
+    qqSlider("量", "qty", q.qty, ["0", "半分", "想定", "1.5倍", "2倍"]) + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"]) + '<div class="qq-b">' + x + "</div></div>";
+  const a = t.def.assume;
+  if (!a) return '<div class="qqp"><p class="qq-h">このタスクの想定(50点になる状態)がまだありません。初めてのチェックの前に決めておくと、毎回同じ物差しで付けられます。</p><div class="qq-b"><button type="button" class="btn sm" data-qq-assume="' + esc(t.def.id) + '">想定を決める</button>' + x + "</div></div>";
+  const num = +a.n > 0, unit = a.unit || "";
+  const qty = num ? '<div class="qq-sl"><div class="qq-lh"><b>量</b><span class="qq-v">' + Math.round(Math.min(100, 50 * q.cnt / +a.n)) + '</span></div><div class="qq-cnt"><button type="button" data-qq-cnt="-1" aria-label="へらす">−</button><b>' + q.cnt + esc(unit) +
+      '</b><button type="button" data-qq-cnt="1" aria-label="ふやす">＋</button><small>想定 ' + (+a.n) + esc(unit) + " = 50点</small></div>" + (a.q100 ? '<p class="qq-an">100:' + esc(a.q100) + "</p>" : "") + "</div>"
+    : qqSlider("量", "qty", q.qty, ["0", "半分", a.q50 || "想定", "1.5倍", "2倍"], a.q100 ? "100:" + esc(a.q100) : "");
+  const an = ["50:" + esc(a.k50 || "ふつう"), a.k100 ? "100:" + esc(a.k100) : "", a.k0 ? "0:" + esc(a.k0) : ""].filter(Boolean).join(" / ");
+  return '<div class="qqp">' + qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + '<p class="qq-an">量と質を入れると完了になります。</p><div class="qq-b">' + x + "</div></div>";
+}
+// 欄を開く。想定に数があれば、量は想定の数から始める
+function qqOpen(id, where, day){
+  const t = taskStates().find(x => x.def.id === id); if (!t) return;
+  const a = t.def.assume;
+  state.qq = { id, where, day, qty: null, qual: null, cnt: a && +a.n > 0 ? +a.n : null };
+  renderToday(); if (where === "ck") renderTasks();
+}
+function qqRerender(){ const q = state.qq; if (!q) { renderToday(); renderTasks(); return; } if (q.where === "today") renderToday(); else renderTasks(); }
+// 量と質がそろったら完了にする
+async function qqMaybeCommit(){
+  const q = state.qq; if (!q) return;
+  if (q.where === "bulk") {
+    if (q.qty == null || q.qual == null) return;
+    const day = q.day, ts = q.ids.map(id => taskStates().find(x => x.def.id === id)).filter(Boolean), ok = ts.filter(t => t.def.assume), skip = ts.length - ok.length, before = {};
+    state.qq = null;
+    ok.forEach(t => { before[t.def.id] = Object.assign({}, (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[t.def.id] || {})); });
+    await commitAppLog(day, () => ok.forEach(t => setAppRecord(day, t.def.id, { check: "完了", qty: q.qty, qual: q.qual, ratio: qqRound(q.qty * 2), quality: qqRound(1 + q.qual * 0.08) })));
+    showToast(ok.length + "件を量 " + q.qty + "・質 " + q.qual + " で完了にしました" + (skip ? "(想定がまだの " + skip + "件は外しました)" : ""),
+      () => commitAppLog(day, () => ok.forEach(t => { const b = before[t.def.id]; setAppRecord(day, t.def.id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null }); })));
+    renderTasks(); return;
+  }
+  const t = taskStates().find(x => x.def.id === q.id); if (!t || !t.def.assume) return;
+  const a = t.def.assume, num = +a.n > 0;
+  if ((num ? q.cnt == null : q.qty == null) || q.qual == null) return;
+  const qty = num ? qqRound(Math.min(100, 50 * q.cnt / +a.n)) : q.qty, ratio = num ? qqRound(q.cnt / +a.n * 100) : qqRound(q.qty * 2);
+  const patch = { check: "完了", qty, qual: q.qual, ratio, quality: qqRound(1 + q.qual * 0.08) };
+  if (num) patch.did = q.cnt;
+  const day = q.day, id = q.id, b = Object.assign({}, (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || {}));
+  state.qq = null;
+  await commitAppLog(day, () => setAppRecord(day, id, patch));
+  showToast("「" + t.def.name + "」を" + (num ? q.cnt + (a.unit || "") : "量 " + Math.round(qty)) + "・質 " + q.qual + " で完了にしました" + natGlowFor(t),
+    () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, did: b.did ?? null })));
+}
+// 目盛りを指で触る・なぞる(画面は描き直さず、その目盛りだけ動かす。スクロールの位置も変えない)
+(function(){
+  let drag = null;
+  const setV = (el, ev) => {
+    const r = el.getBoundingClientRect(), v = Math.max(0, Math.min(100, Math.round((ev.clientX - r.left) / r.width * 100)));
+    state.qq[el.dataset.qqK] = v;
+    let fill = el.querySelector(".fill"), knob = el.querySelector(".knob");
+    if (!fill) { fill = document.createElement("span"); fill.className = "fill"; el.insertBefore(fill, el.querySelector(".mid")); }
+    if (!knob) { knob = document.createElement("span"); knob.className = "knob"; el.appendChild(knob); }
+    fill.style.width = v + "%"; knob.style.left = v + "%";
+    const box = el.closest(".qqp"), lab = box && box.querySelector('[data-qq-v="' + el.dataset.qqK + '"]'); if (lab) { lab.textContent = v; lab.classList.remove("empty"); }
+  };
+  document.addEventListener("pointerdown", e => { const el = e.target.closest && e.target.closest(".qqt"); if (!el || !state.qq) return; e.preventDefault(); drag = el; try { el.setPointerCapture(e.pointerId); } catch (x) {} setV(el, e); });
+  document.addEventListener("pointermove", e => { if (drag && state.qq) setV(drag, e); });
+  const end = () => { if (!drag) return; drag = null; qqMaybeCommit(); };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  document.addEventListener("click", e => {
+    if (!state.qq) return;
+    if (e.target.closest("[data-qq-x]")) { state.qq = null; qqRerender(); return; }
+    const c = e.target.closest("[data-qq-cnt]"); if (c) { state.qq.cnt = Math.max(0, (state.qq.cnt || 0) + (+c.dataset.qqCnt)); qqRerender(); return; }
+    const as = e.target.closest("[data-qq-assume]"); if (as) { state.qqAfter = state.qq; state.taskOpen = as.dataset.qqAssume; state.taskMode = null; state.sqPane = "assume"; renderTaskDetail(); return; }
+  });
+})();
+// 直す板の「想定」:量と質の 0・50・100、想定の数、きつさ(身体・精神)、価値。決めると重みも決まる
+function sqAssumeHtml(t){
+  const a = t.def.assume || {}, c = cfgOf(state.settings, t.def.name), min = c.min || 0;
+  const row = (k, n, ph, must) => '<div class="as-r"><span class="' + (must ? "m" : "") + '">' + n + '</span><input data-as="' + k + '" value="' + esc(a[k] || "") + '" placeholder="' + esc(ph) + '"' + (must ? ' class="must"' : "") + "></div>";
+  const cr = k => '<div class="as-cr" data-as-cr="' + k + '">' + Array.from({ length: 11 }, (_, i) => '<button type="button" data-v="' + i + '" aria-pressed="' + (a[k] != null && +a[k] === i) + '">' + i + "</button>").join("") + '</div><div class="as-crl" data-as-crl="' + k + '">' + (a[k] != null ? esc(CR10[+a[k]] || "") : "") + "</div>";
+  const val = a.value != null ? +a.value : 50;
+  const w = a.body == null || a.mind == null ? null : assumeWeight(Object.assign({ value: val }, a), min);
+  return '<div class="sq-body">' +
+    '<div class="sq-cardx"><h5>量</h5><p class="qq-h">50点 = いつもの1回分(想定)。数で数えられるなら想定の数を入れると、チェックのときに数で付けられる(想定の2倍で100点)。</p>' +
+      '<div class="as-n">想定の数<input data-as="n" type="number" min="0" step="any" value="' + (+a.n > 0 ? +a.n : "") + '" placeholder="なし"><input data-as="unit" value="' + esc(a.unit || "") + '" placeholder="単位(語・食分)" style="width:6.5rem"></div>' +
+      row("q0", "0", "例:何もしていない") + row("q50", "50", "例:1食分", true) + row("q100", "100", "例:2食分") + "</div>" +
+    '<div class="sq-cardx"><h5>質</h5><p class="qq-h">50点 = いつもどおりの出来。0 と 100 も書いておくと、その日の気分ではなく基準と比べて付けられる。</p>' +
+      row("k0", "0", "例:水で流しただけ") + row("k50", "50", "例:洗剤で洗って水切りまで", true) + row("k100", "100", "例:シンクと排水口まで") + "</div>" +
+    '<div class="sq-cardx"><h5>きつさ(想定1回分)</h5><p class="qq-h">0〜10。言葉に当てはめて選ぶ(5 = 強い、10 = これ以上ない)。慣れて楽になっても付け直さなくてよい。</p>' +
+      '<div class="as-g" style="border:none;padding-top:0"><b>身体</b>' + cr("body") + '</div><div class="as-g"><b>精神</b>' + cr("mind") + "</div></div>" +
+    '<div class="sq-cardx"><h5>価値</h5><p class="qq-h">この省の目的にどれだけ効くか。0 = 関係ない、50 = ふつうの日課、100 = これだけで目的が大きく進む。省どうしの比べは重要度が受け持つので、ここでは考えない。</p>' +
+      '<div class="as-val"><input data-as="value" type="range" min="0" max="100" step="5" value="' + val + '"><b data-as-vl>' + val + "</b></div></div>" +
+    '<div class="as-w">重み = 時間 ' + min + "分 × 負荷(身体 + 精神)× 価値 ÷ 50 = <b data-as-w>" + (w != null ? w : "—") + "</b>" + (c.configured ? "" : "<br><small>どれくらい(所要時間)がまだ決まっていません。決めると重みも決まります。</small>") + "</div>" +
+    '<div class="row"><button type="button" class="btn" data-as-save>' + (t.def.assume ? "直す" : "決める") + '</button></div><p class="sq-note" id="sq-status"></p></div>';
+}
+function asWeightShow(){ const t = taskStates().find(x => x.def.id === state.taskOpen), el = document.querySelector("[data-as-w]"); if (!t || !el) return; const a = sqAssumeRead(); el.textContent = a.body == null || a.mind == null ? "—" : assumeWeight(a, cfgOf(state.settings, t.def.name).min || 0); }
+function sqAssumeRead(){
+  const box = document.getElementById("tk-detail"), v = k => { const el = box.querySelector('[data-as="' + k + '"]'); return el ? el.value.trim() : ""; };
+  const cr = k => { const b = box.querySelector('[data-as-cr="' + k + '"] [aria-pressed="true"]'); return b ? +b.dataset.v : null; };
+  return { n: +v("n") > 0 ? +v("n") : null, unit: v("unit"), q0: v("q0"), q50: v("q50"), q100: v("q100"), k0: v("k0"), k50: v("k50"), k100: v("k100"), body: cr("body"), mind: cr("mind"), value: +v("value") };
+}
 // 国の帯:国力の数字と、国の領土(省ごとの 土地 × 重要度、クリア中は斜線)・国の支配(タスクの省ごとの割合)の2本。済みにしたタスクの省を光らせる
 function renderNatMini(){
   const el = document.getElementById("nat-mini"); if (!el) return;
@@ -2189,6 +2344,7 @@ function natGlowFor(tk){
   setTimeout(() => { if (state.natGlow && state.natGlow.until <= Date.now()) renderNatMini(); }, 4100);
   return " → 国の支配:" + tags.map(t => minName(t)).join("・");
 }
+const gt0 = name => { const t = taskByName(name); return !!(t && state.qq && state.qq.id === t.def.id); };
 function renderToday(){
   if (isHiddenView("view-today")) return;
   renderNatMini();
@@ -2394,11 +2550,12 @@ function stopHtml(it, time, places){
     '<span class="t">' + esc(done ? "済" : time) + '</span><span class="line"></span>' +
     '<div class="body"><div class="row-in"><div class="txt">' +
     '<div class="name">' + (done ? nameHtml(it.task.name) : tjNameHtml(taskByName(it.task.name), it.task.name) + hgHtml(it.task.reach ? 1 : it.task.preReach ? 2 : 0)) + '</div><div class="meta">' + meta.join("") + "</div>" + nag +
-    '</div>' + (() => { const gt = done && taskByName(it.task.name), gm = gt && growMark(gt.status); return '<button type="button" class="tick' + (done ? " on" : "") + (gm ? " " + gm[0] : "") + '" ' + act + ">" + (done ? (gm ? gm[1] : "✓") : "○") + "</button>"; })() +
+    '</div>' + (() => { const gt = done && taskByName(it.task.name), gm = gt && growMark(gt.status); return '<button type="button" class="tick' + (done ? " on" : "") + (gm ? " " + gm[0] : "") + (!done && state.qq && state.qq.where === "today" && gt0(it.task.name) ? " qq-on" : "") + '" ' + act + ">" + (done ? (gm ? gm[1] : "✓") : "○") + "</button>"; })() +
     (() => { const tk = taskByName(it.task.name); return tk && tk.row ? '<button type="button" class="tmore2" data-tmenu="' + esc(it.task.name) + '" aria-expanded="' + (state.tmenu === it.task.name) + '" aria-label="付け方を選ぶ">' + rmIc("dots") + "</button>" : ""; })() +
     "</div>" + (() => { const tk = taskByName(it.task.name); if (!tk || !tk.row || state.tmenu !== it.task.name) return "";
       return '<div class="tpick">' + [["完了", "完了", "ok", "check"], ["不実行", "不実行", "no", "x"], ["今日は該当しない", "該当しない", "na", "z"]].map(([v, l, k, icn]) => '<button type="button" class="tp ' + k + '" data-tset="' + esc(v) + '" data-tid="' + esc(tk.def.id) + '"><i>' + rmIc(icn, 3) + "</i>" + l + "</button>").join("") +
-        '<button type="button" class="tp rec" data-record="' + esc(tk.def.id) + '"><i>' + rmIc("pen", 2.4) + "</i>記録</button></div>"; })() + "</div></div>";
+        '<button type="button" class="tp rec" data-record="' + esc(tk.def.id) + '"><i>' + rmIc("pen", 2.4) + "</i>記録</button></div>"; })() +
+    (() => { const tk = !done && taskByName(it.task.name); return tk && tk.row ? qqHtml(tk, "today") : ""; })() + "</div></div>";
 }
 
 
@@ -3156,7 +3313,7 @@ function taskByName(name){
 // タスクの行のその場で、重みと1日の分量(貯金)を直す欄
 function wqEditHtml(t){
   const id = esc(t.def.id);
-  return '<div class="wq-box" data-wq-box="' + id + '"><div class="grid2"><div class="f"><label>重み</label><input data-wq="weight" type="number" step="any" min="0" value="' + ((+t.def.weight > 0) ? +t.def.weight : "") + '" placeholder="1"></div>' +
+  return '<div class="wq-box" data-wq-box="' + id + '"><div class="grid2"><div class="f"><label>重み' + (t.def.assume ? "(想定から計算。直す板の「想定」で直す)" : "") + '</label><input data-wq="weight" type="number" step="any" min="0" value="' + ((+t.def.weight >= 0 && t.def.weight != null) ? +t.def.weight : "") + '" placeholder="1"' + (t.def.assume ? " disabled" : "") + "></div>" +
     '<div class="f"><label>1日の目標量(空なら完了/未完了で数える)</label><input data-wq="goal" type="number" step="any" min="0" value="' + (+t.def.goal > 0 ? +t.def.goal : "") + '" placeholder="なし"></div>' +
     '<div class="f"><label>1日の分量(貯金。空なら使わない)</label><input data-wq="quota" type="number" step="any" min="0" value="' + (+t.def.quota > 0 ? +t.def.quota : "") + '" placeholder="使わない"></div></div>' +
     '<div class="row"><button type="button" class="btn" data-wq-save="' + id + '">保存する</button><button type="button" class="btn ghost" data-wq-x>やめる</button></div></div>';
@@ -3821,7 +3978,7 @@ function prioScore(t){
   const mw = Math.max(1, ...(t.def.ministries || []).map(m => +w[m] || 0));
   const manual = +(((state.settings.tasks || {})[t.def.name] || {}).priority) || 0;
   const R = Math.max(1, +((state.settings.weights || {}).reach) || 3);
-  return ((+t.def.weight > 0) ? +t.def.weight : 1) * mw * (1 + 0.25 * manual) * (isReach(t) ? R : 1);
+  return effW(t.def) * mw * (1 + 0.25 * manual) * (isReach(t) ? R : 1);
 }
 // 定着度。常連ほど上に。熟達→定着→進行中→新規の順、同じ段階なら連続が長いほど上
 const SETTLE_RANK = { "熟達": 6, "定着": 5, "進行中": 4, "新規": 3, "実験": 2, "随時": 2, "要再設定": 1 };
@@ -3864,7 +4021,7 @@ function renderTodayRecords(list){
   let html = '<div class="rec-list"><h2>' + (yday ? "昨日(" + day.slice(5).replace("-", "/") + ")の記録" : "今日の記録") + '　<span style="font-size:.8rem;color:var(--sub);font-weight:400">' +
              fin.length + " / " + (today.length - naN) + (naN ? "(該当しない " + naN + ")" : "") + (filtering ? "　絞り込み " + open.length + "件" : "") + "</span></h2>" +
              (yday ? '<p class="notice" style="font-size:.84rem">昨日の記録を直しています。直すと、今日の累計・連続・状況もすぐに数え直されます。国力には明日の朝の計算から入ります。</p>' : "") +
-             (open.length > 1 ? '<details class="ck-bulk2"><summary>まとめて ▾</summary><div class="ck-bulk"><span>' + (filtering ? "絞り込んだ " : "表示中の ") + "<b>" + open.length + "</b>件をまとめて</span>" +
+             qqHtml(null, "bulk") + (open.length > 1 ? '<details class="ck-bulk2"><summary>まとめて ▾</summary><div class="ck-bulk"><span>' + (filtering ? "絞り込んだ " : "表示中の ") + "<b>" + open.length + "</b>件をまとめて</span>" +
                [["完了", "完了"], ["不実行", "不実行"], ["今日は該当しない", "該当しない"], ["", "付けていない状態に戻す"]].map(([v, l]) => '<button type="button" class="btn ghost sm" data-ck-bulk="' + esc(v) + '">' + l + "</button>").join("") + "</div></details>" : "");
   const recRow = t => {
     const done = isDone(t), miss = t.check === "不実行", na = isNA(t), od = isOd(t);
@@ -3881,7 +4038,7 @@ function renderTodayRecords(list){
       (pos ? '<button type="button" class="cyc-pos" data-tjopen="' + esc(t.def.id) + '" aria-label="サイクルの現在地と今日の手順">' + cycleChipHtml(pos) + "</button>" : "") + "</div>" +
       '<button type="button" class="q' + (done ? " on" : miss ? " ng" : na ? " na" : "") + (od && !done && !miss ? " od" : "") + (done && growMark(t.status) ? " " + growMark(t.status)[0] : "") + '" data-quick="' + esc(t.def.id) +
       '" aria-label="' + esc(t.def.name) + (od && !done && !miss ? "(随時・眠っている)" : "") + (done ? "を今日は該当しないにする" : na ? "を未実行にする" : miss ? "の記録を消す" : "を完了にする") + '">' + (done ? (growMark(t.status) ? growMark(t.status)[1] : "✓") : miss ? "✕" : od ? '<span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>' : na ? "―" : "○") + "</button>" +
-      '<button type="button" class="more rmore" data-record="' + esc(t.def.id) + '" aria-label="記録">' + rmIc("dots") + "</button></div>";
+      '<button type="button" class="more rmore" data-record="' + esc(t.def.id) + '" aria-label="記録">' + rmIc("dots") + "</button></div>" + qqHtml(t, "ck");
   };
   const byName = (a, b) => a.def.name.localeCompare(b.def.name, "ja");
   if (mode === "slot") {
@@ -3988,10 +4145,9 @@ function renderRecordSheet(){
         '<div class="f"><label for="rc-next">次回の予約</label><input id="rc-next" data-rk="nextBooking" type="text" value="' + esc(r.nextBooking || "") + '"></div>' +
         '<div class="f"><label>かかった時間</label><div class="dur"><input data-rk="min" type="number" min="0" placeholder="分" value="' + (sec ? Math.floor(sec / 60) : "") +
           '">分<input data-rk="sec" type="number" min="0" max="59" placeholder="秒" value="' + (sec ? Math.round(sec % 60) : "") + '">秒</div></div>' +
-        '<div class="f"><label for="rc-q">質(1〜9)</label><select id="rc-q" data-rk="quality"><option value="">—</option>' +
-          [1,2,3,4,5,6,7,8,9].map(n => '<option' + (+r.quality === n ? " selected" : "") + ">" + n + "</option>").join("") + "</select></div>" +
-        ((+d.goal || +d.quota) > 0 ? '<div class="f"><label for="rc-did">やった量(目標 ' + (+d.goal || +d.quota) + ')</label><input id="rc-did" data-rk="did" type="number" step="any" min="0" value="' + (r.did != null ? r.did : "") + '"></div>'
-          : '<div class="f"><label for="rc-ratio">実行率(%。どのくらいやれたか)</label><input id="rc-ratio" data-rk="ratio" type="number" step="any" min="0" placeholder="例:30" value="' + (r.ratio != null ? r.ratio : "") + '"></div>') +
+        '<div class="f"><label for="rc-qty">量(0〜100。想定 = 50' + (d.assume && d.assume.q50 ? ":" + esc(d.assume.q50) : "") + ')</label><input id="rc-qty" data-rk="qty" type="number" step="1" min="0" max="100" value="' + (r.qty != null ? r.qty : r.ratio != null ? Math.min(100, Math.round(r.ratio / 2)) : "") + '"></div>' +
+        '<div class="f"><label for="rc-qual">質(0〜100。ふつう = 50)</label><input id="rc-qual" data-rk="qual" type="number" step="1" min="0" max="100" value="' + (r.qual != null ? r.qual : r.quality != null ? Math.round((r.quality - 1) / 0.08) : "") + '"></div>' +
+        ((+d.goal || +d.quota) > 0 ? '<div class="f"><label for="rc-did">やった量(目標 ' + (+d.goal || +d.quota) + ')</label><input id="rc-did" data-rk="did" type="number" step="any" min="0" value="' + (r.did != null ? r.did : "") + '"></div>' : "") +
         (isCompletion(t) ? '<div class="f"><label for="rc-pg">進捗率(%)' + (t.progressDate ? "　前回 " + esc(t.progressDate.slice(5)) : "") +
           '</label><input id="rc-pg" data-rk="progress" type="number" min="0" max="100" step="1" value="' + (t.progress != null ? Math.round(t.progress) : "") + '"></div>' : "") +
       "</div>" +
@@ -4092,6 +4248,7 @@ function renderTaskDetail(){
   const keep = box.scrollTop;
   box.innerHTML = pane === "state" ? sqHead(t, "状況・中身") + '<div class="sq-body sq-legacy">' + legacyHtml + "</div>"
     : pane === "build" ? sqHead(t, "組み立て") + sqBuildHtml(t)
+    : pane === "assume" ? sqHead(t, "想定") + sqAssumeHtml(t)
     : sqTopHtml(t, strip, dates);
   box.dataset.pane = pane || "top";
   if (box.dataset.last === (t.def.id + "|" + (pane || ""))) box.scrollTop = keep; else box.scrollTop = 0;
@@ -4135,6 +4292,7 @@ function sqTopHtml(t, strip, dates){
     '<div class="sq-two"><div class="sq-card"><h5>いつ</h5>' + sky + '</div><div class="sq-card"><h5>どれくらい' + (c.configured ? "" : '<span class="udot" title="未設定"></span>') + "</h5>" + dialHtml(c.min) + "</div></div>" +
     '<div class="sq-places">' + places + "</div>" +
     '<div class="sq-doors"><button type="button" class="sq-door" data-sq-pane="build"><i>' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></i>組み立て</button>' +
+      '<button type="button" class="sq-door" data-sq-pane="assume"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M12 18V6"/><path d="M8 10l4-4 4 4"/></svg></i>想定' + (t.def.assume ? "" : '<span class="udot" title="まだ"></span>') + "</button>" +
       '<button type="button" class="sq-door" data-sq-pane="state"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>状況・中身</button></div></div>';
 }
 // 組み立て:時刻・並べ方・ながら・しないタスク・きっかけ(押すとすぐ保存)
@@ -4208,6 +4366,8 @@ function setAppRecord(day, id, patch){
   // 済みにした時刻を残す(今日の分だけ)。流れを見つけるのに使う
   if ("check" in patch) {
     patch = Object.assign({}, patch);
+    // 完了でなくしたら、その日の量と質(実行率)は外す(不実行なのに実行率が残らないように)
+    if (!window.TaskEngine.DONE.has(patch.check)) ["qty", "qual", "ratio", "quality", "did"].forEach(k => { if (!(k in patch)) patch[k] = null; });
     if (window.TaskEngine.DONE.has(patch.check)) { if (day === taskDay() && !cur.at) patch.at = nowHM(); }
     else patch.at = null;
   }
@@ -5226,6 +5386,7 @@ function bind(){
     const ts = e.target.closest("[data-tset]");
     if (ts) { const id = ts.dataset.tid, v = ts.dataset.tset, day = taskDay(), t0 = taskStates().find(x => x.def.id === id); if (!t0) return;
       const before = (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || {}).check || null; state.tmenu = null;
+      if (v === "完了") { qqOpen(id, "today", day); return; }
       commitAppLog(day, () => setAppRecord(day, id, { check: v }));
       showToast("「" + t0.def.name + "」を" + (v === "今日は該当しない" ? "該当しない" : v) + "にしました" + (v === "完了" ? natGlowFor(t0) : ""), () => commitAppLog(day, () => setAppRecord(day, id, { check: before }))); return; }
     const rc = e.target.closest("[data-record]"); if (rc) { state.tmenu = null; state.recordOpen = rc.dataset.record; renderRecordSheet(); renderToday(); return; }
@@ -5269,14 +5430,9 @@ function bind(){
       const today = taskDay(), id = tk.def.id;
       const before = (((state.appLogs[today.slice(0, 7)] || {})[today] || {})[id] || {}).check || null;
       if (u) { restore(); save(() => commitAppLog(today, () => setAppRecord(today, id, { check: uncheckValue(today, tk) }))); return; }
-      // いったん緑の✓にして一呼吸おいてから、済みの折りたたみへ移す
-      const row = d.closest(".stop"); if (row) row.classList.add("pending");
-      const timer = setTimeout(() => { TICK.wait.delete(name); save(() => commitAppLog(today, () => setAppRecord(today, id, { check: "完了" }))); }, DONE_DELAY());
-      TICK.wait.set(name, { timer });
-      showToast("「" + name + "」を完了にしました" + natGlowFor(tk), () => {
-        clearTimeout(timer); TICK.wait.delete(name); restore();
-        save(() => commitAppLog(today, () => setAppRecord(today, id, { check: before })));
-      });
+      // 量と質を付ける欄を開く(もう一度押すと閉じる)。両方入れると完了になる
+      if (state.qq && state.qq.id === id && state.qq.where === "today") { state.qq = null; renderToday(); return; }
+      qqOpen(id, "today", today);
       return;
     }
     if (u) { restore(); save(() => commitEvents(() => setDone(doc.date, name, false))); return; }
@@ -5295,10 +5451,11 @@ function bind(){
     if (we) { e.preventDefault(); e.stopPropagation(); state.wqEdit = state.wqEdit === we.dataset.wqEdit ? null : we.dataset.wqEdit; renderTasks(); const i = document.querySelector('[data-wq-box] [data-wq="weight"]'); if (i) i.focus(); return; }
     if (e.target.closest("[data-wq-x]")) { state.wqEdit = null; renderTasks(); return; }
     const ws = e.target.closest("[data-wq-save]");
-    if (ws) { const id = ws.dataset.wqSave, box = ws.closest("[data-wq-box]"), wv = box.querySelector('[data-wq="weight"]').value.trim(), qv = box.querySelector('[data-wq="quota"]').value.trim();
-      if ((wv !== "" && !(+wv > 0)) || (qv !== "" && !(+qv >= 0))) { tkStatus("重みは0より大きい数、1日の分量は0以上の数にしてください。", true); return; }
+    if (ws) { const id = ws.dataset.wqSave, box = ws.closest("[data-wq-box]"), wEl = box.querySelector('[data-wq="weight"]'), byAs = wEl.disabled, wv = wEl.value.trim(), qv = box.querySelector('[data-wq="quota"]').value.trim();
+      if ((!byAs && wv !== "" && !(+wv > 0)) || (qv !== "" && !(+qv >= 0))) { tkStatus("重みは0より大きい数、1日の分量は0以上の数にしてください。", true); return; }
       const gv = box.querySelector('[data-wq="goal"]').value.trim();
-      const patch = { weight: wv === "" ? null : +wv, quota: qv === "" || +qv === 0 ? null : +qv, goal: gv === "" || +gv === 0 ? null : +gv };
+      const patch = { quota: qv === "" || +qv === 0 ? null : +qv, goal: gv === "" || +gv === 0 ? null : +gv };
+      if (!byAs) patch.weight = wv === "" ? null : +wv;   // 想定のあるタスクの重みは、想定から計算する
       state.wqEdit = null; await tgSetApply([id], patch); tkStatus("重み・1日の分量を保存しました"); return; }
     const ti = e.target.closest("[data-tginfo]");
     if (ti) { const sb = ti.parentElement.querySelector("[data-tgset]"); if (sb) sb.click(); return; }
@@ -5331,10 +5488,13 @@ function bind(){
       check: pick("check"), ca: pick("ca"), booking: pick("booking"),
       nextBooking: val("nextBooking") || null,
       seconds: (min || sec) ? min * 60 + sec : null,
-      quality: val("quality") ? +val("quality") : null,
     };
-    if (box.querySelector('[data-rk="did"]')) patch.did = val("did") === "" ? null : +val("did");
-    if (box.querySelector('[data-rk="ratio"]')) patch.ratio = val("ratio") === "" ? null : Math.max(0, +val("ratio"));
+    // 量・質(0〜100、想定 = 50)。完了にするときは両方いる
+    const qy = val("qty"), ql = val("qual");
+    if (window.TaskEngine.DONE.has(patch.check) && (qy === "" || ql === "")) { const ms = box.querySelector(".rec-err") || box.querySelector("[data-rec-save]").insertAdjacentElement("afterend", Object.assign(document.createElement("p"), { className: "rec-err" })); ms.textContent = "完了にするときは、量と質を入れてください。"; ms.style.color = "#B5432F"; return; }
+    patch.qty = qy === "" ? null : Math.max(0, Math.min(100, +qy)); patch.qual = ql === "" ? null : Math.max(0, Math.min(100, +ql));
+    patch.ratio = patch.qty == null ? null : Math.round(patch.qty * 20) / 10; patch.quality = patch.qual == null ? null : Math.round((1 + patch.qual * 0.08) * 10) / 10;
+    if (box.querySelector('[data-rk="did"]')) { patch.did = val("did") === "" ? null : +val("did"); if (patch.did != null && qy === "") patch.ratio = null; }
     if (box.querySelector('[data-rk="progress"]')) {
       const pg = val("progress");
       patch.progress = pg === "" ? null : Math.max(0, Math.min(100, +pg));
@@ -5479,6 +5639,7 @@ function bind(){
     if (cb) {
       const day = checkDay(), v = cb.dataset.ckBulk, ids = (state.ckShown || []).slice(), label = v || "付けていない状態";
       if (!ids.length) return;
+      if (v === "完了") { state.qq = { where: "bulk", ids, day, qty: null, qual: null }; renderTasks(); return; }
       if (!confirm("表示中の " + ids.length + " 件を、まとめて「" + label + "」にしますか。")) return;
       const m = day.slice(0, 7), before = {}; ids.forEach(id => { before[id] = (((state.appLogs[m] || {})[day] || {})[id] || {}).check || null; });
       await commitAppLog(day, () => ids.forEach(id => { const t0 = taskStates().find(x => x.def.id === id), t = t0 && dayView(t0, day); if (!t || !t.row) return;
@@ -5501,11 +5662,8 @@ function bind(){
       if (window.TaskEngine.DONE.has(t.check)) { commitAppLog(today, () => setAppRecord(today, id, { check: "今日は該当しない" })); return; }
       if (t.check === "今日は該当しない") { commitAppLog(today, () => setAppRecord(today, id, { check: "不実行" })); return; }
       if (t.check === "不実行") { const v = uncheckValue(today, t); commitAppLog(today, () => setAppRecord(today, id, { check: v })); return; }
-      commitAppLog(today, () => setAppRecord(today, id, { check: "完了" }));
-      showToast("「" + t.def.name + "」を完了にしました", () => {
-        flashTargetId = id;
-        commitAppLog(today, () => setAppRecord(today, id, { check: before }));
-      });
+      if (state.qq && state.qq.id === id && state.qq.where === "ck") { state.qq = null; renderTasks(); return; }
+      qqOpen(id, "ck", today);
       return;
     }
     if (r) {
@@ -5527,6 +5685,7 @@ function bind(){
     });
   });
 
+  document.getElementById("tk-detail").addEventListener("input", e => { if (e.target.matches('[data-as="value"]')) { const l = document.querySelector("[data-as-vl]"); if (l) l.textContent = e.target.value; asWeightShow(); } });
   document.getElementById("tk-detail").addEventListener("change", e => {
     const name = (taskStates().find(x => x.def.id === state.taskOpen) || { def: {} }).def.name; if (!name) return;
     const k = e.target.closest && e.target.closest("[data-sq-k]");
@@ -5539,12 +5698,27 @@ function bind(){
   document.getElementById("tk-detail").addEventListener("click", async e => {
     if (e.target.closest("[data-tk-close]")) { state.taskOpen = null; state.taskMode = null; state.sqPane = null; renderTaskDetail(); return; }
     const sp = e.target.closest("[data-sq-pane]"); if (sp) { state.sqPane = sp.dataset.sqPane || null; renderTaskDetail(); return; }
+    const acr = e.target.closest("[data-as-cr] [data-v]");
+    if (acr) { const g = acr.parentElement; g.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b === acr))); const l = document.querySelector('[data-as-crl="' + g.dataset.asCr + '"]'); if (l) l.textContent = CR10[+acr.dataset.v] || ""; asWeightShow(); return; }
+    if (e.target.closest("[data-as-save]")) {
+      const t = taskStates().find(x => x.def.id === state.taskOpen); if (!t) return;
+      const a = sqAssumeRead(), st = document.getElementById("sq-status");
+      if (!a.q50 || !a.k50) { if (st) st.textContent = "量と質の「50」(想定)は必ず書いてください。"; return; }
+      if (a.body == null || a.mind == null) { if (st) st.textContent = "きつさは身体と精神の両方を選んでください(感じないなら 0)。"; return; }
+      a.at = taskDay();
+      const w = assumeWeight(a, cfgOf(state.settings, t.def.name).min || 0);
+      await tgSetApply([t.def.id], { assume: a, weight: w });
+      if (state.qqAfter && state.qqAfter.id === t.def.id) { const q = state.qqAfter; state.qqAfter = null; state.taskOpen = null; state.sqPane = null; renderTaskDetail(); qqOpen(q.id, q.where, q.day); tkStatus("想定を決めました。量と質を付けてください。"); return; }
+      state.sqPane = null; renderTaskDetail(); tkStatus("想定を保存しました(重み " + w + ")"); return;
+    }
     const tcur = taskStates().find(x => x.def.id === state.taskOpen), nm = tcur && tcur.def.name;
     if (nm) {
       const ss = e.target.closest("[data-sq-slot]"); if (ss) { await setTaskSlot(nm, ss.dataset.sqSlot); renderTaskDetail(); return; }
       const sm = e.target.closest("[data-sq-min]");
       if (sm) { const c = cfgOf(state.settings, nm), cur = c.min || 15, step = DIAL_SC[dialScale(cur + (+sm.dataset.sqMin > 0 ? 1 : 0))][3], nv = Math.max(1, +sm.dataset.sqMin > 0 ? (cur < step ? step : cur + step) : cur - DIAL_SC[dialScale(cur)][3]);
-        sqSave(nm, () => { ensureTask(nm).min = Math.max(1, Math.round(nv)); }); return; }
+        await sqSave(nm, () => { ensureTask(nm).min = Math.max(1, Math.round(nv)); });
+        if (tcur.def.assume) { const w = assumeWeight(tcur.def.assume, Math.max(1, Math.round(nv))); if (w !== +tcur.def.weight) await tgSetApply([tcur.def.id], { weight: w }); }
+        return; }
       const spl = e.target.closest("[data-sq-place]"); if (spl) { sqSave(nm, () => { ensureTask(nm).place = spl.dataset.sqPlace; }); return; }
       const sset = e.target.closest("[data-sq-set]");
       if (sset) { const k = sset.dataset.sqSet, v = sset.dataset.v; sqSave(nm, () => { const t0 = ensureTask(nm); t0[k] = (k === "priority" || k === "avSeg") ? +v : v; }); return; }

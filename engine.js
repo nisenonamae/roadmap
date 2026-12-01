@@ -286,12 +286,12 @@
 
   /*
     アプリで変えたこと(overlay)を、取り込んだ定義に重ねる。アプリの画面と毎朝の計算の両方が使う。
-      edits        中身の変更(名前、時間帯、攻守、省、WAVE・STAGE、実行間隔、重み、目標回数、達成要件、1日の分量、型)
+      edits        中身の変更(名前、時間帯、攻守、省、WAVE・STAGE、実行間隔、重み、目標回数、達成要件、1日の分量、型、想定)
       events       状況の変更(休止、再開、立て直し、アーカイブなど)
       generations  世代を上げた記録
     同じ変更がNotion経由でも入ってくることがあるが、2回効いても結果は同じになる。
   */
-  const EDIT_KEYS = ["name", "slot", "stance", "interval", "weight", "requirement", "quota", "goal", "kind"];
+  const EDIT_KEYS = ["name", "slot", "stance", "interval", "weight", "requirement", "quota", "goal", "kind", "assume"];   // assume:想定(量と質の 0・50・100、きつさ、価値)
   function mergeOverlay(def, ov, today) {
     ov = ov || {};
     const e = ov.edits || {};
@@ -434,6 +434,6 @@
     return (g.pages || []).filter(p => p.status !== "進行中" || heldOn(p.holds, day)).map(p => p.status === "進行中" && heldOn(p.holds, day)
       ? Object.assign({}, p, { status: "待機させている", hold: (p.holds || []).filter(h => heldOn([h], day)).slice(-1)[0] }) : p);
   }
-  const ENGINE_VERSION = "2026-10-13 e10";
+  const ENGINE_VERSION = "2026-12-01 e11";
   return { ENGINE_VERSION, ratioOf, subtractHolds, heldOn, waitingOn, applyGates, gateOpen, replay, makeLogFor, cycleIndex, cycleTrack, mergeOverlay, allDefs, mergedLogFor, targetAt, nextStatus, isDue, addDays, daysBetween, DONE, EXCUSED, AUTO_DONE, GENERATED, RULES };
 });
