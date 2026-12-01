@@ -557,6 +557,16 @@ nav.tabs button[aria-selected="true"]{box-shadow:inset 0 3px 0 var(--shu)}
 .zfill{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.9);overflow:hidden}.zfill i{display:block;height:100%;border-radius:999px;background:#B9AE98}.zfill.over i{background:var(--reach,#B5432F)}
 .zfill.gap{background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 6px,transparent 6px 10px)}
 .zrng{font-size:.7rem;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 国の帯(国力 = 国の領土 × 国の支配 ÷ 100) */
+.natm{display:flex;align-items:center;gap:.55rem;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:.4rem .6rem;margin:0 0 .7rem}
+.natm .pw{font-weight:700;font-size:.98rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.natm .bars{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.natm .nb{display:flex;height:7px;border-radius:3px;overflow:hidden;background:#EFEAE0}
+.natm .nb i{display:block;height:100%;border-right:1px solid #fff;min-width:0}.natm .nb i:last-child{border-right:none}
+.natm .nb i.prog{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 2px,transparent 2px 4px)}
+.natm .nb i.glow{opacity:1!important;animation:natglow 1.2s ease-in-out 3;box-shadow:inset 0 0 0 1.5px #fff}
+@keyframes natglow{50%{filter:brightness(1.35) saturate(1.3)}}
+.natm.dimd .nb.d i:not(.glow){opacity:.25!important}
 .tmore2{flex:0 0 auto;align-self:flex-start;margin-top:.3rem!important;border:none;background:none;width:2rem;height:2rem;border-radius:8px;color:#9A9184;display:grid;place-items:center;cursor:pointer;margin-left:.15rem}
 .tmore2 svg{width:16px;height:16px}.tmore2[aria-expanded="true"]{background:var(--ink);color:#fff}
 .tpick{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin:.35rem 0 .2rem}
@@ -679,6 +689,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
       <h1>行軍表</h1>
       <div class="date" id="date">—</div>
     </header>
+    <div id="nat-mini"></div>
     <div id="notices"></div>
     <div id="events-panel"></div>
     <div id="staff-banner"></div>
@@ -937,7 +948,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-11-29 r128";
+const APP_VERSION = "2026-12-01 r129";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -952,6 +963,7 @@ const STAFF_PATH = "roadmap/gov/staff.json";
 const NAISEI_PATH = "roadmap/gov/naisei.json";     // 内省院(省アプリ):毎日の内省時間と、その中身
 const SHIAN_PATH = "roadmap/shian/notes.json";
 const MINS_PATH = "roadmap/gov/ministries.json";
+const NATIONAL_PATH = "roadmap/gov/national.json";   // 国の計算(国力 = 国の領土 × 国の支配)。毎朝の計算が書く。見るだけ
 const LENS_PATH = "roadmap/apps/lens/data.json";     // レンズ:今なっている人物(見るだけ)     // 省の名前(省アプリで直したもの)。画面にはタグではなく名前を出す
 const KENSEI_DATA = "roadmap/apps/kenseiin/data.json", KENSEI_CONS = "roadmap/apps/kenseiin/constitution.json";   // 憲政院(守る場面が来た制度を出す)     // 思案のリマインダー(「行軍表にも出す」を付けたもの)       // 参謀本部(作戦期・目標・緊急会議)。省アプリで決める   // 切り替え済みの印。あればNotionのタスク表はもう使っていない          // アプリでつけた記録。取り込みでは上書きされない
 const SECURITY_PATH = "roadmap/gov/security.json";      // 安全保障:脅威の台帳と、毎日の偵察・崩れの記録(行軍表が書く)
@@ -2157,8 +2169,29 @@ function nowMinutes(){
   return window.__roadmapNowMin != null ? window.__roadmapNowMin : (h < 5 ? h + 24 : h) * 60 + m;
 }
 
+// 国の帯:国力の数字と、国の領土(省ごとの 土地 × 重要度、クリア中は斜線)・国の支配(タスクの省ごとの割合)の2本。済みにしたタスクの省を光らせる
+function renderNatMini(){
+  const el = document.getElementById("nat-mini"); if (!el) return;
+  const N = state.national; if (!N || !N.ministries) { el.innerHTML = ""; return; }
+  const ms = Object.entries(N.ministries).map(([t, v]) => Object.assign({ tag: t }, v));
+  const L = ms.filter(x => (x.held_v || 0) + (x.partial_v || 0) > 0).sort((a, b) => (b.land || 0) - (a.land || 0)), lt = L.reduce((a, x) => a + (x.held_v || 0) + (x.partial_v || 0), 0);
+  const D = ms.filter(x => (x.share || 0) > 0).sort((a, b) => b.share - a.share);
+  const g = state.natGlow && state.natGlow.until > Date.now() ? state.natGlow.tags : [];
+  el.innerHTML = '<div class="natm' + (g.length ? " dimd" : "") + '" title="国力 = 国の領土 ' + (N.territory || 0).toFixed(1) + " × 国の支配 " + (N.dominance || 0).toFixed(1) + ' ÷ 100"><span class="pw">国力 ' + (N.power || 0).toFixed(1) + '</span><span class="bars">' +
+    '<span class="nb">' + (lt > 0 ? L.map(x => (x.held_v > 0 ? '<i style="width:' + (x.held_v / lt * 100).toFixed(2) + "%;background-color:" + minColor(x.tag) + '"></i>' : "") + (x.partial_v > 0 ? '<i class="prog" style="width:' + (x.partial_v / lt * 100).toFixed(2) + "%;background-color:" + minColor(x.tag) + '"></i>' : "")).join("") : "") + "</span>" +
+    '<span class="nb d">' + D.map(x => '<i class="' + (g.includes(x.tag) ? "glow" : "") + '" style="width:' + (x.share * 100).toFixed(2) + "%;background-color:" + minColor(x.tag) + ";opacity:" + (0.35 + 0.65 * Math.min(1, (x.dominance || 0) / 100)).toFixed(2) + '"></i>').join("") + "</span></span></div>";
+}
+// 済みにしたタスクの省を、国の支配の帯で光らせる。知らせに添える一言を返す
+function natGlowFor(tk){
+  const tags = ((tk && tk.def && tk.def.ministries) || []).filter(t => state.national && state.national.ministries && state.national.ministries[t]);
+  if (!tags.length) return "";
+  state.natGlow = { tags, until: Date.now() + 4000 }; renderNatMini();
+  setTimeout(() => { if (state.natGlow && state.natGlow.until <= Date.now()) renderNatMini(); }, 4100);
+  return " → 国の支配:" + tags.map(t => minName(t)).join("・");
+}
 function renderToday(){
   if (isHiddenView("view-today")) return;
+  renderNatMini();
   const sbBox = document.getElementById("staff-banner");
   if (sbBox) sbBox.innerHTML = lensHtml() + alertsHtml() + staffBanner() + naiseiHtml() + kenseiHtml() + remindersHtml() + flowRateHtml();
   const doc = state.tasksDoc;
@@ -4870,6 +4903,7 @@ async function loadAll(){
     await loadTaskData();
     reconcileTasksDoc();
     try { const ln = await readJson(LENS_PATH); state.lens = ln.data || null; } catch (e) { state.lens = null; }
+    try { const nt = await readJson(NATIONAL_PATH); state.national = nt.data || null; } catch (e) { state.national = null; }
     try { const sc = await readJson(SECURITY_PATH); state.security = Object.assign({ version: 1, threats: [], days: {} }, sc.data || {}); state.securitySha = sc.sha; } catch (e) { state.security = { version: 1, threats: [], days: {} }; }
     try { const gv = await readJson(GOVERNANCE_PATH); state.govSha = gv.sha; state.govSavedKey = gv.data ? JSON.stringify(gv.data.val) + "|" + gv.data.generated : ""; } catch (e) {}
     try { const [am, td, pr] = await Promise.all([readJson(AMB_PATH), readJson(TIDE_PATH), readJson(PRESTIGE_PATH)]); state.ambition = am.data || null; state.tide = td.data || null; state.preSha = pr.sha; state.preSavedKey = pr.data ? pr.data.rating + "|" + pr.data.generated + "|" + (pr.data.matches || []).length : ""; } catch (e) {}
@@ -5193,7 +5227,7 @@ function bind(){
     if (ts) { const id = ts.dataset.tid, v = ts.dataset.tset, day = taskDay(), t0 = taskStates().find(x => x.def.id === id); if (!t0) return;
       const before = (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || {}).check || null; state.tmenu = null;
       commitAppLog(day, () => setAppRecord(day, id, { check: v }));
-      showToast("「" + t0.def.name + "」を" + (v === "今日は該当しない" ? "該当しない" : v) + "にしました", () => commitAppLog(day, () => setAppRecord(day, id, { check: before }))); return; }
+      showToast("「" + t0.def.name + "」を" + (v === "今日は該当しない" ? "該当しない" : v) + "にしました" + (v === "完了" ? natGlowFor(t0) : ""), () => commitAppLog(day, () => setAppRecord(day, id, { check: before }))); return; }
     const rc = e.target.closest("[data-record]"); if (rc) { state.tmenu = null; state.recordOpen = rc.dataset.record; renderRecordSheet(); renderToday(); return; }
     if (replanBox(e)) return;
     const tjb = e.target.closest("[data-tjopen]"); if (tjb) { openTejun(tjb.dataset.tjopen); return; }
@@ -5239,7 +5273,7 @@ function bind(){
       const row = d.closest(".stop"); if (row) row.classList.add("pending");
       const timer = setTimeout(() => { TICK.wait.delete(name); save(() => commitAppLog(today, () => setAppRecord(today, id, { check: "完了" }))); }, DONE_DELAY());
       TICK.wait.set(name, { timer });
-      showToast("「" + name + "」を完了にしました", () => {
+      showToast("「" + name + "」を完了にしました" + natGlowFor(tk), () => {
         clearTimeout(timer); TICK.wait.delete(name); restore();
         save(() => commitAppLog(today, () => setAppRecord(today, id, { check: before })));
       });
