@@ -985,7 +985,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-01 r133";
+const APP_VERSION = "2026-12-02 r134";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2433,6 +2433,8 @@ function renderToday(){
   const rp = lsGet(KEY_REPLAN, null), replanAt = real && rp && rp.date === doc.date ? rp.at : null;
   const dg = lsGet(KEY_DOING, null), doing = new Set(dg && dg.date === doc.date ? dg.names : []);
   const plan = buildPlan(doc, state.settings, done, events.concat(naiseiEvents(doc.date)), replanAt);
+  // その日の最初の予定(組み直す前)を覚えておく。済ませたときに「予定していた時刻」として記録に残す(国力年報の実行の的)
+  if (real) { const p0 = lsGet("roadmap-plan0", null); if (!p0 || p0.date !== doc.date) { const map = {}; plan.blocks.forEach(b => b.items.forEach(it => { if (it.task && !it.isEvent && it.start != null && map[it.task.name] == null) map[it.task.name] = it.start; })); lsSet("roadmap-plan0", { date: doc.date, map }); } }
   // 予定の終わりを過ぎても済んでいないもの(最中と言ったものは除く)
   const overdue = it => real && it.task && !it.isEvent && !it.task.done && it.end != null && it.end <= nowMin && !doing.has(it.task.name);
   let overdueN = 0;
@@ -4430,8 +4432,10 @@ function setAppRecord(day, id, patch){
     patch = Object.assign({}, patch);
     // 完了でなくしたら、その日の量と質(実行率)は外す(不実行なのに実行率が残らないように)
     if (!window.TaskEngine.DONE.has(patch.check)) ["qty", "qual", "ratio", "quality", "did"].forEach(k => { if (!(k in patch)) patch[k] = null; });
-    if (window.TaskEngine.DONE.has(patch.check)) { if (day === taskDay() && !cur.at) patch.at = nowHM(); }
-    else patch.at = null;
+    if (window.TaskEngine.DONE.has(patch.check)) { if (day === taskDay() && !cur.at) { patch.at = nowHM();
+        const p0 = lsGet("roadmap-plan0", null), t = (taskStates().find(x => x.def.id === id) || {}).def, pm = p0 && p0.date === day && t ? p0.map[t.name] : null;
+        if (pm != null) patch.plan = String(Math.floor(pm / 60) % 24).padStart(2, "0") + ":" + String(Math.round(pm % 60)).padStart(2, "0"); } }
+    else { patch.at = null; patch.plan = null; }
   }
   for (const [k, v] of Object.entries(patch)) {
     if (v === null || v === "" || v === undefined) delete cur[k]; else cur[k] = v;
