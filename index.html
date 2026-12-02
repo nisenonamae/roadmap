@@ -658,6 +658,13 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .qq-tk{display:flex;justify-content:space-between;font-size:.64rem;color:var(--sub)}.qq-tk span{flex:1;text-align:center}.qq-tk span:first-child{text-align:left}.qq-tk span:last-child{text-align:right}.qq-tk .m{font-weight:700;color:var(--ink)}
 .qq-cnt{display:flex;align-items:center;gap:.45rem;margin-top:.15rem}.qq-cnt button{width:2.1rem;height:2.1rem;border-radius:50%;border:1.5px solid var(--rule);background:#fff;font-weight:700;font-size:1rem}.qq-cnt b{font-size:1.05rem;min-width:3.4rem;text-align:center}.qq-cnt small{color:var(--sub);font-size:.72rem}
 .qq-tmr{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.15rem}.qq-tmr input{width:4.6rem;font-size:1.05rem;padding:.3rem .45rem;border:1.5px solid var(--rule);border-radius:10px;text-align:right}.qq-tmr span{font-size:.85rem}.qq-tmr button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.78rem}
+.qq-big{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:.6rem .75rem;font:inherit;text-align:left;cursor:pointer}
+.qq-big b{font-size:1rem}.qq-big span{font-size:.76rem;color:#D8D1C4;text-align:right;line-height:1.3}.qq-big span em{display:block;font-style:normal;color:#fff;font-size:1.05rem;font-weight:700}
+.qq-big.nt{cursor:default}.qq-bigin{display:flex;align-items:center;gap:.3rem;color:#fff!important;font-size:.9rem!important}.qq-bigin input{width:4.2rem;font:inherit;font-size:1rem;text-align:right;border:0;border-radius:8px;padding:.25rem .4rem}
+.qq-src{font-size:.7rem;color:var(--sub);margin:.3rem .1rem .1rem;line-height:1.45}
+.qq-diff{display:flex;justify-content:space-between;width:100%;border:0;border-top:1px dashed var(--rule);background:transparent;padding:.4rem .1rem .1rem;margin-top:.25rem;font:inherit;font-size:.78rem;color:var(--sub);cursor:pointer}.qq-diff u{text-decoration:none;color:var(--ink);font-weight:700}
+.qs-go{flex:0 0 auto;align-self:flex-start;height:2.3rem;border-radius:999px;border:1.5px solid var(--rule);background:#fff;display:flex;align-items:center;gap:.25rem;padding:0 .65rem;font:inherit;font-size:.78rem;font-weight:700;color:var(--sub);margin-right:.35rem}.qs-go svg{width:11px;height:11px}
+.qs-run{display:inline-flex;align-items:center;gap:.3rem;background:var(--c);color:#fff;border:0;border-radius:999px;padding:.05rem .55rem;font:inherit;font-size:.74rem;font-weight:700;margin-top:.2rem}.qs-run i{width:7px;height:7px;border-radius:50%;background:#fff}
 .qq-an{font-size:.7rem;color:var(--sub);margin:.05rem 0 .15rem;line-height:1.45}
 .stop .tick.qq-on{border-color:#3D8A5A;color:#3D8A5A;background:#EAF4EE}
 /* 想定(直す板) */
@@ -1003,7 +1010,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-02 r137";
+const APP_VERSION = "2026-12-02 r138";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2265,6 +2272,20 @@ function qqSinceLast(day, id){
     let d = now - ((h < 5 ? h + 24 : h) * 60 + mi); if (d < 0) d += 1440; if (best == null || d < best) best = d; }
   return best != null && best >= 1 && best <= 240 ? Math.round(best) : null;
 }
+// 始めた時刻(▶ 始める)。記録の start に "HH:MM" で残す(どの端末で押しても同じ)
+const qqHM2m = hm => { const [h, mi] = String(hm || "").split(":").map(Number); return isNaN(h) ? null : (h < 5 ? h + 24 : h) * 60 + (mi || 0); };
+function qqElapsed(day, id){
+  if (day !== taskDay()) return null;
+  const r = (((state.appLogs[day.slice(0, 7)] || {})[day]) || {})[id], s0 = r && qqHM2m(r.start); if (s0 == null) return null;
+  let d = nowMinutes() - s0; if (d < 0) d += 1440; return d <= 720 ? Math.max(1, Math.round(d)) : null;
+}
+// 「想定どおり」に入れる時間:始めてから → 前に済ませてから → (一瞬のタスクは所要時間)
+function qqAuto(t, day){
+  if (qqInstant(t)) return { min: qqSetMin(t), src: "所要時間" };
+  const el = qqElapsed(day, t.def.id); if (el != null) return { min: el, src: "始めてから" };
+  const sl = qqSinceLast(day, t.def.id); if (sl != null) return { min: sl, src: "前に済ませてから" };
+  return null;
+}
 function qqTimeHtml(t, q, id){
   if (qqInstant(t)) return "";
   const v = id ? (q.mins || {})[id] : q.min, since = id ? null : qqSinceLast(q.day, t.def.id);
@@ -2285,17 +2306,31 @@ function qqHtml(t, where){
       '</b><button type="button" data-qq-cnt="1" aria-label="ふやす">＋</button><small>想定 ' + (+a.n) + esc(unit) + " = 50点</small></div>" + (a.q100 ? '<p class="qq-an">100:' + esc(a.q100) + "</p>" : "") + "</div>"
     : qqSlider("量", "qty", q.qty, ["0", "半分", a.q50 || "想定", "1.5倍", "2倍"], a.q100 ? "100:" + esc(a.q100) : "");
   const an = ["50:" + esc(a.k50 || "ふつう"), a.k100 ? "100:" + esc(a.k100) : "", a.k0 ? "0:" + esc(a.k0) : ""].filter(Boolean).join(" / ");
-  const inst = qqInstant(t);
-  return '<div class="qqp">' + qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + '<p class="qq-an">' + (inst ? "量と質を入れると完了になります(一瞬で済むタスクなので、時間は所要時間の " + qqSetMin(t) + "分で残します)。" : "量・質・かかった時間を入れると完了になります。") + '</p><div class="qq-b">' + x + "</div></div>";
+  const inst = qqInstant(t), au = qqAuto(t, q.day);
+  // まず「想定どおり」(押せば完了)。ずれたときだけ、量・質・時間を直す
+  const big = au ? '<button type="button" class="qq-big" data-qq-asis="' + au.min + '"><b>想定どおり</b><span><em>' + au.min + "分</em>" + au.src + "</span></button>"
+    : '<div class="qq-big nt"><b>想定どおり</b><span class="qq-bigin"><input type="number" inputmode="numeric" min="1" step="1" data-qq-asismin placeholder="何分">分</span></div>';
+  const what = '<p class="qq-src">想定:' + (num ? (+a.n) + esc(unit) : esc(a.q50 || "ふつう")) + "(量)・" + esc(a.k50 || "ふつう") + "(質)" + (au ? "" : " ・ 時間を打つと完了") + "</p>";
+  const tog = '<button type="button" class="qq-diff" data-qq-open aria-expanded="' + !!q.open + '"><span>ずれたときだけ</span><u>量・質・時間を直す ' + (q.open ? "▴" : "▾") + "</u></button>";
+  const fix = q.open ? qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + '<p class="qq-an">' + (inst ? "量と質を入れると完了になります(一瞬で済むタスクなので、時間は所要時間の " + qqSetMin(t) + "分で残します)。" : "量・質・かかった時間がそろうと完了になります。") + "</p>" : "";
+  return '<div class="qqp">' + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
 }
 // 欄を開く。想定に数があれば、量は想定の数から始める
 function qqOpen(id, where, day){
   const t = taskStates().find(x => x.def.id === id); if (!t) return;
   const a = t.def.assume;
-  state.qq = { id, where, day, qty: null, qual: null, min: null, cnt: a && +a.n > 0 ? +a.n : null };
+  const au = qqAuto(t, day);
+  state.qq = { id, where, day, qty: null, qual: null, min: au && !qqInstant(t) ? au.min : null, cnt: a && +a.n > 0 ? +a.n : null, open: false };
   renderToday(); if (where === "ck") renderTasks();
 }
 function qqRerender(){ const q = state.qq; if (!q) { renderToday(); renderTasks(); return; } if (q.where === "today") renderToday(); else renderTasks(); }
+// 想定どおり(量 50・質 50)で、その時間で完了にする
+function qqAsis(min){
+  const q = state.qq; if (!q || !(min > 0)) return;
+  const t = taskStates().find(x => x.def.id === q.id); if (!t || !t.def.assume) return;
+  const a = t.def.assume; q.qty = 50; q.qual = 50; q.min = min; q.asis = true; if (+a.n > 0) q.cnt = +a.n;
+  qqMaybeCommit();
+}
 // 量と質がそろったら完了にする
 async function qqMaybeCommit(){
   const q = state.qq; if (!q) return;
@@ -2316,13 +2351,13 @@ async function qqMaybeCommit(){
   if ((num ? q.cnt == null : q.qty == null) || q.qual == null) return;
   const sec = qqInstant(t) ? qqSetMin(t) * 60 : (q.min > 0 ? q.min * 60 : null); if (sec == null) return;
   const qty = num ? qqRound(Math.min(100, 50 * q.cnt / +a.n)) : q.qty, ratio = num ? qqRound(q.cnt / +a.n * 100) : qqRound(q.qty * 2);
-  const patch = { check: "完了", qty, qual: q.qual, ratio, quality: qqRound(1 + q.qual * 0.08), seconds: sec };
+  const patch = { check: "完了", qty, qual: q.qual, ratio, quality: qqRound(1 + q.qual * 0.08), seconds: sec, asis: q.asis ? true : null };
   if (num) patch.did = q.cnt;
   const day = q.day, id = q.id, b = Object.assign({}, (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || {}));
   state.qq = null;
   await commitAppLog(day, () => setAppRecord(day, id, patch));
-  showToast("「" + t.def.name + "」を" + (num ? q.cnt + (a.unit || "") : "量 " + Math.round(qty)) + "・質 " + q.qual + "・" + Math.round(sec / 60) + "分 で完了にしました" + natGlowFor(t),
-    () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, did: b.did ?? null, seconds: b.seconds ?? null })));
+  showToast("「" + t.def.name + "」を" + (q.asis ? "想定どおり" : (num ? q.cnt + (a.unit || "") : "量 " + Math.round(qty)) + "・質 " + q.qual) + "・" + Math.round(sec / 60) + "分 で完了にしました" + natGlowFor(t),
+    () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, did: b.did ?? null, seconds: b.seconds ?? null, asis: b.asis ?? null })));
 }
 // 目盛りを指で触る・なぞる(画面は描き直さず、その目盛りだけ動かす。スクロールの位置も変えない)
 (function(){
@@ -2345,13 +2380,16 @@ async function qqMaybeCommit(){
     if (e.target.closest("[data-qq-x]")) { state.qq = null; qqRerender(); return; }
     const c = e.target.closest("[data-qq-cnt]"); if (c) { state.qq.cnt = Math.max(0, (state.qq.cnt || 0) + (+c.dataset.qqCnt)); qqRerender(); return; }
     const as = e.target.closest("[data-qq-assume]"); if (as) { state.qqAfter = state.qq; state.taskOpen = as.dataset.qqAssume; state.taskMode = null; state.sqPane = "assume"; renderTaskDetail(); return; }
+    const ab = e.target.closest("[data-qq-asis]"); if (ab) { qqAsis(+ab.dataset.qqAsis); return; }
+    if (e.target.closest("[data-qq-open]")) { state.qq.open = !state.qq.open; qqRerender(); return; }
     const sn = e.target.closest("[data-qq-since]"); if (sn) { state.qq.min = +sn.dataset.qqSince; const i = sn.parentElement.querySelector("[data-qq-min]"); if (i) i.value = sn.dataset.qqSince; qqMaybeCommit(); return; }
   });
   // かかった時間:打つたびに覚え(描き直さない)、打ち終えたら完了にできるか見る
   const minOf = el => { const v = Math.round(+el.value); return el.value.trim() !== "" && v > 0 ? v : null; };
   document.addEventListener("input", e => { const el = e.target.closest && e.target.closest("[data-qq-min]"); if (!el || !state.qq) return;
     if (el.dataset.qqMin) (state.qq.mins = state.qq.mins || {})[el.dataset.qqMin] = minOf(el); else state.qq.min = minOf(el); });
-  document.addEventListener("change", e => { const el = e.target.closest && e.target.closest("[data-qq-min]"); if (el && state.qq) qqMaybeCommit(); });
+  document.addEventListener("change", e => { const el = e.target.closest && e.target.closest("[data-qq-min]"); if (el && state.qq) qqMaybeCommit();
+    const am = e.target.closest && e.target.closest("[data-qq-asismin]"); if (am && state.qq) { const v = minOf(am); if (v) qqAsis(v); } });
 })();
 // 直す板の「想定」:量と質の 0・50・100、想定の数、きつさ(身体・精神)、価値。決めると重みも決まる
 function sqAssumeHtml(t){
@@ -2649,7 +2687,8 @@ function stopHtml(it, time, places){
     '<span class="t">' + esc(done ? "済" : time) + '</span><span class="line"></span>' +
     '<div class="body"><div class="row-in"><div class="txt">' +
     '<div class="name">' + (done ? nameHtml(it.task.name) : tjNameHtml(taskByName(it.task.name), it.task.name) + hgHtml(it.task.reach ? 1 : it.task.preReach ? 2 : 0)) + '</div><div class="meta">' + meta.join("") + "</div>" + nag +
-    '</div>' + (() => { const gt = done && taskByName(it.task.name), gm = gt && growMark(gt.status); return '<button type="button" class="tick' + (done ? " on" : "") + (gm ? " " + gm[0] : "") + (!done && state.qq && state.qq.where === "today" && gt0(it.task.name) ? " qq-on" : "") + '" ' + act + ">" + (done ? (gm ? gm[1] : "✓") : "○") + "</button>"; })() +
+    (() => { const tk = !done && taskByName(it.task.name), el = tk && tk.row && qqElapsed(taskDay(), tk.def.id); return el != null && el !== false ? '<button type="button" class="qs-run" data-qstop="' + esc(tk.def.id) + '" aria-label="始めたのを取り消す"><i></i>' + el + "分 経過</button>" : ""; })() +
+    '</div>' + (() => { const tk = !done && taskByName(it.task.name); return tk && tk.row && !qqInstant(tk) && tk.def.assume && qqElapsed(taskDay(), tk.def.id) == null && !(state.qq && state.qq.id === tk.def.id) ? '<button type="button" class="qs-go" data-qstart="' + esc(tk.def.id) + '" aria-label="始める"><svg viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>始める</button>' : ""; })() + (() => { const gt = done && taskByName(it.task.name), gm = gt && growMark(gt.status); return '<button type="button" class="tick' + (done ? " on" : "") + (gm ? " " + gm[0] : "") + (!done && state.qq && state.qq.where === "today" && gt0(it.task.name) ? " qq-on" : "") + '" ' + act + ">" + (done ? (gm ? gm[1] : "✓") : "○") + "</button>"; })() +
     (() => { const tk = taskByName(it.task.name); return tk && tk.row ? '<button type="button" class="tmore2" data-tmenu="' + esc(it.task.name) + '" aria-expanded="' + (state.tmenu === it.task.name) + '" aria-label="付け方を選ぶ">' + rmIc("dots") + "</button>" : ""; })() +
     "</div>" + (() => { const tk = taskByName(it.task.name); if (!tk || !tk.row || state.tmenu !== it.task.name) return "";
       return '<div class="tpick">' + [["完了", "完了", "ok", "check"], ["不実行", "不実行", "no", "x"], ["今日は該当しない", "該当しない", "na", "z"]].map(([v, l, k, icn]) => '<button type="button" class="tp ' + k + '" data-tset="' + esc(v) + '" data-tid="' + esc(tk.def.id) + '"><i>' + rmIc(icn, 3) + "</i>" + l + "</button>").join("") +
@@ -5792,6 +5831,11 @@ function bind(){
       return; }
     const ttb = e.target.closest("[data-tt-set]"); if (ttb) { askDayTime([ttb.dataset.ttSet]); return; }
     const dn = e.target.closest("[data-done]"); if (dn && !TICK.wait.has(dn.dataset.done) && !TICK.busy.has(dn.dataset.done)) { const ws = timedByIt(dn.dataset.done); if (ws.length) setTimeout(() => askDayTime(ws), 50); }
+    const qs = e.target.closest("[data-qstart], [data-qstop]");
+    if (qs) { const day = taskDay(), id = qs.dataset.qstart || qs.dataset.qstop;
+      if (qs.dataset.qstart) commitAppLog(day, () => setAppRecord(day, id, { start: nowHM() }));
+      else { const before = ((((state.appLogs[day.slice(0, 7)] || {})[day]) || {})[id] || {}).start; commitAppLog(day, () => setAppRecord(day, id, { start: null })); showToast("始めたのを取り消しました", () => commitAppLog(day, () => setAppRecord(day, id, { start: before }))); }
+      return; }
     const tf = e.target.closest("[data-trig-fire], [data-trig-reset]");
     if (tf) { const date = (state.tasksDoc || {}).date || taskDay(), v = lsGet(KEY_TRIG, null), fired = v && v.date === date ? v.fired || {} : {};
       if (tf.dataset.trigFire) fired[tf.dataset.trigFire] = nowMinutes(); else delete fired[tf.dataset.trigReset];
