@@ -1010,7 +1010,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-02 r139";
+const APP_VERSION = "2026-12-02 r140";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2279,6 +2279,13 @@ function qqElapsed(day, id){
   const r = (((state.appLogs[day.slice(0, 7)] || {})[day]) || {})[id], s0 = r && qqHM2m(r.start); if (s0 == null) return null;
   let d = nowMinutes() - s0; if (d < 0) d += 1440; return d <= 720 ? Math.max(1, Math.round(d)) : null;
 }
+// かかった時間の平均(想定を決め直してからの完了の記録)。一瞬のタスクは聞いていないので出さない
+function qqTimeStats(t){
+  if (!t || qqInstant(t)) return null;
+  const ev = (t.def.assume && t.def.assume.evo) || [], since = ev.length ? ev[ev.length - 1].date || "" : "";
+  const xs = (t.days || []).filter(d => d.date >= since && window.TaskEngine.DONE.has(d.check) && d.rec && +d.rec.seconds > 0).map(d => +d.rec.seconds / 60);
+  return xs.length ? { avg: Math.round(xs.reduce((a, b) => a + b, 0) / xs.length * 10) / 10, n: xs.length, since } : null;
+}
 // 「想定どおり」に入れる時間:始めてから → 前に済ませてから → (一瞬のタスクは所要時間)
 function qqAuto(t, day){
   if (qqInstant(t)) return { min: qqSetMin(t), src: "所要時間" };
@@ -2310,7 +2317,7 @@ function qqHtml(t, where){
   // まず「想定どおり」(押せば完了)。ずれたときだけ、量・質・時間を直す
   const big = au ? '<button type="button" class="qq-big" data-qq-asis="' + au.min + '"><b>想定どおり</b><span><em>' + au.min + "分</em>" + au.src + "</span></button>"
     : '<div class="qq-big nt"><b>想定どおり</b><span class="qq-bigin"><input type="number" inputmode="numeric" min="1" step="1" data-qq-asismin placeholder="何分">分</span></div>';
-  const what = '<p class="qq-src">想定:' + (num ? (+a.n) + esc(unit) : esc(a.q50 || "ふつう")) + "(量)・" + esc(a.k50 || "ふつう") + "(質)" + (au ? "" : " ・ 時間を打つと完了") + "</p>";
+  const what = '<p class="qq-src">想定:' + (num ? (+a.n) + esc(unit) : esc(a.q50 || "ふつう")) + "(量)・" + esc(a.k50 || "ふつう") + "(質)" + (au ? "" : " ・ 時間を打つと完了") + (() => { const ts = qqTimeStats(t); return ts ? " ・ 時間の平均 " + ts.avg + "分(" + ts.n + "回)" : ""; })() + "</p>";
   const tog = '<button type="button" class="qq-diff" data-qq-open aria-expanded="' + !!q.open + '"><span>ずれたときだけ</span><u>量・質・時間を直す ' + (q.open ? "▴" : "▾") + "</u></button>";
   const fix = q.open ? qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + '<p class="qq-an">' + (inst ? "量と質を入れると完了になります(一瞬で済むタスクなので、時間は所要時間の " + qqSetMin(t) + "分で残します)。" : "量・質・かかった時間がそろうと完了になります。") + "</p>" : "";
   return '<div class="qqp">' + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
@@ -2408,7 +2415,8 @@ function sqAssumeHtml(t){
       '<div class="as-g" style="border:none;padding-top:0"><b>身体</b>' + cr("body") + '</div><div class="as-g"><b>精神</b>' + cr("mind") + "</div></div>" +
     '<div class="sq-cardx"><h5>価値</h5><p class="qq-h">この省の目的にどれだけ効くか。0 = 関係ない、50 = ふつうの日課、100 = これだけで目的が大きく進む。省どうしの比べは重要度が受け持つので、ここでは考えない。</p>' +
       '<div class="as-val"><input data-as="value" type="range" min="0" max="100" step="5" value="' + val + '"><b data-as-vl>' + val + "</b></div></div>" +
-    '<div class="as-w">重み = 時間 ' + min + "分 × 負荷(身体 + 精神)× 価値 ÷ 50 = <b data-as-w>" + (w != null ? w : "—") + "</b>" + (c.configured ? "" : "<br><small>どれくらい(所要時間)がまだ決まっていません。決めると重みも決まります。</small>") + "</div>" +
+    '<div class="as-w">重み = 時間 ' + min + "分 × 負荷(身体 + 精神)× 価値 ÷ 50 = <b data-as-w>" + (w != null ? w : "—") + "</b>" + (c.configured ? "" : "<br><small>どれくらい(所要時間)がまだ決まっていません。決めると重みも決まります。</small>") +
+      (() => { const ts = qqTimeStats(t); return ts ? "<br><small>かかった時間の平均 <b>" + ts.avg + "分</b>(" + (ts.since ? ts.since.slice(5).replace("-", "/") + "に想定を決め直してから " : "") + ts.n + "回)・どれくらい " + min + "分</small>" : ""; })() + "</div>" +
     (t.def.assume ? asEvoHtml(t.def.assume, min) : "") +
     '<div class="row"><button type="button" class="btn" data-as-save>' + (t.def.assume ? "直す" : "決める") + '</button></div><p class="sq-note" id="sq-status"></p></div>';
 }
