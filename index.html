@@ -631,6 +631,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .sq-card,.sq-cardx{border:1px solid var(--rule);border-radius:14px;padding:.45rem .55rem;background:var(--sheet)}
 .sq-card h5,.sq-cardx h5{display:flex;align-items:center;gap:.3rem;margin:0 0 .25rem;font-size:.7rem;color:var(--sub);font-weight:700}
 .sq-cardx{margin-bottom:.55rem;padding:.55rem .65rem}
+.sq-cardx h5 small{font-weight:400;font-size:.66rem;margin-left:.2rem}.sq-cardx h5{flex-wrap:wrap}
 .sq-sky{position:relative;height:4.4rem}.sq-sky svg.arc{position:absolute;left:0;right:0;top:0;width:100%;height:3.2rem}
 .sq-p{position:absolute;transform:translate(-50%,-50%);width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--rule);color:var(--sub);padding:0}
 .sq-p svg{width:14px;height:14px}.sq-p.on{background:#3E4A8C;color:#FFE08A;border-color:#3E4A8C;box-shadow:0 0 0 3px rgba(62,74,140,.18)}
@@ -680,6 +681,22 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .as-evr{font-size:.8rem;background:var(--sheet);border-radius:8px;padding:.3rem .5rem;margin-top:.25rem}.as-evr b{font-size:.95rem}.as-evr small{color:var(--sub);margin-left:.3rem}
 .as-w{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:.4rem .55rem;font-size:.78rem;margin:.5rem 0}.as-w b{font-size:1.05rem}
 .sq-doors{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem;margin:.7rem 0 .2rem}
+.ln-rows{display:flex;flex-direction:column;gap:.35rem}
+.ln-r{display:flex;gap:.35rem;align-items:center}.ln-r>input{flex:1;min-width:0;font:inherit;font-weight:700;font-size:.9rem;padding:.4rem .5rem;border:1px solid var(--rule);border-radius:10px;background:#fff}
+.ln-mn{display:flex;align-items:center;gap:.2rem;font-size:.8rem;color:var(--sub)}.ln-mn input{width:3.4rem;font:inherit;text-align:right;padding:.4rem .35rem;border:1.5px solid var(--rule);border-radius:10px;background:#fff}
+.ln-x{border:0;background:transparent;color:var(--sub);font-size:1.05rem;padding:0 .25rem}
+.ln-add{border:1px dashed var(--sub);background:transparent;border-radius:10px;padding:.4rem;color:var(--sub);font:inherit;font-size:.82rem}
+.ln-kv{display:grid;grid-template-columns:3.8rem 1fr;gap:.5rem;font-size:.82rem;margin:.3rem 0}.ln-kv b{color:var(--sub)}.ln-kv small{display:block;color:var(--sub);font-size:.7rem}
+.ln-st{display:inline-block;font-size:.68rem;border-radius:999px;padding:0 .45rem;margin:0 .15rem;font-weight:700;color:#fff;vertical-align:1px}
+.ln-wbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:.15rem 0 .35rem}.ln-wbar i{display:block;border-right:2px solid #fff}
+.ln-src{display:flex;align-items:center;gap:.35rem;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:.35rem .5rem;font-size:.86rem}.ln-src .ln-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ln-src .ln-m{margin-left:auto;color:var(--sub);font-size:.78rem;white-space:nowrap}
+.ln-pick input{width:100%;font:inherit;font-size:.85rem;padding:.4rem .55rem;border:1px dashed var(--sub);border-radius:10px;background:transparent}
+.ln-cand{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}.ln-cand button{display:flex;align-items:center;gap:.25rem;border:1px solid var(--rule);background:#fff;border-radius:999px;padding:.2rem .6rem;font:inherit;font-size:.78rem}
+.ln-arrow{text-align:center;color:var(--sub);margin:.1rem 0}
+.ln-tgt{display:flex;align-items:center;gap:.4rem;border:1.5px solid var(--ink);border-radius:10px;padding:.3rem .5rem;background:#fff;margin-bottom:.5rem}.ln-tgt input{flex:1;min-width:0;border:0;font:inherit;font-weight:700;font-size:.95rem;background:transparent}.ln-tgt span{color:var(--sub);font-size:.82rem}
+.ln-svg{display:block}.ln-svg text{font-family:inherit}.ln-go{cursor:pointer}
+.ln-leg{display:flex;flex-wrap:wrap;gap:.2rem .7rem;font-size:.7rem;color:var(--sub);margin-top:.3rem}.ln-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:.25rem;vertical-align:-1px}
+.ln-ev{display:grid;grid-template-columns:3rem 1fr;gap:.1rem .5rem;font-size:.8rem}.ln-ev span{color:var(--sub);font-variant-numeric:tabular-nums}.ln-ev p{margin:0 0 .3rem}
 .sq-door{display:flex;align-items:center;gap:.45rem;border:1px solid var(--rule);border-radius:14px;padding:.55rem .6rem;background:#fff;font-size:.8rem;font-weight:700;color:var(--ink)}
 .sq-door i{flex:0 0 auto;width:1.9rem;height:1.9rem;border-radius:10px;display:grid;place-items:center;background:var(--sheet);color:var(--sub)}.sq-door i svg{width:16px;height:16px}
 .sq-day{position:relative;height:.9rem;border-radius:999px;background:linear-gradient(90deg,#2E3A5C 0 25%,#F4D98A 25% 50%,#F2B870 50% 75%,#3E4A8C 75%);opacity:.9;margin:.2rem 0 .1rem}
@@ -986,7 +1003,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-02 r135";
+const APP_VERSION = "2026-12-02 r136";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4331,6 +4348,9 @@ function renderTaskDetail(){
   box.innerHTML = pane === "state" ? sqHead(t, "状況・中身") + '<div class="sq-body sq-legacy">' + legacyHtml + "</div>"
     : pane === "build" ? sqHead(t, "組み立て") + sqBuildHtml(t)
     : pane === "assume" ? sqHead(t, "想定") + sqAssumeHtml(t)
+    : pane === "split" ? sqHead(t, "分ける") + sqSplitHtml(t)
+    : pane === "merge" ? sqHead(t, "まとめる") + sqMergeHtml(t)
+    : pane === "lineage" ? sqHead(t, "系譜") + sqLineageHtml(t)
     : sqTopHtml(t, strip, dates);
   box.dataset.pane = pane || "top";
   if (box.dataset.last === (t.def.id + "|" + (pane || ""))) box.scrollTop = keep; else box.scrollTop = 0;
@@ -4387,7 +4407,271 @@ function sqTopHtml(t, strip, dates){
     '<div class="sq-places">' + places + "</div>" +
     '<div class="sq-doors"><button type="button" class="sq-door" data-sq-pane="build"><i>' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></i>組み立て</button>' +
       '<button type="button" class="sq-door" data-sq-pane="assume"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M12 18V6"/><path d="M8 10l4-4 4 4"/></svg></i>想定' + (t.def.assume ? "" : '<span class="udot" title="まだ"></span>') + "</button>" +
-      '<button type="button" class="sq-door" data-sq-pane="state"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>状況・中身</button></div></div>';
+      '<button type="button" class="sq-door" data-sq-pane="state"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>状況・中身</button>' +
+      '<button type="button" class="sq-door" data-sq-pane="split"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7M12 10l-6 6v5M12 10l6 6v5"/></svg></i>分ける</button>' +
+      '<button type="button" class="sq-door" data-sq-pane="merge"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5l6 6M18 3v5l-6 6M12 14v7"/></svg></i>まとめる</button>' +
+      '<button type="button" class="sq-door" data-sq-pane="lineage"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c0 5 8 5 8 10s-8 4-8 8"/><circle cx="8" cy="3" r="1.2"/><circle cx="8" cy="21" r="1.6"/></svg></i>系譜</button></div></div>';
+}
+/* ───────── 分ける・まとめる・系譜(r136) ─────────
+   分けただけ・まとめただけでは、国力は増えも減りもしないようにする:重みは所要時間で分け、まとめるときは足す。
+   分ける:元の記録(定着)をそれぞれがそのまま引き継ぐ。まとめる:全部を済ませた日で記録を数え直す */
+const LIN_ST = { 新規: "#A9C9B4", 進行中: "#5E9672", 定着: "#3D7A55", 熟達: "#2F6B47", 要再設定: "#D9A35B" };
+const linCol = st => LIN_ST[st] || "#C9C1B2";
+const linStChip = st => '<span class="ln-st" style="background:' + linCol(st) + (st === "新規" ? ";color:#2F6B47" : "") + '">' + esc(st || "") + "</span>";
+const linMin = t => +cfgOf(state.settings, t.def.name).min || 0;
+// そのタスクの重み(想定があれば 時間 × きつさ × 価値、進化の倍率込み)
+const linW = t => { const a = t.def.assume; if (a && a.body != null && a.mind != null) return (assumeWeight(a, linMin(t)) || 0) * asEvoFactor(a.evo); return +t.def.weight > 0 ? +t.def.weight : 1; };
+const linPick = st => { const o = {}; ["status", "total", "streak", "best", "miss", "lastDone", "genTotal", "exp", "tries"].forEach(k => { if (st[k] != null) o[k] = st[k]; }); if (o.status === "随時") o.status = "新規"; return o; };
+const linNum = v => Math.round(v * 100) / 100;
+// 分ける前の日の終わりの状態(今日の記録は、分けた先にそのまま写す)
+function linStateBefore(t, day){ const E = window.TaskEngine; return E.replay(t.def, mergedLogFor(t.def.id), E.addDays(day, -1)).next; }
+// そのタスクの、元のタスクまでさかのぼった記録の行(分けて生まれたものは元のタスクの行、まとめて生まれたものは全部を済ませた日)
+function linRows(id, depth){
+  const E = window.TaskEngine, ov = (state.overlay && state.overlay.tasks) || {}, lv = taskStates().find(x => x.def.id === id);
+  let def = lv && lv.def, days = lv ? lv.rep.days : null;
+  if (!def) { const raw = E.allDefs(state.taskDefs, state.overlay, true).find(d => d.id === id); if (!raw) return new Map(); def = effectiveDef(raw);
+    const o = ov[id] || {}; days = E.replay(def, mergedLogFor(id), o.deletedAt ? E.addDays(o.deletedAt, -1) : taskDay()).days; }
+  const m = new Map(days.map(d => [d.date, { check: d.check, rec: d.rec || {} }])), f = def.from;
+  if (f && (depth || 0) < 8) {
+    const older = d => d < (def.created || f.date);
+    if (f.how === "split") linRows(f.ids[0], (depth || 0) + 1).forEach((v, d) => { if (older(d)) m.set(d, v); });
+    else if (f.how === "merge") linSynth(f.ids.map(x => linRows(x, (depth || 0) + 1))).forEach((v, d) => { if (older(d)) m.set(d, v); });
+  }
+  return m;
+}
+// 全部を済ませた日だけ「完了」。どれも行が無い日・全部が該当しない日は「該当しない」
+function linSynth(maps){
+  const E = window.TaskEngine, dates = new Set(); maps.forEach(m => m.forEach((_, d) => dates.add(d)));
+  const out = new Map();
+  Array.from(dates).sort().forEach(day => { const rows = maps.map(m => m.get(day)).filter(Boolean);
+    if (rows.every(r => E.DONE.has(r.check))) { const av = k => { const v = rows.map(r => r.rec && r.rec[k]).filter(x => x != null && x !== ""); return v.length ? v.reduce((a, x) => a + +x, 0) / v.length : null; };
+      const rec = { check: "完了" }, q = av("qty"), l = av("qual"); if (q != null) rec.qty = q; if (l != null) rec.qual = l; out.set(day, { check: "完了", rec }); }
+    else if (rows.every(r => E.EXCUSED.has(r.check))) out.set(day, { check: "今日は該当しない", rec: { check: "今日は該当しない" } });
+    else { const c = rows.find(r => !E.DONE.has(r.check) && !E.EXCUSED.has(r.check)).check || "未着手"; out.set(day, { check: c, rec: { check: c } }); } });
+  return out;
+}
+// まとめる:元のタスクの行を、全部を済ませた日だけ「完了」として数え直す
+function linMergeState(srcs, interval, until){
+  const E = window.TaskEngine, maps = srcs.map(t => linRows(t.def.id));
+  const created = maps.map(m => m.size ? Array.from(m.keys()).sort()[0] : until).sort().pop();
+  const def0 = { id: "__merge", created, interval: interval || "", ondemand: srcs.every(x => x.od) || undefined, initial: { status: "新規" }, generations: [{ gen: 1, from: created, target: null }], events: [] };
+  const logFor = day => { const rows = maps.map(m => m.get(day)).filter(Boolean);
+    if (!rows.length) return { check: "今日は該当しない" };
+    if (rows.every(r => E.DONE.has(r.check))) { const av = k => { const v = rows.map(r => r.rec && r.rec[k]).filter(x => x != null && x !== ""); return v.length ? v.reduce((a, x) => a + +x, 0) / v.length : null; };
+      const o = { check: "完了" }, q = av("qty"), l = av("qual"); if (q != null) o.qty = q; if (l != null) o.qual = l; return o; }
+    if (rows.every(r => E.EXCUSED.has(r.check))) return { check: "今日は該当しない" };
+    return { check: rows.find(r => !E.DONE.has(r.check) && !E.EXCUSED.has(r.check)).check || "未着手" }; };
+  const rep = E.replay(def0, logFor, until);
+  return { next: rep.next, done: rep.days.filter(d => E.DONE.has(d.check)).length };
+}
+const linNameTaken = n => window.TaskEngine.allDefs(state.taskDefs, state.overlay, true).some(d => { const e = effectiveDef(d); return e.name === n || (e.aliases || []).includes(n); });
+// 省アプリのページ(クリア条件・区分のタスク)の結びつきを付け替える
+async function linSavePages(fn){
+  for (let k = 0; k < 3; k++) {
+    try { const r = await readJson("roadmap/gov/pages.json"), doc = r.data; if (!doc || !doc.pages) return; if (fn(doc) === false) return;
+      await writeJson("roadmap/gov/pages.json", doc, r.sha); state.pagesDoc = doc; state.pagesSha = null; return; }
+    catch (err) { if (err.status !== 409 && err.status !== 422) return; }
+  }
+}
+function linFixPages(doc, oldNames, oldIds, newNames, newIds, mode){
+  let changed = false;
+  const fix = list => { const out = [], seen = new Set();
+    for (const c of list || []) {
+      if (c && c.type !== "manual" && oldNames.includes(c.task)) { changed = true;
+        newNames.forEach((nm, i) => { const key = nm + "|" + c.metric + "|" + c.value; if (seen.has(key)) return; seen.add(key);
+          out.push(Object.assign({}, c, { id: mode === "split" ? c.id + "_s" + i : String(c.id).replace(/_s\d+$/, ""), task: nm })); }); }
+      else out.push(c);
+    } return out; };
+  for (const p of doc.pages || []) {
+    if (p.clear) p.clear = fix(p.clear);
+    for (const pp of p.parts || []) {
+      if (pp.clear) pp.clear = fix(pp.clear);
+      if ((pp.taskIds || []).some(x => oldIds.includes(x))) { pp.taskIds = Array.from(new Set(pp.taskIds.filter(x => !oldIds.includes(x)).concat(newIds))); changed = true; }
+    }
+  }
+  return changed ? undefined : false;
+}
+// 設定(場所・器官など)を写す。所要時間は分けた分・足した分
+async function linCopySettings(fromName, aliases, list){
+  const ss = state.settings; ss.tasks = ss.tasks || {};
+  const src = [fromName].concat(aliases || []).map(n => ss.tasks[n]).find(Boolean) || {};
+  list.forEach(([nm, min]) => { const c = JSON.parse(JSON.stringify(src)); delete c.next; c.min = min; ss.tasks[nm] = Object.assign(ss.tasks[nm] || {}, c); });
+  markDirty(); await saveSettings();
+}
+// 今日の記録を写す(済ませた時刻はそのまま)
+async function linCopyToday(day, list){
+  if (!list.length) return;
+  await commitAppLog(day, () => list.forEach(([id, rec]) => { setAppRecord(day, id, rec); const r = ((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id]; if (r) { if (rec.at) r.at = rec.at; else delete r.at; if (rec.plan) r.plan = rec.plan; } }));
+}
+const linTodayRec = (day, id) => ((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || null;
+
+function sqSplitHtml(t){
+  const m0 = linMin(t) || 10;
+  if (!state.split || state.split.id !== t.def.id) state.split = { id: t.def.id, rows: [{ name: "", min: Math.max(1, Math.round(m0 / 2)) }, { name: "", min: Math.max(1, m0 - Math.round(m0 / 2)) }] };
+  const sp = state.split, w = linW(t), sumMin = sp.rows.reduce((a, r) => a + (+r.min || 0), 0) || 1, cols = ["#3D7A55", "#5E9672", "#82B094", "#A9C9B4", "#C6DCCD"];
+  const ws = sp.rows.map(r => w * (+r.min || 0) / sumMin), before = linStateBefore(t, taskDay());
+  return '<div class="sq-body"><div class="sq-cardx"><h5>何に分ける?</h5><div class="ln-rows">' +
+    sp.rows.map((r, i) => '<div class="ln-r"><input data-sp-name="' + i + '" placeholder="名前(' + (i + 1) + 'つ目)" value="' + esc(r.name) + '"><span class="ln-mn"><input data-sp-min="' + i + '" type="number" inputmode="numeric" min="1" value="' + (r.min || "") + '">分</span>' +
+      (sp.rows.length > 2 ? '<button type="button" class="ln-x" data-sp-rm="' + i + '" aria-label="外す">×</button>' : "") + "</div>").join("") +
+    '<button type="button" class="ln-add" data-sp-add>＋ 1つ足す</button></div></div>' +
+    '<div class="sq-cardx"><h5>分けたそれぞれが引き継ぐもの</h5>' +
+    '<div class="ln-kv"><b>定着</b><span>元の記録をそのまま引き継ぐ:それぞれ ' + linStChip(before.status === "随時" ? "新規" : before.status) + " ・済ませた " + Math.round(before.total || 0) + "回 から</span></div>" +
+    '<div class="ln-kv"><b>重み</b><span>元 ' + linNum(w) + " → " + ws.map(linNum).join("・") + "(合計 " + linNum(ws.reduce((a, x) => a + x, 0)) + ")<small>所要時間で分ける</small></span></div>" +
+    '<div class="ln-wbar">' + ws.map((x, i) => '<i style="flex:' + Math.max(0.01, x) + ";background:" + cols[i % cols.length] + '"></i>').join("") + "</div>" +
+    '<div class="ln-kv"><b>そのまま</b><span>省・WAVE・STAGE・時間帯・場所・きつさ・価値</span></div>' +
+    '<p class="sq-note">元の「' + esc(t.def.name) + "」は「分けた」になって一覧から消えます(失地にはしません)。拡大で取った土地はそのまま残ります。" + (linTodayRec(taskDay(), t.def.id) ? "今日の記録は、分けたそれぞれに写します。" : "") + "</p></div>" +
+    '<div class="row"><button type="button" class="btn" data-sp-do>' + sp.rows.length + 'つに分ける</button><button type="button" class="btn ghost" data-sq-pane="">やめる</button></div><p class="sq-note" id="sq-status"></p></div>';
+}
+function sqMergeHtml(t){
+  if (!state.merge || state.merge.id !== t.def.id) state.merge = { id: t.def.id, ids: [t.def.id], name: "", q: "" };
+  const mg = state.merge, all = taskStates(), srcs = mg.ids.map(id => all.find(x => x.def.id === id)).filter(Boolean);
+  const cand = all.filter(x => !mg.ids.includes(x.def.id) && !x.def.celestial && (!mg.q || x.def.name.includes(mg.q)))
+    .sort((a, b) => ((a.def.slot === t.def.slot ? 0 : 2) + ((a.def.ministries || [])[0] === (t.def.ministries || [])[0] ? 0 : 1)) - ((b.def.slot === t.def.slot ? 0 : 2) + ((b.def.ministries || [])[0] === (t.def.ministries || [])[0] ? 0 : 1)) || a.def.name.localeCompare(b.def.name, "ja")).slice(0, 6);
+  const sumMin = srcs.reduce((a, x) => a + linMin(x), 0), W = srcs.reduce((a, x) => a + linW(x), 0);
+  let body = '<div class="sq-cardx"><h5>一緒にまとめるタスク</h5><div class="ln-rows">' +
+    srcs.map(x => '<div class="ln-src">' + minMark((x.def.ministries || [])[0] || "", "sm") + '<span class="ln-nm">' + nameHtml(x.def.name) + "</span>" + linStChip(x.status) + '<span class="ln-m">' + linMin(x) + "分</span>" +
+      (x.def.id !== t.def.id ? '<button type="button" class="ln-x" data-mg-rm="' + esc(x.def.id) + '" aria-label="外す">×</button>' : "") + "</div>").join("") +
+    '<div class="ln-pick"><input data-mg-q placeholder="タスクを選ぶ(名前で探す)" value="' + esc(mg.q) + '"><div class="ln-cand">' +
+    cand.map(x => '<button type="button" data-mg-add="' + esc(x.def.id) + '">' + minMark((x.def.ministries || [])[0] || "", "xs") + nameHtml(x.def.name) + "</button>").join("") + "</div></div></div></div>";
+  if (srcs.length >= 2) {
+    const ms = linMergeState(srcs, t.def.interval, window.TaskEngine.addDays(taskDay(), -1));
+    body += '<div class="ln-arrow">↓</div><div class="ln-tgt"><input data-mg-name placeholder="まとめたタスクの名前" value="' + esc(mg.name) + '"><span>' + sumMin + "分</span></div>" +
+      '<div class="sq-cardx"><h5>まとめたタスクが引き継ぐもの</h5>' +
+      '<div class="ln-kv"><b>定着</b><span>' + srcs.length + "つとも済ませた日で数え直すと:" + linStChip(ms.next.status) + "・済ませた " + ms.done + "回</span></div>" +
+      '<div class="ln-kv"><b>重み</b><span>' + srcs.map(x => linNum(linW(x))).join(" + ") + " → " + linNum(W) + "</span></div>" +
+      '<div class="ln-kv"><b>まとめる</b><span>省・WAVE・STAGE(全部をあわせる)・きつさ・価値(時間で平均)</span></div>' +
+      (srcs.some(x => x.status !== ms.next.status) ? '<p class="sq-note">一緒に済ませた日で数え直すので、定着が元のタスクより弱くなることがあります(実態どおり)。まとめたタスクが定着すれば戻ります。</p>' : "") + "</div>" +
+      '<div class="row"><button type="button" class="btn" data-mg-do>' + srcs.length + 'つをまとめる</button><button type="button" class="btn ghost" data-sq-pane="">やめる</button></div>';
+  } else body += '<p class="sq-note">まとめるタスクを1つ以上選んでください。</p>';
+  return '<div class="sq-body">' + body + '<p class="sq-note" id="sq-status"></p></div>';
+}
+async function linDoSplit(t){
+  const sp = state.split, st = document.getElementById("sq-status"), say = m => { if (st) st.textContent = m; };
+  const rows = sp.rows.map(r => ({ name: String(r.name || "").trim(), min: Math.round(+r.min || 0) }));
+  if (rows.some(r => !r.name)) return say("名前を全部入れてください。");
+  if (rows.some(r => !(r.min >= 1))) return say("所要時間を1分以上にしてください。");
+  if (new Set(rows.map(r => r.name)).size !== rows.length) return say("同じ名前が2つあります。");
+  const dup = rows.find(r => linNameTaken(r.name)); if (dup) return say("「" + dup.name + "」と同じ名前のタスクがあります。");
+  const D = taskDay(), E = window.TaskEngine, d = t.def, before = linStateBefore(t, D), ini = linPick(before), sumMin = rows.reduce((a, r) => a + r.min, 0), w = linW(t);
+  const gen = (d.generations || []).filter(g => g.from <= D).sort((a, b) => a.from < b.from ? -1 : 1).pop();
+  const kids = [];
+  for (const r of rows) {
+    const id = await taskIdFor(r.name, D);
+    const a = d.assume && d.assume.body != null ? { body: d.assume.body, mind: d.assume.mind, value: d.assume.value, evo: (d.assume.evo || []).slice() } : null;
+    kids.push({ id, name: r.name, aliases: [], ministries: (d.ministries || []).slice(), waves: (d.waves || []).map(x => ({ label: x.label, url: x.url || "" })),
+      slot: d.slot || "一日中", stance: d.stance || "攻", kind: d.kind || "習慣型", interval: d.interval || "", requirement: d.requirement || "", quota: null,
+      weight: a ? assumeWeight(a, r.min) : linNum(w * r.min / sumMin), assume: a || undefined, ondemand: (d.ondemand || before.od || before.status === "随時") || undefined,
+      created: D, initial: ini, generations: [{ gen: (gen && gen.gen) || 1, from: D, target: null }], events: [], from: { how: "split", ids: [d.id], date: D }, min: r.min });
+  }
+  const ids = kids.map(k => k.id), names = kids.map(k => k.name);
+  const ok = await commitOverlay(() => {
+    state.overlay.newTasks = (state.overlay.newTasks || []).filter(x => !ids.includes(x.id)).concat(kids.map(k => { const o = Object.assign({}, k); delete o.min; return o; }));
+    const o = state.overlay.tasks[d.id] = Object.assign({}, state.overlay.tasks[d.id] || {}); o.deleted = true; o.deletedAt = D; o.splitInto = ids;
+  });
+  if (!ok) return say("保存できませんでした。");
+  await linCopySettings(d.name, d.aliases, kids.map(k => [k.name, k.min]));
+  const rec = linTodayRec(D, d.id);
+  if (rec) await linCopyToday(D, kids.map(k => { const c = Object.assign({}, rec); delete c.did; if (c.seconds) c.seconds = Math.round(c.seconds * k.min / sumMin); return [k.id, c]; }));
+  await linSavePages(doc => linFixPages(doc, [d.name].concat(d.aliases || []), [d.id], names, ids, "split"));
+  logPlan(d.ministries, "タスクを分けた", d.id, d.name + " → " + names.join("・"));
+  state.split = null; state.taskOpen = ids[0]; state.sqPane = "lineage"; renderTaskDetail(); renderTasks(); renderToday();
+  tkStatus("「" + d.name + "」を " + kids.length + "つに分けました");
+}
+async function linDoMerge(t){
+  const mg = state.merge, st = document.getElementById("sq-status"), say = m => { if (st) st.textContent = m; };
+  const all = taskStates(), srcs = mg.ids.map(id => all.find(x => x.def.id === id)).filter(Boolean), name = String(mg.name || "").trim();
+  if (srcs.length < 2) return say("まとめるタスクを1つ以上選んでください。");
+  if (!name) return say("まとめたタスクの名前を入れてください。");
+  if (linNameTaken(name) && !srcs.some(x => x.def.name === name)) return say("「" + name + "」と同じ名前のタスクがあります。");
+  const D = taskDay(), E = window.TaskEngine, d = t.def, ms = linMergeState(srcs, d.interval, E.addDays(D, -1));
+  const sumMin = Math.max(1, srcs.reduce((a, x) => a + linMin(x), 0)), W = srcs.reduce((a, x) => a + linW(x), 0), uniq = a => Array.from(new Set(a));
+  let assume;
+  if (srcs.every(x => x.def.assume && x.def.assume.body != null && x.def.assume.mind != null)) {
+    const mins = srcs.map(x => linMin(x) || 1), tm = mins.reduce((a, x) => a + x, 0), avg = k => linNum(srcs.reduce((a, x, i) => a + (+x.def.assume[k] || 0) * mins[i], 0) / tm);
+    const body = avg("body"), mind = avg("mind");
+    assume = { body, mind, value: body + mind > 0 ? Math.round(50 * W / (sumMin * (body + mind)) * 10) / 10 : avg("value") };
+  }
+  const id = await taskIdFor(name, D), wl = new Map(); srcs.forEach(x => (x.def.waves || []).forEach(v => { if (!wl.has(v.label)) wl.set(v.label, { label: v.label, url: v.url || "" }); }));
+  const def = { id, name, aliases: [], ministries: uniq(srcs.flatMap(x => x.def.ministries || [])), waves: Array.from(wl.values()),
+    slot: d.slot || "一日中", stance: d.stance || "攻", kind: d.kind || "習慣型", interval: d.interval || "", requirement: d.requirement || "", quota: null,
+    weight: assume ? assumeWeight(assume, sumMin) : linNum(W), created: D, initial: linPick(ms.next), generations: [{ gen: 1, from: D, target: null }], events: [],
+    from: { how: "merge", ids: srcs.map(x => x.def.id), date: D } };
+  if (assume) def.assume = assume;
+  if (srcs.every(x => x.od)) def.ondemand = true;
+  const ids = srcs.map(x => x.def.id);
+  const ok = await commitOverlay(() => {
+    state.overlay.newTasks = (state.overlay.newTasks || []).filter(x => x.id !== id).concat([def]);
+    ids.forEach(sid => { const o = state.overlay.tasks[sid] = Object.assign({}, state.overlay.tasks[sid] || {}); o.deleted = true; o.deletedAt = D; o.mergedInto = id; });
+  });
+  if (!ok) return say("保存できませんでした。");
+  await linCopySettings(d.name, d.aliases, [[name, sumMin]]);
+  const recs = srcs.map(x => linTodayRec(D, x.def.id));
+  if (recs.every(r => r && E.DONE.has(r.check))) { const av = k => { const v = recs.map(r => r[k]).filter(x => x != null); return v.length ? Math.round(v.reduce((a, x) => a + +x, 0) / v.length) : null; };
+    const q = av("qty"), l = av("qual"), sec = recs.reduce((a, r) => a + (+r.seconds || 0), 0), at = recs.map(r => r.at).filter(Boolean).sort().pop();
+    await linCopyToday(D, [[id, { check: "完了", qty: q, qual: l, ratio: q == null ? null : qqRound(q * 2), quality: l == null ? null : qqRound(1 + l * 0.08), seconds: sec || null, at }]]); }
+  await linSavePages(doc => linFixPages(doc, srcs.flatMap(x => [x.def.name].concat(x.def.aliases || [])), ids, [name], [id], "merge"));
+  logPlan(def.ministries, "タスクをまとめた", id, srcs.map(x => x.def.name).join("・") + " → " + name);
+  state.merge = null; state.taskOpen = id; state.sqPane = "lineage"; renderTaskDetail(); renderTasks(); renderToday();
+  tkStatus(srcs.length + "つを「" + name + "」にまとめました");
+}
+// 系譜:分けた・まとめた(天体に分けたものも)でつながったタスクを、上が昔の川の流れで見せる
+function linGraph(id0){
+  const E = window.TaskEngine, ov = (state.overlay && state.overlay.tasks) || {}, defs = new Map();
+  E.allDefs(state.taskDefs, state.overlay, true).forEach(d => { if (!defs.has(d.id)) defs.set(d.id, effectiveDef(d)); });
+  const kids = new Map(), pars = new Map(), add = (a, b) => { if (!defs.has(a) || !defs.has(b) || a === b) return; if (!(kids.get(a) || []).includes(b)) kids.set(a, (kids.get(a) || []).concat(b)); if (!(pars.get(b) || []).includes(a)) pars.set(b, (pars.get(b) || []).concat(a)); };
+  defs.forEach(d => { ((d.from || {}).ids || []).forEach(p => add(p, d.id)); const o = ov[d.id] || {}; (o.splitInto || []).forEach(c => add(d.id, c)); if (o.mergedInto) add(d.id, o.mergedInto); if (d.celestial && d.celestial.group) add(d.celestial.group, d.id); });
+  const seen = new Set([id0]), q = [id0];
+  while (q.length && seen.size < 40) { const x = q.shift(); (kids.get(x) || []).concat(pars.get(x) || []).forEach(y => { if (!seen.has(y)) { seen.add(y); q.push(y); } }); }
+  return { defs, kids, pars, ids: Array.from(seen), ov };
+}
+function sqLineageHtml(t){
+  const G = linGraph(t.def.id), today = taskDay(), live = new Map(taskStates().map(x => [x.def.id, x]));
+  const aliasNote = (t.def.aliases || []).length ? '<p class="sq-note">前の名前:' + t.def.aliases.map(esc).join("・") + "</p>" : "";
+  if (G.ids.length < 2) return '<div class="sq-body"><div class="sq-cardx"><h5>系譜</h5><p class="sq-note">まだ分けたり、まとめたりしていません。「分ける」「まとめる」をすると、ここに流れが出ます。</p>' + aliasNote + "</div></div>";
+  const N = G.ids.map(id => { const d = G.defs.get(id), o = G.ov[id] || {}, lv = live.get(id);
+    return { id, d, name: d.name, start: d.created || (d.from || {}).date || today, end: o.deleted ? (o.deletedAt || today) : today, ended: !!o.deleted, how: o.splitInto ? "分けた" : o.mergedInto ? "まとめた" : o.deleted ? "消した" : null,
+      st: lv ? lv.status : null, w: lv ? linW(lv) : (+d.weight > 0 ? +d.weight : 1), pars: (G.pars.get(id) || []).filter(x => G.ids.includes(x)), born: (d.from || {}).how || (d.celestial ? "split" : null) }; });
+  // 行:日付の順。同じ日に分けて・まとめたときは、親より子を下の行にする
+  const byId0 = new Map(N.map(n => [n.id, n])), dep = (n, k) => n.dep != null ? n.dep : (n.dep = !n.pars.length || k > 20 ? 0 : 1 + Math.max(...n.pars.map(p => byId0.has(p) ? dep(byId0.get(p), (k || 0) + 1) : 0)));
+  N.forEach(n => dep(n, 0));
+  // 同じ日に生まれたきょうだいは1行ずつずらす(名前が重ならないように)
+  const sib = new Map(); N.slice().sort((a, b) => a.id < b.id ? -1 : 1).forEach(n => { const k = n.start + "|" + n.dep, i = sib.get(k) || 0; n.sib = i; sib.set(k, i + 1); });
+  const kS = n => n.start + "|" + String(n.dep * 2).padStart(3, "0") + "|" + String(n.sib).padStart(2, "0"), kE = n => n.ended ? n.end + "|" + String(n.dep * 2 + 1).padStart(3, "0") + "|99" : "~";
+  const keys = Array.from(new Set(N.flatMap(n => [kS(n), kE(n)]))).sort(), dates = keys.map(k => k === "~" ? today : k.split("|")[0]);
+  N.forEach(n => { n.r0 = keys.indexOf(kS(n)); n.r1 = keys.indexOf(kE(n)); });
+  const Y = r => 26 + r * 52;
+  N.sort((a, b) => a.r0 - b.r0);
+  const lane = new Map(), lanes = [];
+  N.forEach(n => { const s = n.r0;
+    const okL = l => { const o = lanes[l]; return !o || o.r1 < s; };
+    let l = -1; const p = n.pars.map(x => lane.get(x)).find(x => x != null && okL(x)); if (p != null) l = p; else { l = lanes.findIndex((_, i) => okL(i)); if (l < 0) l = lanes.length; }
+    lanes[l] = n; lane.set(n.id, l); });
+  const nl = Math.max(...lane.values()) + 1, W = 358, dx = Math.min(78, (W - 70) / Math.max(1, nl)), X = id => 52 + lane.get(id) * dx + dx / 2 - (nl === 1 ? 0 : 0);
+  const wmax = Math.max(...N.map(n => n.w)) || 1, sw = n => 4 + 9 * Math.sqrt(n.w / wmax), H = Y(keys.length - 1) + 34, byId = new Map(N.map(n => [n.id, n]));
+  let g = '<svg class="ln-svg" viewBox="0 0 ' + W + " " + H + '" width="100%">';
+  dates.forEach((dt, i) => { g += '<line x1="40" x2="' + W + '" y1="' + Y(i) + '" y2="' + Y(i) + '" stroke="#EFE9DD"/>' + (i && dates[i - 1] === dt ? "" : '<text x="0" y="' + (Y(i) + 3) + '" font-size="9" fill="#9A9084">' + (keys[i] === "~" ? "きょう" : (+dt.slice(5, 7)) + "/" + (+dt.slice(8))) + "</text>"); });
+  N.forEach(n => n.pars.forEach(pid => { const p = byId.get(pid); if (!p) return; const x1 = X(pid), y1 = Y(p.r1), x2 = X(n.id), y2 = Y(n.r0);
+    g += '<path d="M' + x1 + " " + y1 + " C" + x1 + " " + (y1 + 14) + " " + x2 + " " + (y2 - 14) + " " + x2 + " " + y2 + '" fill="none" stroke="' + (n.st ? linCol(n.st) : "#C9C1B2") + '" stroke-width="' + Math.min(sw(n), sw(p)).toFixed(1) + '" stroke-linecap="round"/>'; }));
+  N.forEach(n => { const x = X(n.id), y1 = Y(n.r0), y2 = Math.max(y1 + 6, Y(n.r1));
+    g += '<line x1="' + x + '" x2="' + x + '" y1="' + y1 + '" y2="' + y2 + '" stroke="' + (n.st ? linCol(n.st) : "#C9C1B2") + '" stroke-width="' + sw(n).toFixed(1) + '" stroke-linecap="round"/>';
+    if (!n.ended && n.end === today) g += '<circle cx="' + x + '" cy="' + y2 + '" r="' + (sw(n) / 2 + 2).toFixed(1) + '" fill="' + (n.id === t.def.id ? "#26221E" : linCol(n.st)) + '"/>'; });
+  N.forEach(n => { const x = X(n.id), y = Y(n.r0) + 4, cur = n.id === t.def.id;
+    const room = W - (x + 10);
+    const subL = (n.start.slice(5).length + (n.born === "merge" ? 6 : 4) + ((n.st || n.how || "").length + 1)), bw = Math.max(46, Math.min(170, room, Math.max(n.name.length * 10 + 14, subL * 7.6 + 14))), cap = Math.max(3, Math.floor((bw - 14) / 9.6)), nm = n.name.length > cap ? n.name.slice(0, cap - 1) + "…" : n.name;
+    const lx = x + 10, subF = (+n.start.slice(5, 7)) + "/" + (+n.start.slice(8)) + (n.born === "split" ? " 分けて" : n.born === "merge" ? " まとめて" : " つくった") + (n.st ? "・" + n.st : n.how ? "・" + n.how : ""), sub = subF.length > Math.floor((bw - 14) / 7) ? subF.slice(0, Math.floor((bw - 14) / 7)) : subF;
+    g += '<g' + (live.has(n.id) && !cur ? ' class="ln-go" data-lin-open="' + esc(n.id) + '"' : "") + '><rect x="' + lx.toFixed(1) + '" y="' + (y - 4) + '" width="' + bw + '" height="32" rx="7" fill="' + (cur ? "#26221E" : "#fff") + '" stroke="#DCD5C7"/>' +
+      '<text x="' + (lx + 7).toFixed(1) + '" y="' + (y + 9) + '" font-size="9.5" font-weight="700" fill="' + (cur ? "#fff" : "#26221E") + '">' + esc(nm) + '</text><text x="' + (lx + 7).toFixed(1) + '" y="' + (y + 21) + '" font-size="7.5" fill="' + (cur ? "#D8D1C4" : "#6E665C") + '">' + esc(sub) + "</text></g>"; });
+  g += "</svg>";
+  const ev = [];
+  N.forEach(n => { const nm = id => esc((byId.get(id) || { name: "?" }).name);
+    if (n.born === "merge") ev.push([n.start, "<b>まとめた</b>:" + n.pars.map(nm).join(" + ") + " → " + esc(n.name)]);
+    else if (!n.pars.length) ev.push([n.start, "<b>つくった</b>:" + esc(n.name)]);
+    if (n.how === "分けた") ev.push([n.end, "<b>分けた</b>:" + esc(n.name) + " → " + (G.kids.get(n.id) || []).filter(x => byId.has(x)).map(nm).join("・")]);
+    if (n.how === "消した") ev.push([n.end, "<b>消した</b>:" + esc(n.name)]); });
+  ev.sort((a, b) => a[0] < b[0] ? 1 : -1);
+  const leg = '<div class="ln-leg">' + ["新規", "進行中", "定着", "熟達"].map(s => '<span><i style="background:' + linCol(s) + '"></i>' + s + "</span>").join("") + '<span><i style="background:#C9C1B2"></i>終わった</span></div>';
+  return '<div class="sq-body"><div class="sq-cardx"><h5>系譜<small>上が昔。太さ = 重み、色 = 定着。押すとそのタスクを開く</small></h5>' + g + leg + "</div>" +
+    '<div class="sq-cardx"><h5>出来事</h5><div class="ln-ev">' + ev.map(([dt, h]) => "<span>" + (+dt.slice(5, 7)) + "/" + (+dt.slice(8)) + "</span><p>" + h + "</p>").join("") + "</div>" + aliasNote + "</div></div>";
 }
 // 組み立て:時刻・並べ方・ながら・しないタスク・きっかけ(押すとすぐ保存)
 function sqBuildHtml(t){
@@ -5784,10 +6068,17 @@ function bind(){
     });
   });
 
-  document.getElementById("tk-detail").addEventListener("input", e => { if (e.target.matches('[data-as="value"]')) { const l = document.querySelector("[data-as-vl]"); if (l) l.textContent = e.target.value; asWeightShow(); }
+  document.getElementById("tk-detail").addEventListener("input", e => {
+    const el = e.target;
+    if (el.matches("[data-sp-name]") && state.split) { state.split.rows[+el.dataset.spName].name = el.value; return; }
+    if (el.matches("[data-sp-min]") && state.split) { state.split.rows[+el.dataset.spMin].min = +el.value || 0; return; }
+    if (el.matches("[data-mg-name]") && state.merge) { state.merge.name = el.value; return; }
+    if (el.matches("[data-mg-q]") && state.merge) { state.merge.q = el.value.trim(); renderTaskDetail(); const i = document.querySelector("[data-mg-q]"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } return; }
+    if (e.target.matches('[data-as="value"]')) { const l = document.querySelector("[data-as-vl]"); if (l) l.textContent = e.target.value; asWeightShow(); }
     else if (e.target.matches('[data-as="n"],[data-as="unit"],[data-as="q50"],[data-as="k50"]')) asEvoShow(true);
     else if (e.target.matches("[data-as-ev],[data-as-evmin]")) asEvoShow(false); });
   document.getElementById("tk-detail").addEventListener("change", e => {
+    if (e.target.matches && e.target.matches("[data-sp-min]")) { renderTaskDetail(); return; }
     const name = (taskStates().find(x => x.def.id === state.taskOpen) || { def: {} }).def.name; if (!name) return;
     const k = e.target.closest && e.target.closest("[data-sq-k]");
     if (k) { const key = k.dataset.sqK, v = k.value;
@@ -5799,6 +6090,14 @@ function bind(){
   document.getElementById("tk-detail").addEventListener("click", async e => {
     if (e.target.closest("[data-tk-close]")) { state.taskOpen = null; state.taskMode = null; state.sqPane = null; renderTaskDetail(); return; }
     const sp = e.target.closest("[data-sq-pane]"); if (sp) { state.sqPane = sp.dataset.sqPane || null; renderTaskDetail(); return; }
+    // 分ける・まとめる・系譜
+    const lo = e.target.closest("[data-lin-open]"); if (lo) { state.taskOpen = lo.dataset.linOpen; state.sqPane = "lineage"; renderTaskDetail(); return; }
+    if (e.target.closest("[data-sp-add]") && state.split) { state.split.rows.push({ name: "", min: 1 }); renderTaskDetail(); const i = document.querySelector('[data-sp-name="' + (state.split.rows.length - 1) + '"]'); if (i) i.focus(); return; }
+    const srm = e.target.closest("[data-sp-rm]"); if (srm && state.split) { state.split.rows.splice(+srm.dataset.spRm, 1); renderTaskDetail(); return; }
+    const mga = e.target.closest("[data-mg-add]"); if (mga && state.merge) { state.merge.ids.push(mga.dataset.mgAdd); state.merge.q = ""; renderTaskDetail(); return; }
+    const mgr = e.target.closest("[data-mg-rm]"); if (mgr && state.merge) { state.merge.ids = state.merge.ids.filter(x => x !== mgr.dataset.mgRm); renderTaskDetail(); return; }
+    if (e.target.closest("[data-sp-do],[data-mg-do]")) { const t = taskStates().find(x => x.def.id === state.taskOpen); if (!t) return; const b = e.target.closest("button"); b.disabled = true;
+      try { if (b.matches("[data-sp-do]")) await linDoSplit(t); else await linDoMerge(t); } finally { b.disabled = false; } return; }
     const acr = e.target.closest("[data-as-cr] [data-v]");
     if (acr) { const g = acr.parentElement; g.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b === acr))); const l = document.querySelector('[data-as-crl="' + g.dataset.asCr + '"]'); if (l) l.textContent = CR10[+acr.dataset.v] || ""; asWeightShow(); return; }
     if (e.target.closest("[data-as-save]")) {
