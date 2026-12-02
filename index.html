@@ -1010,7 +1010,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-02 r138";
+const APP_VERSION = "2026-12-02 r139";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2907,7 +2907,7 @@ async function commitEvents(mutate){
     try {
       pruneEvents();
       state.eventsSha = await writeJson(EVENTS_PATH, state.events, state.eventsSha);
-      lsSet(KEY_CACHE, cachePayload());
+      cacheSave();
       status("保存しました");
       return true;
     } catch (e) {
@@ -2923,7 +2923,7 @@ async function commitEvents(mutate){
           continue;
         } catch (e2) { err = e2; }
       }
-      lsSet(KEY_CACHE, cachePayload());
+      cacheSave();
       status(err.status ? err.message : "通信できませんでした。つながったら開き直してください。", true);
       return false;
     }
@@ -3278,7 +3278,7 @@ async function commitPlan(mutate){
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       state.planSha = await writeJson(PLAN_PATH, state.plan, state.planSha);
-      lsSet(KEY_CACHE, cachePayload());
+      cacheSave();
       status("保存しました。照合は次の朝(すぐ見たいときは Actions の Plan check)");
       return true;
     } catch (e) {
@@ -3293,7 +3293,7 @@ async function commitPlan(mutate){
           continue;
         } catch (e2) { err = e2; }
       }
-      lsSet(KEY_CACHE, cachePayload());
+      cacheSave();
       status(err.status ? err.message : "通信できませんでした。つながったら開き直してください。", true);
       return false;
     }
@@ -4831,7 +4831,7 @@ async function flushAppLog(m){
         try { const fresh = await readJson(path); state.appLogs[m] = fresh.data || {}; state.appLogShas[m] = fresh.sha; q.journal.forEach(f => f()); reread = true; continue; } catch (e2) { err = e2; } }
       break; } }
   if (reread) { taskCache.bump++; taskCache.key = null; renderTasks(); renderToday(); }
-  lsSet(KEY_CACHE, cachePayload());
+  cacheSave();
   if (ok) status("保存しました"); else status(err && err.status ? err.message : "通信できませんでした。つながったら開き直してください。", true);
   q.running = false; waiters.forEach(w => w(ok));
   if (q.pend.length) q.timer = setTimeout(() => flushAppLog(m), 300);
@@ -5091,7 +5091,7 @@ async function commitOverlay(mutate){
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       state.overlaySha = await writeJson(OVERLAY_PATH, state.overlay, state.overlaySha);
-      lsSet(KEY_CACHE, cachePayload());
+      cacheSave();
       status("保存しました");
       taskCache.key = null;
       // 計画の動きとして記録(作った・直したタスクの省に)
@@ -5458,6 +5458,7 @@ async function loadAll(){
                                                   readJson(PLAN_PATH), readJson(PLAN_STATUS_PATH), readJson(STAFF_PATH).catch(() => ({})),
                                                   readJson(SHIAN_PATH).catch(() => ({})), readJson("roadmap/gov/pages.json").catch(() => ({})),
                                                   readJson(TEJUN_PATH).catch(() => null), readJson(NAISEI_PATH).catch(() => null)]);
+    state.fresh = true;     // ここからは読み込んだ中身(あとから前回の中身で上書きしない)
     if (nsx) state.naisei = nsx.data || null;
     state.pagesDoc = (pg0 && pg0.data) || null;
     if (tj) { state.tejun = tj.data || null; state.tjRunsState = ""; }     // 読めなかったときは前のものを使う
@@ -5474,7 +5475,7 @@ async function loadAll(){
     state.planStatus = ps.data || null;
     const legacy = takeLegacyDone(state.tasksDoc.date);
     state.dirty = false;
-    lsSet(KEY_CACHE, cachePayload());
+    cacheSave();
     st.textContent = "読み込みました(" + state.tasksDoc.tasks.length + "件)";
     const ls = document.getElementById("last-sync");
     if (ls) {
@@ -5483,13 +5484,18 @@ async function loadAll(){
     }
     await loadTaskData();
     reconcileTasksDoc();
-    try { const ln = await readJson(LENS_PATH); state.lens = ln.data || null; } catch (e) { state.lens = null; }
-    try { const nt = await readJson(NATIONAL_PATH); state.national = nt.data || null; } catch (e) { state.national = null; }
-    try { const sc = await readJson(SECURITY_PATH); state.security = Object.assign({ version: 1, threats: [], days: {} }, sc.data || {}); state.securitySha = sc.sha; } catch (e) { state.security = { version: 1, threats: [], days: {} }; }
-    try { const gv = await readJson(GOVERNANCE_PATH); state.govSha = gv.sha; state.govSavedKey = gv.data ? JSON.stringify(gv.data.val) + "|" + gv.data.generated : ""; } catch (e) {}
-    try { const [am, td, pr] = await Promise.all([readJson(AMB_PATH), readJson(TIDE_PATH), readJson(PRESTIGE_PATH)]); state.ambition = am.data || null; state.tide = td.data || null; state.preSha = pr.sha; state.preSavedKey = pr.data ? pr.data.rating + "|" + pr.data.generated + "|" + (pr.data.matches || []).length : ""; } catch (e) {}
-    try { const mn = await readJson(MINS_PATH), map = {}; ((mn.data && mn.data.ministries) || []).forEach(m => { if (m && m.tag) map[m.tag] = m.name || m.tag; }); state.minNames = map; lsSet("roadmap-minnames", map); } catch (e) {}
-    try { const [kd, kc] = await Promise.all([readJson(KENSEI_DATA), readJson(KENSEI_CONS)]); state.kensei = kd.data && kc.data ? { data: kd.data, sha: kd.sha, cons: kc.data } : null; } catch (e) { state.kensei = null; }
+    renderToday(); renderTasks();      // タスクの記録がそろったら先に描く(残りは裏で読む)
+    // 残りは同時に読む(1つずつ待たない)
+    const par = [];
+    par.push((async () => { try { const ln = await readJson(LENS_PATH); state.lens = ln.data || null; } catch (e) { state.lens = null; } })());
+    par.push((async () => { try { const nt = await readJson(NATIONAL_PATH); state.national = nt.data || null; } catch (e) { state.national = null; } })());
+    par.push((async () => { try { const sc = await readJson(SECURITY_PATH); state.security = Object.assign({ version: 1, threats: [], days: {} }, sc.data || {}); state.securitySha = sc.sha; } catch (e) { state.security = { version: 1, threats: [], days: {} }; } })());
+    par.push((async () => { try { const gv = await readJson(GOVERNANCE_PATH); state.govSha = gv.sha; state.govSavedKey = gv.data ? JSON.stringify(gv.data.val) + "|" + gv.data.generated : ""; } catch (e) {} })());
+    par.push((async () => { try { const [am, td, pr] = await Promise.all([readJson(AMB_PATH), readJson(TIDE_PATH), readJson(PRESTIGE_PATH)]); state.ambition = am.data || null; state.tide = td.data || null; state.preSha = pr.sha; state.preSavedKey = pr.data ? pr.data.rating + "|" + pr.data.generated + "|" + (pr.data.matches || []).length : ""; } catch (e) {} })());
+    par.push((async () => { try { const mn = await readJson(MINS_PATH), map = {}; ((mn.data && mn.data.ministries) || []).forEach(m => { if (m && m.tag) map[m.tag] = m.name || m.tag; }); state.minNames = map; lsSet("roadmap-minnames", map); } catch (e) {} })());
+    par.push((async () => { try { const [kd, kc] = await Promise.all([readJson(KENSEI_DATA), readJson(KENSEI_CONS)]); state.kensei = kd.data && kc.data ? { data: kd.data, sha: kd.sha, cons: kc.data } : null; } catch (e) { state.kensei = null; } })());
+    await Promise.all(par);
+    cacheSave();
     renderToday(); renderSettings(); renderPlan(); renderTasks();
     scheduleGov(1500);
     if (legacy.length) {
@@ -5590,8 +5596,17 @@ async function triggerImport(){
   }
 }
 
+/* 前回の中身は IndexedDB に残す(localStorage は同じ場所のほかの自作アプリと容量を取り合い、いっぱいだと黙って残せないため) */
+const IDB = (() => { let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open("roadmap-cache", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction("kv", mode), q = fn(t.objectStore("kv")); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }));
+  return { get: k => Promise.race([tx("readonly", st => st.get(k)), new Promise(r => setTimeout(() => r(null), 2000))]).then(v => v ? JSON.parse(v) : null).catch(() => null),
+           set: (k, v) => tx("readwrite", st => st.put(JSON.stringify(v), k)).then(() => true).catch(() => false) }; })();
+let cacheTimer = null;
+function cacheSave(){ clearTimeout(cacheTimer); cacheTimer = setTimeout(async () => { if (await IDB.set(KEY_CACHE, cachePayload())) { try { localStorage.removeItem(KEY_CACHE); } catch (e) {} } else lsSet(KEY_CACHE, cachePayload()); }, 400); }
 function cachePayload(){
-  return { tasksDoc: state.tasksDoc, settings: state.settings, settingsSha: state.settingsSha,
+  return { pagesDoc: state.pagesDoc, staff: state.staff, shian: state.shian, naisei: state.naisei, national: state.national, lens: state.lens, tide: state.tide, ambition: state.ambition,
+           tasksDoc: state.tasksDoc, settings: state.settings, settingsSha: state.settingsSha,
            events: state.events, eventsSha: state.eventsSha,
            plan: state.plan, planSha: state.planSha, planStatus: state.planStatus,
            taskDefs: state.taskDefs, taskLogs: state.taskLogs, taskLogShas: state.taskLogShas,
@@ -5624,7 +5639,7 @@ async function saveSettings(){
   try {
     state.settingsSha = await writeJson(SETTINGS_PATH, state.settings, state.settingsSha);
     state.dirty = false;
-    lsSet(KEY_CACHE, cachePayload());
+    cacheSave();
     st.textContent = "保存しました";
     return true;
   } catch (e) {
@@ -6745,9 +6760,9 @@ function boot(){
   document.getElementById("c-branch").value = conn ? conn.branch : "main";
   document.getElementById("c-token").value = conn ? conn.token : "";
 
-  // 前回読み込んだぶんをまず出す。通信を待たずに見られるように
-  const cache = lsGet(KEY_CACHE, null);
-  if (cache && cache.tasksDoc) {
+  // 前回読み込んだぶんをまず出す。通信を待たずに見られるように(IndexedDB。前の版の localStorage も読む)
+  const applyCache = cache => { if (!cache || !cache.tasksDoc || state.fresh) return false;
+    ["pagesDoc", "staff", "shian", "naisei", "national", "lens", "tide", "ambition"].forEach(k => { if (cache[k] != null) state[k] = cache[k]; });
     state.tasksDoc = cache.tasksDoc;
     state.settings = normalizeSettings(cache.settings);
     state.settingsSha = cache.settingsSha || null;
@@ -6764,13 +6779,16 @@ function boot(){
     state.overlay = cache.overlay || { version: 1, tasks: {}, waveUrls: {} };
     state.overlaySha = cache.overlaySha || null;
     state.tejun = cache.tejun || null;
-  }
+    return true; };
+  const lsCache = lsGet(KEY_CACHE, null);
+  applyCache(lsCache);
   state.minNames = lsGet("roadmap-minnames", {});
   renderToday(); renderSettings(); renderPlan(); renderTasks();
 
   if (conn && conn.owner && conn.token) {
     state.conn = conn;
-    loadAll();
+    // IndexedDB の前回の中身は、ネットより先に届くので、それを出してから同期の結果で描き直す
+    IDB.get(KEY_CACHE).then(c => { if (applyCache(c)) { renderToday(); renderSettings(); renderPlan(); renderTasks(); } }).finally(() => loadAll());
   } else {
     showView("connect");
   }
