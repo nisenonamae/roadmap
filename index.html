@@ -1003,7 +1003,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-02 r136";
+const APP_VERSION = "2026-12-02 r137";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4747,7 +4747,8 @@ function setAppRecord(day, id, patch){
     // 完了でなくしたら、その日の量と質(実行率)は外す(不実行なのに実行率が残らないように)
     if (!window.TaskEngine.DONE.has(patch.check)) ["qty", "qual", "ratio", "quality", "did"].forEach(k => { if (!(k in patch)) patch[k] = null; });
     if (window.TaskEngine.DONE.has(patch.check)) { if (day === taskDay() && !cur.at) { patch.at = nowHM();
-        const p0 = lsGet("roadmap-plan0", null), t = (taskStates().find(x => x.def.id === id) || {}).def, pm = p0 && p0.date === day && t ? p0.map[t.name] : null;
+        // 名前は定義から取る(ここで taskStates() を呼ぶと、まだ書いていない記録で計算し直してしまう)
+        const p0 = lsGet("roadmap-plan0", null), t = allDefs().find(x => x.id === id), pm = p0 && p0.date === day && t ? p0.map[effectiveDef(t).name] : null;
         if (pm != null) patch.plan = String(Math.floor(pm / 60) % 24).padStart(2, "0") + ":" + String(Math.round(pm % 60)).padStart(2, "0"); } }
     else { patch.at = null; patch.plan = null; }
   }
@@ -4756,6 +4757,7 @@ function setAppRecord(day, id, patch){
   }
   if (Object.keys(cur).length) d[id] = cur; else delete d[id];
   if (!Object.keys(d).length) delete month[day];
+  (taskCache.dirty = taskCache.dirty || new Set()).add(id);   // 書いたあとにもう一度(途中で計算し直されても、最後の記録で計算する)
 }
 
 function tkStatus(text, err){
