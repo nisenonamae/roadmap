@@ -656,6 +656,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .qqt .knob{position:absolute;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-10px)}
 .qq-tk{display:flex;justify-content:space-between;font-size:.64rem;color:var(--sub)}.qq-tk span{flex:1;text-align:center}.qq-tk span:first-child{text-align:left}.qq-tk span:last-child{text-align:right}.qq-tk .m{font-weight:700;color:var(--ink)}
 .qq-cnt{display:flex;align-items:center;gap:.45rem;margin-top:.15rem}.qq-cnt button{width:2.1rem;height:2.1rem;border-radius:50%;border:1.5px solid var(--rule);background:#fff;font-weight:700;font-size:1rem}.qq-cnt b{font-size:1.05rem;min-width:3.4rem;text-align:center}.qq-cnt small{color:var(--sub);font-size:.72rem}
+.qq-tmr{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.15rem}.qq-tmr input{width:4.6rem;font-size:1.05rem;padding:.3rem .45rem;border:1.5px solid var(--rule);border-radius:10px;text-align:right}.qq-tmr span{font-size:.85rem}.qq-tmr button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.78rem}
 .qq-an{font-size:.7rem;color:var(--sub);margin:.05rem 0 .15rem;line-height:1.45}
 .stop .tick.qq-on{border-color:#3D8A5A;color:#3D8A5A;background:#EAF4EE}
 /* 想定(直す板) */
@@ -985,7 +986,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-02 r134";
+const APP_VERSION = "2026-12-02 r135";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2236,11 +2237,30 @@ function qqSlider(label, k, v, ticks, an){
   return '<div class="qq-sl"><div class="qq-lh"><b>' + label + '</b><span class="qq-v' + (v == null ? " empty" : "") + '" data-qq-v="' + k + '">' + (v == null ? "触って決める" : Math.round(v)) + "</span></div>" + qqTrack(k, v, ticks) + (an ? '<p class="qq-an">' + an + "</p>" : "") + "</div>";
 }
 // その行の下に出す欄。where は today(今日)・ck(チェック)・bulk(まとめて)
+// かかった時間:所要時間が1分以下のタスク(水を飲むなど)は分では測れないので聞かず、所要時間で記録する
+const qqSetMin = t => +cfgOf(state.settings, t.def.name).min || 0;
+const qqInstant = t => { const m = qqSetMin(t); return m > 0 && m <= 1; };
+// 前に済ませたタスクの時刻から今までの分(今日の分だけ。4時間より長いときは出さない)
+function qqSinceLast(day, id){
+  if (day !== taskDay()) return null;
+  const rec = ((state.appLogs[day.slice(0, 7)] || {})[day]) || {}, now = nowMinutes(); let best = null;
+  for (const [k, r] of Object.entries(rec)) { if (k === id || !r || !r.at) continue; const [h, mi] = String(r.at).split(":").map(Number); if (isNaN(h)) continue;
+    let d = now - ((h < 5 ? h + 24 : h) * 60 + mi); if (d < 0) d += 1440; if (best == null || d < best) best = d; }
+  return best != null && best >= 1 && best <= 240 ? Math.round(best) : null;
+}
+function qqTimeHtml(t, q, id){
+  if (qqInstant(t)) return "";
+  const v = id ? (q.mins || {})[id] : q.min, since = id ? null : qqSinceLast(q.day, t.def.id);
+  return '<div class="qq-sl qq-tm"><div class="qq-lh"><b>' + (id ? esc(t.def.name) : "かかった時間") + '</b></div><div class="qq-tmr"><input type="number" inputmode="numeric" min="1" step="1" data-qq-min="' + (id || "") + '" value="' + (v != null ? v : "") + '"><span>分</span>' +
+    (since != null ? '<button type="button" data-qq-since="' + since + '">前に済ませてから ' + since + "分</button>" : "") + "</div></div>";
+}
 function qqHtml(t, where){
   const q = state.qq; if (!q || q.where !== where || (where !== "bulk" && q.id !== t.def.id)) return "";
   const x = '<button type="button" class="btn ghost sm" data-qq-x>やめる</button>';
   if (where === "bulk") return '<div class="qqp"><p class="qq-h">' + q.ids.length + "件をまとめて完了にします。量と質を入れると完了になります(想定がまだのタスクは外します)。</p>" +
-    qqSlider("量", "qty", q.qty, ["0", "半分", "想定", "1.5倍", "2倍"]) + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"]) + '<div class="qq-b">' + x + "</div></div>";
+    qqSlider("量", "qty", q.qty, ["0", "半分", "想定", "1.5倍", "2倍"]) + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"]) +
+    (() => { const ts = q.ids.map(id => taskStates().find(x => x.def.id === id)).filter(t => t && t.def.assume && !qqInstant(t)); return ts.length ? '<p class="qq-an">かかった時間(それぞれ)</p>' + ts.map(t => qqTimeHtml(t, q, t.def.id)).join("") : ""; })() +
+    '<div class="qq-b">' + x + "</div></div>";
   const a = t.def.assume;
   if (!a) return '<div class="qqp"><p class="qq-h">このタスクの想定(50点になる状態)がまだありません。初めてのチェックの前に決めておくと、毎回同じ物差しで付けられます。</p><div class="qq-b"><button type="button" class="btn sm" data-qq-assume="' + esc(t.def.id) + '">想定を決める</button>' + x + "</div></div>";
   const num = +a.n > 0, unit = a.unit || "";
@@ -2248,13 +2268,14 @@ function qqHtml(t, where){
       '</b><button type="button" data-qq-cnt="1" aria-label="ふやす">＋</button><small>想定 ' + (+a.n) + esc(unit) + " = 50点</small></div>" + (a.q100 ? '<p class="qq-an">100:' + esc(a.q100) + "</p>" : "") + "</div>"
     : qqSlider("量", "qty", q.qty, ["0", "半分", a.q50 || "想定", "1.5倍", "2倍"], a.q100 ? "100:" + esc(a.q100) : "");
   const an = ["50:" + esc(a.k50 || "ふつう"), a.k100 ? "100:" + esc(a.k100) : "", a.k0 ? "0:" + esc(a.k0) : ""].filter(Boolean).join(" / ");
-  return '<div class="qqp">' + qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + '<p class="qq-an">量と質を入れると完了になります。</p><div class="qq-b">' + x + "</div></div>";
+  const inst = qqInstant(t);
+  return '<div class="qqp">' + qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + '<p class="qq-an">' + (inst ? "量と質を入れると完了になります(一瞬で済むタスクなので、時間は所要時間の " + qqSetMin(t) + "分で残します)。" : "量・質・かかった時間を入れると完了になります。") + '</p><div class="qq-b">' + x + "</div></div>";
 }
 // 欄を開く。想定に数があれば、量は想定の数から始める
 function qqOpen(id, where, day){
   const t = taskStates().find(x => x.def.id === id); if (!t) return;
   const a = t.def.assume;
-  state.qq = { id, where, day, qty: null, qual: null, cnt: a && +a.n > 0 ? +a.n : null };
+  state.qq = { id, where, day, qty: null, qual: null, min: null, cnt: a && +a.n > 0 ? +a.n : null };
   renderToday(); if (where === "ck") renderTasks();
 }
 function qqRerender(){ const q = state.qq; if (!q) { renderToday(); renderTasks(); return; } if (q.where === "today") renderToday(); else renderTasks(); }
@@ -2264,24 +2285,27 @@ async function qqMaybeCommit(){
   if (q.where === "bulk") {
     if (q.qty == null || q.qual == null) return;
     const day = q.day, ts = q.ids.map(id => taskStates().find(x => x.def.id === id)).filter(Boolean), ok = ts.filter(t => t.def.assume), skip = ts.length - ok.length, before = {};
+    const secOf = t => qqInstant(t) ? qqSetMin(t) * 60 : ((q.mins || {})[t.def.id] > 0 ? q.mins[t.def.id] * 60 : null);
+    if (ok.some(t => secOf(t) == null)) return;
     state.qq = null;
     ok.forEach(t => { before[t.def.id] = Object.assign({}, (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[t.def.id] || {})); });
-    await commitAppLog(day, () => ok.forEach(t => setAppRecord(day, t.def.id, { check: "完了", qty: q.qty, qual: q.qual, ratio: qqRound(q.qty * 2), quality: qqRound(1 + q.qual * 0.08) })));
+    await commitAppLog(day, () => ok.forEach(t => setAppRecord(day, t.def.id, { check: "完了", qty: q.qty, qual: q.qual, ratio: qqRound(q.qty * 2), quality: qqRound(1 + q.qual * 0.08), seconds: secOf(t) })));
     showToast(ok.length + "件を量 " + q.qty + "・質 " + q.qual + " で完了にしました" + (skip ? "(想定がまだの " + skip + "件は外しました)" : ""),
-      () => commitAppLog(day, () => ok.forEach(t => { const b = before[t.def.id]; setAppRecord(day, t.def.id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null }); })));
+      () => commitAppLog(day, () => ok.forEach(t => { const b = before[t.def.id]; setAppRecord(day, t.def.id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, seconds: b.seconds ?? null }); })));
     renderTasks(); return;
   }
   const t = taskStates().find(x => x.def.id === q.id); if (!t || !t.def.assume) return;
   const a = t.def.assume, num = +a.n > 0;
   if ((num ? q.cnt == null : q.qty == null) || q.qual == null) return;
+  const sec = qqInstant(t) ? qqSetMin(t) * 60 : (q.min > 0 ? q.min * 60 : null); if (sec == null) return;
   const qty = num ? qqRound(Math.min(100, 50 * q.cnt / +a.n)) : q.qty, ratio = num ? qqRound(q.cnt / +a.n * 100) : qqRound(q.qty * 2);
-  const patch = { check: "完了", qty, qual: q.qual, ratio, quality: qqRound(1 + q.qual * 0.08) };
+  const patch = { check: "完了", qty, qual: q.qual, ratio, quality: qqRound(1 + q.qual * 0.08), seconds: sec };
   if (num) patch.did = q.cnt;
   const day = q.day, id = q.id, b = Object.assign({}, (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || {}));
   state.qq = null;
   await commitAppLog(day, () => setAppRecord(day, id, patch));
-  showToast("「" + t.def.name + "」を" + (num ? q.cnt + (a.unit || "") : "量 " + Math.round(qty)) + "・質 " + q.qual + " で完了にしました" + natGlowFor(t),
-    () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, did: b.did ?? null })));
+  showToast("「" + t.def.name + "」を" + (num ? q.cnt + (a.unit || "") : "量 " + Math.round(qty)) + "・質 " + q.qual + "・" + Math.round(sec / 60) + "分 で完了にしました" + natGlowFor(t),
+    () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, did: b.did ?? null, seconds: b.seconds ?? null })));
 }
 // 目盛りを指で触る・なぞる(画面は描き直さず、その目盛りだけ動かす。スクロールの位置も変えない)
 (function(){
@@ -2304,7 +2328,13 @@ async function qqMaybeCommit(){
     if (e.target.closest("[data-qq-x]")) { state.qq = null; qqRerender(); return; }
     const c = e.target.closest("[data-qq-cnt]"); if (c) { state.qq.cnt = Math.max(0, (state.qq.cnt || 0) + (+c.dataset.qqCnt)); qqRerender(); return; }
     const as = e.target.closest("[data-qq-assume]"); if (as) { state.qqAfter = state.qq; state.taskOpen = as.dataset.qqAssume; state.taskMode = null; state.sqPane = "assume"; renderTaskDetail(); return; }
+    const sn = e.target.closest("[data-qq-since]"); if (sn) { state.qq.min = +sn.dataset.qqSince; const i = sn.parentElement.querySelector("[data-qq-min]"); if (i) i.value = sn.dataset.qqSince; qqMaybeCommit(); return; }
   });
+  // かかった時間:打つたびに覚え(描き直さない)、打ち終えたら完了にできるか見る
+  const minOf = el => { const v = Math.round(+el.value); return el.value.trim() !== "" && v > 0 ? v : null; };
+  document.addEventListener("input", e => { const el = e.target.closest && e.target.closest("[data-qq-min]"); if (!el || !state.qq) return;
+    if (el.dataset.qqMin) (state.qq.mins = state.qq.mins || {})[el.dataset.qqMin] = minOf(el); else state.qq.min = minOf(el); });
+  document.addEventListener("change", e => { const el = e.target.closest && e.target.closest("[data-qq-min]"); if (el && state.qq) qqMaybeCommit(); });
 })();
 // 直す板の「想定」:量と質の 0・50・100、想定の数、きつさ(身体・精神)、価値。決めると重みも決まる
 function sqAssumeHtml(t){
@@ -5565,6 +5595,9 @@ function bind(){
       const pg = val("progress");
       patch.progress = pg === "" ? null : Math.max(0, Math.min(100, +pg));
     }
+    if (window.TaskEngine.DONE.has(patch.check) && !patch.seconds) { const t0 = taskStates().find(x => x.def.id === id);
+      if (t0 && qqInstant(t0)) patch.seconds = qqSetMin(t0) * 60;
+      else { const ms = box.querySelector(".rec-err") || box.querySelector("[data-rec-save]").insertAdjacentElement("afterend", Object.assign(document.createElement("p"), { className: "rec-err" })); ms.textContent = "完了にするときは、かかった時間を入れてください。"; return; } }
     const today = checkDay();
     await commitAppLog(today, () => setAppRecord(today, id, patch));
   });
@@ -6351,7 +6384,7 @@ function bind(){
 // 今日のタブを開いているあいだは、1分ごとに今の時刻で組み直す
 setInterval(() => {
   const v = document.getElementById("view-today");
-  if (v && !v.hidden && state.tasksDoc && !document.querySelector("#events-panel input:focus")) renderToday();
+  if (v && !v.hidden && state.tasksDoc && !document.querySelector("#events-panel input:focus, [data-qq-min]:focus")) renderToday();
 }, 60000);
 function boot(){
   // アプリとしてインストールできるようにする。通信できるときは常に最新を取る作り
