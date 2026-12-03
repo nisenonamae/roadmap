@@ -1018,7 +1018,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-03 r143";
+const APP_VERSION = "2026-12-04 r144";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4922,7 +4922,7 @@ const ACTIONS = {
   revive:   ["新規として戻す", "新規"],
 };
 // WAVE をアーカイブ・休止するとき:代わりが立つまで(再開するまで)定着度0として計算に残すか、外すかを選ぶ
-const isWaveDef = d => { const labs = ((d && d.waves) || []).map(w => String((w && w.label) || w || "").replace(/\s/g, "").toUpperCase()); return labs.some(l => l.startsWith("WAVE")) || !labs.some(l => l.startsWith("STAGE")); };
+const isWaveDef = d => { const labs = ((d && d.waves) || []).map(w => String((w && w.label) || w || "").replace(/\s/g, "").toUpperCase()); if (labs.length && labs.every(l => /^(RAID|ALERT)/.test(l))) return false; return labs.some(l => l.startsWith("WAVE")) || !labs.some(l => l.startsWith("STAGE")); };   // RAID・ALERTの作戦は、代わりを立てるかを聞かない
 function waveHoleAsk(kind, n){
   return new Promise(res => {
     const el = document.createElement("div"); el.className = "hole-ask";
