@@ -741,6 +741,14 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .setseg.sm-bar b{font-size:1rem}
 .setseg .sm-row{flex:auto;border:none;border-radius:0;background:none;padding:.6rem .1rem;white-space:normal;font-size:inherit}.setseg .sm-row+.sm-row{border-top:1px solid var(--rule)}
 .setseg .sm-back{flex:none;padding:.15rem .75rem .15rem .4rem;font-size:.8rem;color:var(--sub)}
+.hole-ask{position:fixed;inset:0;z-index:90;background:rgba(30,26,22,.35);display:flex;align-items:flex-end;justify-content:center;padding:1rem}
+.hole-ask .ha-in{width:100%;max-width:440px;background:#fff;border-radius:18px;padding:.9rem .8rem .7rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.hole-ask .ha-in>b{font-size:.92rem;margin:0 .2rem .2rem}
+.hole-ask [data-ha]{display:flex;align-items:center;gap:.65rem;text-align:left;border:1px solid #DCD5C7;background:#FBF9F4;border-radius:14px;padding:.6rem .7rem;font:inherit;color:#26221E;cursor:pointer}
+.hole-ask [data-ha] i{flex:0 0 auto;width:2.1rem;height:2.1rem;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800}
+.hole-ask .h0{background:#F4E4E0;color:#B5432F}.hole-ask .hx{background:#EDE8DE;color:#6E665C}
+.hole-ask [data-ha] span{display:flex;flex-direction:column}.hole-ask [data-ha] small{font-size:.74rem;color:#6E665C;line-height:1.45}
+.hole-ask .ha-x{justify-content:center;background:none;border:none;color:#6E665C;padding:.35rem}
 </style>
 </head>
 <body>
@@ -1010,7 +1018,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-03 r142";
+const APP_VERSION = "2026-12-03 r143";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4874,9 +4882,12 @@ document.addEventListener("click", async e => {
     const ids = Array.from(document.querySelectorAll("#tk-bulk input[data-bulk-id]:checked")).map(x => x.dataset.bulkId);
     if (!ids.length) { const st = document.getElementById("bulk-status"); if (st) st.textContent = "選ばれていません"; return; }
     if (!confirm(ids.length + " 件のタスクをアーカイブしますか?(今日から。すぐあとなら戻せます)")) return;
+    const waves = new Set(taskStates().filter(x => ids.includes(x.def.id) && isWaveDef(x.def)).map(x => x.def.id));
+    const hole = waves.size ? await waveHoleAsk("archive", waves.size) : null; if (waves.size && !hole) return;
     await commitOverlay(() => {
       for (const id of ids) {
         const t = state.overlay.tasks[id] = Object.assign({}, state.overlay.tasks[id] || {});
+        if (waves.has(id)) { if (hole === "hole") t.hole = { kind: "archive", date: D }; else delete t.hole; }
         t.events = (t.events || []).filter(x => x.date !== D).concat([{ date: D, status: "アーカイブ", bulk: true }]);
       }
     });
@@ -4910,6 +4921,21 @@ const ACTIONS = {
   archive:  ["アーカイブする", "アーカイブ"],
   revive:   ["新規として戻す", "新規"],
 };
+// WAVE をアーカイブ・休止するとき:代わりが立つまで(再開するまで)定着度0として計算に残すか、外すかを選ぶ
+const isWaveDef = d => { const labs = ((d && d.waves) || []).map(w => String((w && w.label) || w || "").replace(/\s/g, "").toUpperCase()); return labs.some(l => l.startsWith("WAVE")) || !labs.some(l => l.startsWith("STAGE")); };
+function waveHoleAsk(kind, n){
+  return new Promise(res => {
+    const el = document.createElement("div"); el.className = "hole-ask";
+    const arch = kind === "archive", many = n > 1 ? "(WAVE " + n + "件)" : "";
+    el.innerHTML = '<div class="ha-in" role="dialog" aria-label="計算への残し方"><b>' + (arch ? "アーカイブする WAVE" : "休止する WAVE") + many + 'を、国力の計算でどう扱う?</b>' +
+      '<button type="button" data-ha="hole"><i class="h0">0</i><span><b>' + (arch ? "代わりを立てる" : "いつか戻る") + '</b><small>' + (arch ? "同じページの代わりのタスクが進行中になるまで、定着度0として残す" : "再開するまで、定着度0として残す") + '</small></span></button>' +
+      '<button type="button" data-ha="out"><i class="hx">−</i><span><b>' + (arch ? "もう要らない・実験だった" : "今は要らない") + '</b><small>支配と維持の効きの計算から外す</small></span></button>' +
+      '<button type="button" class="ha-x" data-ha="x">やめる</button></div>';
+    const done = v => { el.remove(); res(v); };
+    el.addEventListener("click", e => { const b = e.target.closest("[data-ha]"); if (b) done(b.dataset.ha === "x" ? null : b.dataset.ha); else if (e.target === el) done(null); });
+    document.body.appendChild(el);
+  });
+}
 function actionsFor(status, od){
   if (["新規", "進行中", "定着", "熟達"].includes(status)) return ["pause", "trial", od ? "offdemand" : "ondemand", "hall", "achieved", "archive"];
   if (status === "要再設定") return ["rebuild", od ? "offdemand" : "ondemand", "pause", "archive"];
@@ -6273,9 +6299,12 @@ function bind(){
       if (resume && resume <= D) {
         const st = document.getElementById("tk-status"); st.classList.add("err"); st.textContent = "再開日は明日以降にしてください。"; return;
       }
+      let hole = null;
+      if (a === "pause" || a === "archive") { const ts0 = taskStates().find(x => x.def.id === id); if (ts0 && isWaveDef(ts0.def)) { hole = await waveHoleAsk(a, 1); if (!hole) return; } }
       state.taskMode = "settings";
       await commitOverlay(() => {
         const t = state.overlay.tasks[id] = Object.assign({}, state.overlay.tasks[id] || {});
+        if (hole === "hole") t.hole = { kind: a, date: D }; else if (hole === "out" || a === "resume" || a === "revive" || a === "rebuild" || a === "normal") delete t.hole;
         const evs = (t.events || []).filter(x => (x.date !== D || "ondemand" in x) && !(x.resume && x.fromPause === D));
         const ev = { date: D, status };
         if (a === "rebuild" || a === "revive") ev.set = { miss: 0 };
