@@ -1010,7 +1010,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-03 r141";
+const APP_VERSION = "2026-12-03 r142";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2421,7 +2421,8 @@ function sqAssumeHtml(t){
     '<div class="row"><button type="button" class="btn" data-as-save>' + (t.def.assume ? "直す" : "決める") + '</button></div><p class="sq-note" id="sq-status"></p></div>';
 }
 // 想定を決め直したとき(進化):倍率は、今の想定でやった回の出来(量/50 × 質/50)の平均(2026-12-03 から。前の記録は前の物差しの量・質で)
-// 直近は行軍表の「定着」の日数まで。新しい想定では、今の実力がちょうど「想定どおり」になるので、進化した瞬間の国力は変わらない
+// 直近は行軍表の「定着」の日数まで。重みは変えず、これからの量・質の記録にこの倍率をかけて、最初の想定の物差しで数える
+// (想定どおりの線が 100 → 130 … と上がる。進化した瞬間の国力は変わらない)
 // 時間も一緒に変えたときは時間あたりにする(増えた時間の分は重みに入るので、二重に数えない)
 function asEvoOne(e){ return (+e.hold > 0 ? +e.hold : Math.max(0, +e.qty || 50) / 50 * Math.max(0, +e.qual || 50) / 50) * ((+e.minFrom > 0 && +e.minTo > 0) ? +e.minFrom / +e.minTo : 1); }
 function asEvoFactor(ev){ return (ev || []).reduce((f, e) => f * asEvoOne(e), 1); }
@@ -2433,11 +2434,11 @@ function asEvoHold(t){
 }
 function asEvoHtml(a, min, t){
   const f = asEvoFactor(a.evo), h = asEvoHold(t);
-  return '<div class="as-evo" data-as-evo data-min0="' + (min || 0) + '" data-hold="' + h.p.toFixed(4) + '" hidden><b>想定を変えると、今の出来の分だけ土地の大きさが変わる</b>' +
-    '<p>倍率は、今の想定でやった回の出来(量/50 × 質/50)の平均です' + (h.n ? "(直近 " + h.n + " 回)" : "(まだ記録がないので ×1)") + '。新しい想定では、今の実力がちょうど「想定どおり」になります。</p>' +
+  return '<div class="as-evo" data-as-evo data-min0="' + (min || 0) + '" data-hold="' + h.p.toFixed(4) + '" hidden><b>想定を変えると、これからの記録はこの倍率をかけて数える</b>' +
+    '<p>倍率は、今の想定でやった回の出来(量/50 × 質/50)の平均です' + (h.n ? "(直近 " + h.n + " 回)" : "(まだ記録がないので ×1)") + '。量・質の付け方は今までどおり(新しい想定 = 50)。想定どおりの線が上がるだけなので、変えた瞬間の国力は変わりません。</p>' +
     '<div class="as-ev"><span>出来</span><span class="as-evm">今の想定でやった回の平均</span><b>×' + h.p.toFixed(2) + "</b></div>" +
     '<div class="as-ev"><span>時間</span><span class="as-evm">新しい想定は <input type="number" inputmode="numeric" min="1" value="' + (min || "") + '" data-as-evmin> 分かかる</span><b><small>前は ' + (min || "—") + "分</small></b></div>" +
-    '<div class="as-evr">1回の土地 <b data-as-evf>×1.00</b><small data-as-evs></small>' + (Math.abs(f - 1) > 0.005 ? '<small>(今までの倍率 ×' + f.toFixed(2) + ")</small>" : "") + "</div></div>";
+    '<div class="as-evr">記録にかける倍率 <b data-as-evf>×1.00</b><small data-as-evs></small>' + (Math.abs(f - 1) > 0.005 ? '<small>(今までの倍率 ×' + f.toFixed(2) + ")</small>" : "") + "</div></div>";
 }
 function asEvoShow(auto){
   const t = taskStates().find(x => x.def.id === state.taskOpen), box = document.querySelector("[data-as-evo]"); if (!t || !box || !t.def.assume) return;
@@ -4464,8 +4465,8 @@ const LIN_ST = { 新規: "#A9C9B4", 進行中: "#5E9672", 定着: "#3D7A55", 熟
 const linCol = st => LIN_ST[st] || "#C9C1B2";
 const linStChip = st => '<span class="ln-st" style="background:' + linCol(st) + (st === "新規" ? ";color:#2F6B47" : "") + '">' + esc(st || "") + "</span>";
 const linMin = t => +cfgOf(state.settings, t.def.name).min || 0;
-// そのタスクの重み(想定があれば 時間 × きつさ × 価値、進化の倍率込み)
-const linW = t => { const a = t.def.assume; if (a && a.body != null && a.mind != null) return (assumeWeight(a, linMin(t)) || 0) * asEvoFactor(a.evo); return +t.def.weight > 0 ? +t.def.weight : 1; };
+// そのタスクの重み(想定があれば 時間 × きつさ × 価値。進化の倍率は重みにはかけない)
+const linW = t => { const a = t.def.assume; if (a && a.body != null && a.mind != null) return assumeWeight(a, linMin(t)) || 0; return +t.def.weight > 0 ? +t.def.weight : 1; };
 const linPick = st => { const o = {}; ["status", "total", "streak", "best", "miss", "lastDone", "genTotal", "exp", "tries"].forEach(k => { if (st[k] != null) o[k] = st[k]; }); if (o.status === "随時") o.status = "新規"; return o; };
 const linNum = v => Math.round(v * 100) / 100;
 // 分ける前の日の終わりの状態(今日の記録は、分けた先にそのまま写す)
