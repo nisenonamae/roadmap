@@ -176,7 +176,11 @@
       const generated = (imported && day <= imported)
         ? !!rec
         : GENERATED.has(st.status) && isDue(def.interval, day, st.lastDone);
-      if (!generated) continue;
+      if (!generated) {
+        // 行が立たない日(休止中・実行間隔で休みの日など)に手で入れた変更(アーカイブ・休止など)も、その日に効かせる
+        for (const e of todays) { applyEvent(st, e); if (e.set) Object.assign(st, e.set); }
+        continue;
+      }
       rec = rec || {};
 
       // 世代が上がった日から、世代内累計を数え直す
@@ -434,6 +438,6 @@
     return (g.pages || []).filter(p => p.status !== "進行中" || heldOn(p.holds, day)).map(p => p.status === "進行中" && heldOn(p.holds, day)
       ? Object.assign({}, p, { status: "待機させている", hold: (p.holds || []).filter(h => heldOn([h], day)).slice(-1)[0] }) : p);
   }
-  const ENGINE_VERSION = "2026-12-01 e11";
+  const ENGINE_VERSION = "2026-12-04 e12";
   return { ENGINE_VERSION, ratioOf, subtractHolds, heldOn, waitingOn, applyGates, gateOpen, replay, makeLogFor, cycleIndex, cycleTrack, mergeOverlay, allDefs, mergedLogFor, targetAt, nextStatus, isDue, addDays, daysBetween, DONE, EXCUSED, AUTO_DONE, GENERATED, RULES };
 });
