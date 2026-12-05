@@ -1018,7 +1018,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-05 r146";
+const APP_VERSION = "2026-12-05 r147";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1384,6 +1384,7 @@ function describeHttp(status, path){
 
 /* ───────── タスクの設定 ───────── */
 
+const TKINDS = [["normal", "ふつう"], ["nodo", "しない"], ["trigger", "きっかけ"], ["always", "ずっとやる"]];
 function cfgOf(settings, name){
   const c = (settings.tasks || {})[name];
   const configured = !!c && ("min" in c || "place" in c || "organs" in c);
@@ -1402,10 +1403,13 @@ function cfgOf(settings, name){
     win: (toMin(s.winStart) !== null && toMin(s.winEnd) !== null && toMin(s.winEnd) > toMin(s.winStart))
       ? { start: toMin(s.winStart), end: toMin(s.winEnd) } : null,    // このタスクだけの時間の枠
     winStart: s.winStart || "", winEnd: s.winEnd || "",
-    trigger: String(s.trigger || "").trim(),   // きっかけ(これが起きたらやる)。付けたタスクは時刻表に置かない
+    // 種類(設定の「種類」で1つ選ぶ):normal=ふつう nodo=しない trigger=きっかけ always=ずっとやる(期間中ずっと意識する)。前の記録は nodo・trigger から読む
+    kind: TKINDS.some(k => k[0] === s.kind) ? s.kind : (s.nodo ? "nodo" : String(s.trigger || "").trim() ? "trigger" : "normal"),
+    trigger: (s.kind && s.kind !== "trigger") ? "" : String(s.trigger || "").trim(),   // きっかけ(これが起きたらやる)。付けたタスクは時刻表に置かない
     timeBy: String(s.timeBy || "").trim(),     // 時刻は、このタスクで決める(その日に決めた時刻だけで置く)
     keystone: !!s.keystone,                    // 要石:終わっていないと、ほかのタスクにも影が落ちるタスク(統治の安寧で使う)
-    nodo: !!s.nodo,                            // しないタスク(「〇〇をしない」)。時刻表には置かず、区切りごとに自分でチェックする
+    nodo: s.kind ? s.kind === "nodo" : !!s.nodo,   // しないタスク(「〇〇をしない」)。時刻表には置かず、区切りごとに自分でチェックする
+    always: s.kind === "always",                   // ずっとやるタスク。しないタスクと同じく、区切りごとに「できた」「できなかった」を押す
     instead: String(s.instead || "").trim(), avStart: s.avStart || "", avEnd: s.avEnd || "", avSeg: Math.max(1, Math.min(4, +s.avSeg || 1)),
     configured: configured,
   };
@@ -1668,7 +1672,7 @@ function buildPlan(tasksDoc, settings, doneLocal, events, nowMin){
   const loose = [], trig = [], nodo = [];
   for (const t of groups.schedulable) {
     const x = { task: t, c: cfgOf(settings, t.name) };
-    if (x.c.nodo) { nodo.push(x); continue; }            // しないタスク。時刻表には入れない
+    if (x.c.nodo || x.c.always) { nodo.push(x); continue; }   // しないタスク・ずっとやるタスク。時刻表には入れない
     if (x.c.trigger) { trig.push(x); continue; }        // きっかけ待ち。時刻表には入れない
     if (x.c.timeBy) {                                    // 時刻は別のタスクで決める
       const dt = (((settings.dayTimes || {})[(tasksDoc && tasksDoc.date) || ""]) || {})[t.name];
@@ -1988,8 +1992,9 @@ function avSegs(c){
   const from = a !== null ? a : ds, to0 = b0 !== null ? b0 : ds + 1440, to = to0 <= from ? to0 + 1440 : to0, n = c.avSeg || 1, step = (to - from) / n;
   return Array.from({ length: n }, (_, i) => ({ s: Math.round(from + step * i), e: Math.round(from + step * (i + 1)) }));
 }
-function avoidHtml(plan, date){
-  const xs = plan.nodo || []; if (!xs.length) return "";
+function avoidHtml(plan, date){ const all0 = plan.nodo || []; return avBoxHtml(all0.filter(x => !x.c.always), date, false) + avBoxHtml(all0.filter(x => x.c.always), date, true); }
+function avBoxHtml(xs, date, aw){
+  if (!xs.length) return "";
   const nowM = nowMinutes(), y = addDays(date, -1);
   let kept = 0, all = 0, wait = 0, rows = "", nowSeg = "";
   const hm = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mi = m % 60; return mi ? h + ":" + String(mi).padStart(2, "0") : String(h); };
@@ -1999,13 +2004,13 @@ function avoidHtml(plan, date){
     const ds = toMin((state.settings.dayStart) || "04:00") || 240, nm = nowM < ds ? nowM + 1440 : nowM;   // 一日の始めより前(夜中)は、前の日の続きとして比べる
     const pills = segs.map((g, i) => { const m = marks[i] ?? null, past = nm >= g.e, cur = nm >= g.s && nm < g.e;
       all++; if (m === true) kept++; if (m === null && past) wait++; if (cur && !nowSeg) nowSeg = fmt(g.s % 1440) + "〜" + (g.e % 1440 === 0 ? "24:00" : fmt(g.e % 1440)) + (xs.length > 1 ? "(" + x.task.name + ")" : "");
-      return '<span class="av-pw"><button type="button" class="av-pill' + (m === true ? " ok" : m === false ? " ng" : past ? " due" : cur ? " now" : "") + '" data-av-cyc="' + esc(id) + ":" + i + '" title="' + esc(fmt(g.s % 1440) + "〜" + fmt(g.e % 1440)) + "(押すたびに 未→守れた→破った)" + '">' + (m === true ? "✓" : m === false ? "✗" : "") + '</button><small class="av-pt' + (cur ? " now" : "") + '">' + esc(hm(g.s) + "–" + (g.e % 1440 === 0 ? "24" : hm(g.e))) + "</small></span>"; }).join("");
-    rows += '<div class="av-row" data-av-id="' + esc(id) + '"><span class="av-nm">' + nameHtml(x.task.name) + '</span>' + (yBroke ? '<i class="av-y" title="昨日は破った。今日は必ず守る日">昨日✗</i>' : "") +
+      return '<span class="av-pw"><button type="button" class="av-pill' + (m === true ? " ok" : m === false ? " ng" : past ? " due" : cur ? " now" : "") + '" data-av-cyc="' + esc(id) + ":" + i + '" title="' + esc(fmt(g.s % 1440) + "〜" + fmt(g.e % 1440)) + (aw ? "(押すたびに 未→できた→できなかった)" : "(押すたびに 未→守れた→破った)") + '">' + (m === true ? "✓" : m === false ? "✗" : "") + '</button><small class="av-pt' + (cur ? " now" : "") + '">' + esc(hm(g.s) + "–" + (g.e % 1440 === 0 ? "24" : hm(g.e))) + "</small></span>"; }).join("");
+    rows += '<div class="av-row" data-av-id="' + esc(id) + '"><span class="av-nm">' + nameHtml(x.task.name) + '</span>' + (yBroke ? '<i class="av-y" title="' + (aw ? "昨日はできなかった。今日は必ずやる日" : "昨日は破った。今日は必ず守る日") + '">昨日✗</i>' : "") +
       (segs.length > 1 ? "" : '<span class="av-tm">' + esc(avLabel(x.c)) + "</span>") + '<span class="av-pills" title="' + esc(avLabel(x.c)) + '">' + pills + '</span>' +
-      '<button type="button" class="av-urge-b" data-av-urge="' + esc(id) + '" title="やりたくなった(代わりにやることを出す)">✋' + (av.urges ? "<b>" + av.urges + "</b>" : "") + "</button></div>";
+      (aw ? "" : '<button type="button" class="av-urge-b" data-av-urge="' + esc(id) + '" title="やりたくなった(代わりにやることを出す)">✋' + (av.urges ? "<b>" + av.urges + "</b>" : "") + "</button>") + "</div>";
   }
   const open = state.avOpen != null ? state.avOpen : wait > 0;
-  return '<details class="av-box" data-av-box' + (open ? " open" : "") + '><summary><b>しないこと</b> ' + xs.length + "件 ・ 守れた " + kept + "/" + all + (nowSeg ? ' ・ <span class="av-nowseg">いま ' + esc(nowSeg) + "</span>" : "") + (wait ? ' ・ <span class="av-wait">チェック待ち ' + wait + "</span>" : "") + "</summary>" + rows + "</details>";
+  return '<details class="av-box" data-av-box' + (open ? " open" : "") + '><summary><b>' + (aw ? "ずっとやること" : "しないこと") + '</b> ' + xs.length + "件 ・ " + (aw ? "できた " : "守れた ") + kept + "/" + all + (nowSeg ? ' ・ <span class="av-nowseg">いま ' + esc(nowSeg) + "</span>" : "") + (wait ? ' ・ <span class="av-wait">チェック待ち ' + wait + "</span>" : "") + "</summary>" + rows + "</details>";
 }
 async function avSet(date, id, i, val, nSeg){
   const rec = avRec(date, id), av = Object.assign({ segs: [], urges: 0 }, rec.av || {}), segs = Array.from({ length: nSeg }, (_, k) => (av.segs || [])[k] ?? null);
@@ -4729,7 +4734,7 @@ function sqLineageHtml(t){
   return '<div class="sq-body"><div class="sq-cardx"><h5>系譜<small>上が昔。太さ = 重み、色 = 定着。押すとそのタスクを開く</small></h5>' + g + leg + "</div>" +
     '<div class="sq-cardx"><h5>出来事</h5><div class="ln-ev">' + ev.map(([dt, h]) => "<span>" + (+dt.slice(5, 7)) + "/" + (+dt.slice(8)) + "</span><p>" + h + "</p>").join("") + "</div>" + aliasNote + "</div></div>";
 }
-// 組み立て:時刻・並べ方・ながら・しないタスク・きっかけ(押すとすぐ保存)
+// 組み立て:時刻・並べ方・ながら(押すとすぐ保存)。種類(しない・きっかけ・ずっとやる)と要石は、設定のタスクの「種類」で決める
 function sqBuildHtml(t){
   const s = state.settings, name = t.def.name, c = cfgOf(s, name), all = partnerNames().filter(n => n !== name);
   const toM = v => { const m = /^(\d+):(\d+)$/.exec(v || ""); return m ? +m[1] * 60 + +m[2] : null; };
@@ -4745,17 +4750,12 @@ function sqBuildHtml(t){
     '<div class="sq-cardx"><h5>時刻</h5>' + dayBar +
       '<div class="sq-row"><span>固定の時刻</span><input type="time" data-sq-k="fixed" value="' + esc(c.fixed || "") + '"></div>' +
       '<div class="sq-row"><span>このタスクだけの枠</span><span class="sq-pair2"><input type="time" data-sq-k="winStart" value="' + esc(c.winStart || "") + '">〜<input type="time" data-sq-k="winEnd" value="' + esc(c.winEnd || "") + '"></span></div>' +
-      '<div class="sq-row"><span>要石<small>終わっていないと、ほかに響く</small></span>' + tog("keystone", c.keystone) + "</div>" +
       '<div class="sq-row"><span>時刻は、このタスクで決める</span><select data-sq-k="timeBy"><option value="">なし</option>' + all.map(n => "<option" + (n === c.timeBy ? " selected" : "") + ">" + esc(n) + "</option>").join("") + "</select></div></div>" +
     '<div class="sq-cardx"><h5>並べ方</h5><div class="sq-lab">価値</div>' + chips("priority", [[-2, "−2"], [-1, "−1"], [0, "0"], [1, "+1"], [2, "+2"]], c.priority) +
       '<div class="sq-lab">集中の型</div>' + chips("mode", MODES.map(([v, l]) => [v, l || "なし"]), c.mode) +
       '<div class="sq-row"><span>この後に続ける</span><select data-sq-k="next"><option value="">なし</option>' + all.map(n => "<option" + (n === c.next ? " selected" : "") + ">" + esc(n) + "</option>").join("") + "</select></div></div>" +
     '<div class="sq-cardx"><h5>ながら</h5>' + chips("nagara", [["no", "しない"], ["", "ふつう"], ["pref", "優先する"]], c.nagara || "") +
       '<div class="sq-row col"><span>一緒にやりたい</span>' + pairs("pair") + '</div><div class="sq-row col"><span>一緒にしない</span>' + pairs("avoid") + "</div></div>" +
-    '<div class="sq-cardx"><h5>しないタスク・きっかけ</h5><div class="sq-row"><span>「〇〇をしない」にする</span>' + tog("nodo", c.nodo) + "</div>" +
-      (c.nodo ? '<div class="sq-row"><span>代わりにやること</span><input data-sq-k="instead" value="' + esc(c.instead || "") + '"></div><div class="sq-row"><span>守る時間帯</span><span class="sq-pair2"><input type="time" data-sq-k="avStart" value="' + esc(c.avStart || "") + '">〜<input type="time" data-sq-k="avEnd" value="' + esc(c.avEnd || "") + '"></span></div>' +
-        '<div class="sq-row"><span>区切りの数</span>' + chips("avSeg", [[1, "1"], [2, "2"], [3, "3"], [4, "4"]], c.avSeg) + "</div>" : "") +
-      '<div class="sq-row"><span>きっかけ</span><input data-sq-k="trigger" list="trig-list" placeholder="例:閉門したら" value="' + esc(c.trigger || "") + '"></div></div>' +
     '<p class="sq-note" id="sq-status"></p></div>';
 }
 // 組み立ての値を変えて、すぐ保存する
@@ -5250,7 +5250,7 @@ function renderSettings(){
     const card = (t, i) => {
       const c = cfgOf(s, t.name);
       const id = "t" + i;
-      const sum = (c.nodo ? "しない(" + avLabel(c) + ")" : c.trigger ? "きっかけ:" + c.trigger : c.timeBy ? "時刻:" + c.timeBy + "で決める" : (curSlot(t) || "一日中")) + (c.configured ? "・" + c.min + "分・" + c.place + (c.fixed ? "・" + c.fixed : "") + (c.win ? "・" + c.winStart + "〜" + c.winEnd : "") : "");
+      const sum = (c.nodo ? "しない(" + avLabel(c) + ")" : c.always ? "ずっと(" + avLabel(c) + ")" : c.trigger ? "きっかけ:" + c.trigger : c.timeBy ? "時刻:" + c.timeBy + "で決める" : (curSlot(t) || "一日中")) + (c.configured ? "・" + c.min + "分・" + c.place + (c.fixed ? "・" + c.fixed : "") + (c.win ? "・" + c.winStart + "〜" + c.winEnd : "") : "");
       const open = (state.teOpen || new Set()).has(t.name);
       const head = '<details class="task-edit" data-name="' + esc(t.name) + '"' + (open ? " open" : "") + '><summary><span class="tn2">' + nameHtml(t.name) +
           (t.waiting ? '<span class="tbadge wait" title="STAGE・WAVEが進行中になった日から、今日のタブに入ります">待機中</span>' : "") +
@@ -5274,15 +5274,18 @@ function renderSettings(){
         '<div class="grid2" style="margin-top:.4rem"><div class="f"><label for="' + id + 'ws">このタスクだけの時間の枠(から)</label><input id="' + id + 'ws" data-k="winStart" type="time" value="' + esc(c.winStart) + '"></div>' +
           '<div class="f"><label for="' + id + 'we">(まで)</label><input id="' + id + 'we" data-k="winEnd" type="time" value="' + esc(c.winEnd) + '"></div></div>' +
         '<p class="hint" style="margin:.1rem 0 0">この時間の中に入れるのを優先し、どうしても入らなければはみ出して置きます。</p>' +
-        '<label class="avchk ksl"><input type="checkbox" data-k="keystone"' + (c.keystone ? " checked" : "") + '> 要石(終わっていないと、ほかのタスクにも影が落ちる)</label>' +
-        '<div class="avbox"><label class="avchk"><input type="checkbox" data-k="nodo"' + (c.nodo ? " checked" : "") + '> しないタスク(「〇〇をしない」)</label>' +
-          '<div class="grid2"><div class="f"><label for="' + id + 'ai">したくなったら、代わりにやること</label><input id="' + id + 'ai" data-k="instead" value="' + esc(c.instead) + '" placeholder="例:Ankiを5枚"></div>' +
+        "<h4>種類</h4>" +
+        '<div class="f"><label for="' + id + 'kd">このタスクの種類</label><select id="' + id + 'kd" data-k="kind">' + TKINDS.map(([v, l]) => '<option value="' + v + '"' + (v === c.kind ? " selected" : "") + ">" + l + "</option>").join("") + "</select></div>" +
+        (c.kind === "nodo" || c.kind === "always" ? '<div class="avbox"><div class="grid2">' +
+          (c.kind === "nodo" ? '<div class="f"><label for="' + id + 'ai">したくなったら、代わりにやること</label><input id="' + id + 'ai" data-k="instead" value="' + esc(c.instead) + '" placeholder="例:Ankiを5枚"></div>' : "") +
           '<div class="f"><label for="' + id + 'as">区切りの数(区切りごとにチェック)</label><select id="' + id + 'as" data-k="avSeg">' + [1, 2, 3, 4].map(n => '<option value="' + n + '"' + (n === c.avSeg ? " selected" : "") + ">" + n + "つ</option>").join("") + "</select></div>" +
-          '<div class="f"><label for="' + id + 'a1">守る時間帯(始め。空なら一日中)</label><input id="' + id + 'a1" type="time" data-k="avStart" value="' + esc(c.avStart) + '"></div>' +
-          '<div class="f"><label for="' + id + 'a2">守る時間帯(終わり。夜の12時は 00:00)</label><input id="' + id + 'a2" type="time" data-k="avEnd" value="' + esc(c.avEnd) + '"></div></div>' +
-          '<p class="hint" style="margin:.1rem 0 0">しないタスクは時刻表には置かず、今日の画面の「しないこと」に出ます。区切りごとに「守れた」「破った」を自分で押し、守れた区切りの割合がその日の実行率になります。</p></div>' +
-        '<div class="f" style="margin-top:.5rem"><label for="' + id + 'g">きっかけ(これが起きたらやる。空なら時刻で置く)</label><input id="' + id + 'g" data-k="trigger" list="trig-list" placeholder="例:閉門したら" value="' + esc(c.trigger) + '"></div>' +
-        '<p class="hint" style="margin:.1rem 0 0">きっかけを付けると、時刻表には置かず、今日の画面の「きっかけ待ち」に出ます。同じきっかけのタスクは、まとめて出ます。</p>' +
+          '<div class="f"><label for="' + id + 'a1">' + (c.kind === "nodo" ? "守る" : "意識する") + '時間帯(始め。空なら一日中)</label><input id="' + id + 'a1" type="time" data-k="avStart" value="' + esc(c.avStart) + '"></div>' +
+          '<div class="f"><label for="' + id + 'a2">' + (c.kind === "nodo" ? "守る" : "意識する") + '時間帯(終わり。夜の12時は 00:00)</label><input id="' + id + 'a2" type="time" data-k="avEnd" value="' + esc(c.avEnd) + '"></div></div>' +
+          '<p class="hint" style="margin:.1rem 0 0">' + (c.kind === "nodo" ? "時刻表には置かず、今日の画面の「しないこと」に出ます。区切りごとに「守れた」「破った」を押し、守れた区切りの割合がその日の実行率になります。" : "期間中ずっと意識するタスク。時刻表には置かず、今日の画面の「ずっとやること」に出ます。区切りごとに「できた」「できなかった」を押し、できた区切りの割合がその日の実行率になります。") + "</p></div>" : "") +
+        (c.kind === "trigger" ? '<div class="f" style="margin-top:.4rem"><label for="' + id + 'g">きっかけ(これが起きたらやる)</label><input id="' + id + 'g" data-k="trigger" list="trig-list" placeholder="例:食事・閉門したら" value="' + esc(c.trigger) + '"></div>' +
+          '<p class="hint" style="margin:.1rem 0 0">時刻表には置かず、今日の画面の「きっかけ待ち」に出ます。同じきっかけのタスクは、まとめて出ます。</p>' : "") +
+        '<label class="avchk ksl" style="margin-top:.5rem"><input type="checkbox" data-k="keystone"' + (c.keystone ? " checked" : "") + '> 要石(終わっていないと、ほかのタスクにも影が落ちる。どの種類でも付けられる)</label>' +
+        "<h4>時刻</h4>" +
         '<div class="f" style="margin-top:.5rem"><label for="' + id + 'tb">時刻は、このタスクで決める</label><select id="' + id + 'tb" data-k="timeBy"><option value="">なし(ふつうに置く)</option>' +
           allNames.filter(n => n !== t.name).map(n => '<option' + (n === c.timeBy ? " selected" : "") + ">" + esc(n) + "</option>").join("") + (c.timeBy && !allNames.includes(c.timeBy) ? "<option selected>" + esc(c.timeBy) + "</option>" : "") + "</select></div>" +
         '<p class="hint" style="margin:.1rem 0 0">選んだタスクを済みにすると「何時から何分?」と聞かれ、その日だけの時刻で置きます。決まるまでは「時刻待ち」に出ます。</p>' +
@@ -5450,7 +5453,7 @@ function setPairRule(name, other, kind, on){
 function updateTaskSummary(row){
   const c = cfgOf(state.settings, row.dataset.name);
   const ts = row.querySelector("summary .ts"), tn = row.querySelector("summary .tn2");
-  if (ts) ts.textContent = (c.nodo ? "しない(" + avLabel(c) + ")・" : "") + (c.trigger ? "きっかけ:" + c.trigger + "・" : "") + (c.timeBy ? "時刻:" + c.timeBy + "で決める・" : "") + c.min + "分・" + c.place + (c.fixed ? "・" + c.fixed : "") + (c.win ? "・" + c.winStart + "〜" + c.winEnd : "");
+  if (ts) ts.textContent = (c.nodo ? "しない(" + avLabel(c) + ")・" : "") + (c.always ? "ずっと(" + avLabel(c) + ")・" : "") + (c.trigger ? "きっかけ:" + c.trigger + "・" : "") + (c.timeBy ? "時刻:" + c.timeBy + "で決める・" : "") + c.min + "分・" + c.place + (c.fixed ? "・" + c.fixed : "") + (c.win ? "・" + c.winStart + "〜" + c.winEnd : "");
   if (tn) tn.innerHTML = nameHtml(row.dataset.name) + (c.nagara === "no" ? '<span class="tbadge no">ながらにしない</span>' : "") + (c.nagara === "pref" ? '<span class="tbadge pref">ながら優先</span>' : "");
 }
 
@@ -6621,6 +6624,7 @@ function bind(){
       return;
     }
     const t = ensureTask(row.dataset.name);
+    if (k === "kind") { const v = e.target.value; t.kind = v; t.nodo = v === "nodo"; if (v !== "trigger") t.trigger = ""; markDirty(); const y = window.scrollY; renderSettings(); window.scrollTo(0, y); return; }
     if (k === "min") t.min = Math.max(1, +e.target.value || 1);
     else if (k === "priority") t.priority = +e.target.value;
     else if (e.target.type === "checkbox") t[k] = e.target.checked;
