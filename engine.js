@@ -206,6 +206,7 @@
       let check = rec.check, bankCovers = false;
       if (!check) {
         if (st.od || st.status === "随時") check = "今日は該当しない";   // 随時は、記録が無ければ出番なし(定着・熟達でも自動では完了にしない)
+        else if (def.emptyNA && (rec.ratio === undefined || rec.ratio === null || rec.ratio === "")) check = "今日は該当しない";   // 回数が決まっていないきっかけ:付けなかった日は、きっかけが来なかった日
         else if (AUTO_DONE.has(st.status)) check = "完了";
         else if (quota > 0 && st.bank >= quota) { check = "完了"; bankCovers = true; }
         else if (quota > 0 && st.bank > 0) check = "進行中";
