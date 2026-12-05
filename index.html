@@ -1018,7 +1018,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-04 r145";
+const APP_VERSION = "2026-12-05 r146";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2294,18 +2294,20 @@ function qqTimeStats(t){
   const xs = (t.days || []).filter(d => d.date >= since && window.TaskEngine.DONE.has(d.check) && d.rec && +d.rec.seconds > 0).map(d => +d.rec.seconds / 60);
   return xs.length ? { avg: Math.round(xs.reduce((a, b) => a + b, 0) / xs.length * 10) / 10, n: xs.length, since } : null;
 }
-// 「想定どおり」に入れる時間:始めてから → 前に済ませてから → (一瞬のタスクは所要時間)
+// 「想定どおり」に入れる時間:始めてから(▶で測った) → 所要時間(設定) → いつもの時間(平均)。
+// 「前のタスクを済ませてから」は、間に休みや記録しないことがあると大きくずれるので、ここでは使わない(時間を直す欄で選べる)
 function qqAuto(t, day){
   if (qqInstant(t)) return { min: qqSetMin(t), src: "所要時間" };
   const el = qqElapsed(day, t.def.id); if (el != null) return { min: el, src: "始めてから" };
-  const sl = qqSinceLast(day, t.def.id); if (sl != null) return { min: sl, src: "前に済ませてから" };
+  const sm = qqSetMin(t); if (sm > 0) return { min: sm, src: "所要時間どおり" };
+  const ts = qqTimeStats(t); if (ts) return { min: Math.max(1, Math.round(ts.avg)), src: "いつもの時間" };
   return null;
 }
 function qqTimeHtml(t, q, id){
   if (qqInstant(t)) return "";
   const v = id ? (q.mins || {})[id] : q.min, since = id ? null : qqSinceLast(q.day, t.def.id);
   return '<div class="qq-sl qq-tm"><div class="qq-lh"><b>' + (id ? esc(t.def.name) : "かかった時間") + '</b></div><div class="qq-tmr"><input type="number" inputmode="numeric" min="1" step="1" data-qq-min="' + (id || "") + '" value="' + (v != null ? v : "") + '"><span>分</span>' +
-    (since != null ? '<button type="button" data-qq-since="' + since + '">前に済ませてから ' + since + "分</button>" : "") + "</div></div>";
+    (since != null ? '<button type="button" data-qq-since="' + since + '">前のタスクを済ませてから ' + since + "分</button>" : "") + "</div></div>";
 }
 function qqHtml(t, where){
   const q = state.qq; if (!q || q.where !== where || (where !== "bulk" && q.id !== t.def.id)) return "";
