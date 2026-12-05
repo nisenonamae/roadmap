@@ -1060,7 +1060,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-05 r148";
+const APP_VERSION = "2026-12-05 r149";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2131,7 +2131,7 @@ function avBoxHtml(xs, date, aw){
     const pills = segs.map((g, i) => { const m = marks[i] ?? null, past = nm >= g.e, cur = nm >= g.s && nm < g.e;
       all++; if (m === true) kept++; if (m === null && past) wait++; if (cur && !nowSeg) nowSeg = fmt(g.s % 1440) + "〜" + (g.e % 1440 === 0 ? "24:00" : fmt(g.e % 1440)) + (xs.length > 1 ? "(" + x.task.name + ")" : "");
       if (m === null && (past || cur)) upto++;
-      return '<span class="av-pw"><button type="button" class="av-pill kp" data-av-cyc="' + esc(id) + ":" + i + '" title="' + esc(fmt(g.s % 1440) + "〜" + fmt(g.e % 1440)) + (aw ? "(押すたびに 未→できた→できなかった)" : "(押すたびに 未→守れた→破った)") + '">' + kSym(aw ? "always" : "nodo", m === true ? "ok" : m === false ? "ng" : past ? "due" : cur ? "now" : "off", 26) + '</button><small class="av-pt' + (cur ? " now" : "") + '">' + esc(hm(g.s) + "–" + (g.e % 1440 === 0 ? "24" : hm(g.e))) + "</small></span>"; }).join("");
+      return '<span class="av-pw"><button type="button" class="av-pill kp" data-av-cyc="' + esc(id) + ":" + i + '" title="' + esc(fmt(g.s % 1440) + "〜" + fmt(g.e % 1440)) + (aw ? "(押すたびに 未→できた→できなかった)" : "(押すたびに 未→守れた→破った)") + '">' + kSym(aw ? "always" : "nodo", m === true ? "ok" : m === false ? "ng" : past ? "due" : cur ? "now" : "off", 26) + "</button>" + (aw ? '<small class="av-pt' + (cur ? " now" : "") + '">' + esc(hm(g.s) + "–" + (g.e % 1440 === 0 ? "24" : hm(g.e))) + "</small>" : "") + "</span>"; }).join("");   // しないの城壁の下には時刻を書かない
     rows += '<div class="av-row" data-av-id="' + esc(id) + '"><span class="av-nm">' + nameHtml(x.task.name) + '</span>' + (yBroke ? '<i class="av-y" title="' + (aw ? "昨日はできなかった。今日は必ずやる日" : "昨日は破った。今日は必ず守る日") + '">昨日✗</i>' : "") +
       (segs.length > 1 ? "" : '<span class="av-tm">' + esc(avLabel(x.c)) + "</span>") + '<span class="av-right"><span class="av-pills" title="' + esc(avLabel(x.c)) + '">' + pills + '</span>' + (upto > 1 ? '<button type="button" class="av-upto" data-av-upto="' + esc(id) + '">ここまで全部' + (aw ? "できた" : "守れた") + "</button>" : "") +
       (aw ? "" : '<button type="button" class="av-urge-b" data-av-urge="' + esc(id) + '" title="やりたくなった(代わりにやることを出す)">✋' + (av.urges ? "<b>" + av.urges + "</b>" : "") + "</button>") + "</span></div>";
@@ -4338,7 +4338,7 @@ function renderTodayRecords(list){
       if (varT) h += '<div class="ck-seg"><span class="tg-fires">' + Array.from({ length: +av.done || 0 }, () => '<button type="button" data-tg-undo="' + esc(id) + ':done"' + dd + ">" + kSym("trigger", "ok", 24) + "</button>").join("") +
         Array.from({ length: +av.miss || 0 }, () => '<button type="button" data-tg-undo="' + esc(id) + ':miss"' + dd + ">" + kSym("trigger", "ng", 22) + "</button>").join("") + '</span><button type="button" class="tg-btn ok" data-tg-add="' + esc(id) + ':done"' + dd + '>できた</button><button type="button" class="tg-btn ng" data-tg-add="' + esc(id) + ':miss"' + dd + ">忘れた</button></div>";
       else { const marks = av.segs || [], labs = c.kind === "trigger" ? trigSegNames(c) : avSegs(c).map(g => fmt(g.s % 1440) + "〜");
-        h += '<div class="ck-seg">' + labs.map((lb, i) => { const m = marks[i] ?? null; return '<span class="av-pw"><button type="button" class="av-pill kp" data-av-cyc="' + esc(id) + ":" + i + '"' + dd + ">" + kSym(c.kind, m === true ? "ok" : m === false ? "ng" : "off", 26) + '</button><small class="av-pt">' + esc(lb) + "</small></span>"; }).join("") + "</div>"; }
+        h += '<div class="ck-seg">' + labs.map((lb, i) => { const m = marks[i] ?? null; return '<span class="av-pw"><button type="button" class="av-pill kp" data-av-cyc="' + esc(id) + ":" + i + '"' + dd + ">" + kSym(c.kind, m === true ? "ok" : m === false ? "ng" : "off", 26) + "</button>" + (c.kind === "nodo" ? "" : '<small class="av-pt">' + esc(lb) + "</small>") + "</span>"; }).join("") + "</div>"; }
     }
     return h;
   };
