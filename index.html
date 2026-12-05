@@ -1060,7 +1060,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-05 r149";
+const APP_VERSION = "2026-12-05 r150";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2132,7 +2132,7 @@ function avBoxHtml(xs, date, aw){
       all++; if (m === true) kept++; if (m === null && past) wait++; if (cur && !nowSeg) nowSeg = fmt(g.s % 1440) + "〜" + (g.e % 1440 === 0 ? "24:00" : fmt(g.e % 1440)) + (xs.length > 1 ? "(" + x.task.name + ")" : "");
       if (m === null && (past || cur)) upto++;
       return '<span class="av-pw"><button type="button" class="av-pill kp" data-av-cyc="' + esc(id) + ":" + i + '" title="' + esc(fmt(g.s % 1440) + "〜" + fmt(g.e % 1440)) + (aw ? "(押すたびに 未→できた→できなかった)" : "(押すたびに 未→守れた→破った)") + '">' + kSym(aw ? "always" : "nodo", m === true ? "ok" : m === false ? "ng" : past ? "due" : cur ? "now" : "off", 26) + "</button>" + (aw ? '<small class="av-pt' + (cur ? " now" : "") + '">' + esc(hm(g.s) + "–" + (g.e % 1440 === 0 ? "24" : hm(g.e))) + "</small>" : "") + "</span>"; }).join("");   // しないの城壁の下には時刻を書かない
-    rows += '<div class="av-row" data-av-id="' + esc(id) + '"><span class="av-nm">' + nameHtml(x.task.name) + '</span>' + (yBroke ? '<i class="av-y" title="' + (aw ? "昨日はできなかった。今日は必ずやる日" : "昨日は破った。今日は必ず守る日") + '">昨日✗</i>' : "") +
+    rows += '<div class="av-row" data-av-id="' + esc(id) + '"><span class="av-nm">' + nameHtml(x.task.name) + '</span>' + (tk ? hgHtml(isReach(tk) ? 1 : isPreReach(tk) ? 2 : 0) : "") +   // 落ちそうなときは、ふつうのタスクと同じ砂時計
       (segs.length > 1 ? "" : '<span class="av-tm">' + esc(avLabel(x.c)) + "</span>") + '<span class="av-right"><span class="av-pills" title="' + esc(avLabel(x.c)) + '">' + pills + '</span>' + (upto > 1 ? '<button type="button" class="av-upto" data-av-upto="' + esc(id) + '">ここまで全部' + (aw ? "できた" : "守れた") + "</button>" : "") +
       (aw ? "" : '<button type="button" class="av-urge-b" data-av-urge="' + esc(id) + '" title="やりたくなった(代わりにやることを出す)">✋' + (av.urges ? "<b>" + av.urges + "</b>" : "") + "</button>") + "</span></div>";
   }
@@ -2374,7 +2374,7 @@ function trigHtml(plan, date){
         '<button type="button" class="tg-btn ok" data-tg-add="' + esc(id) + ':done">できた</button><button type="button" class="tg-btn ng" data-tg-add="' + esc(id) + ':miss">忘れた</button>';
     }
     rows += '<div class="av-row" data-av-id="' + esc(id) + '"><span class="av-nm"><span class="tg-cue">' + esc(trigLab(c)) + "</span>" + nameHtml(x.task.name) + "</span>" +
-      (yBroke ? '<i class="av-y" title="昨日はできなかった">昨日✗</i>' : "") + '<span class="av-right">' + right + "</span></div>";
+      (tk ? hgHtml(isReach(tk) ? 1 : isPreReach(tk) ? 2 : 0) : "") + '<span class="av-right">' + right + "</span></div>";
   }
   return h + '<div class="trig-box kb" style="--k:' + KIND_COL.trigger + '"><h3 class="trig-h"><span class="kb-ic">' + kindIc("trigger") + "</span>きっかけ" + (allN ? " ・ " + okN + "/" + allN : "") + "</h3>" + rows + "</div>";
 }
@@ -4330,7 +4330,7 @@ function renderTodayRecords(list){
     const c = kc(t), id = t.def.id, rec = (t.row && t.row.rec) || {}, sts = kindStates(c, rec, day, yday), varT = c.kind === "trigger" && !(c.trigN > 0), ok = sts.filter(x => x === "ok").length;
     const sub = c.kind === "trigger" ? trigLab(c) + (sts.length ? " ・ " + sts.length + "回中" + ok + "回" : varT ? (yday ? " ・ 来なかった" : " ・ 付けなければ該当しない") : "") : sts.length + "区切り中" + ok + "つ";
     const yr = !yday && (t.days || []).find(d => d.date === addDays(day, -1)), yB = yr && yr.ratio !== null && yr.ratio !== undefined && yr.ratio < 1;
-    let h = '<div class="rec" data-recrow="' + esc(id) + '"><span class="tz2 kz" style="--k:' + KIND_COL[c.kind] + '" title="' + KIND_NAME[c.kind] + '">' + kindIc(c.kind, 15) + '</span><div class="rn">' + nameHtml(t.def.name) + (yB ? '<i class="ck-y">昨日✕</i>' : "") + "<small>" + esc(sub) + "</small></div>" +
+    let h = '<div class="rec" data-recrow="' + esc(id) + '"><span class="tz2 kz" style="--k:' + KIND_COL[c.kind] + '" title="' + KIND_NAME[c.kind] + '">' + kindIc(c.kind, 15) + '</span><div class="rn">' + nameHtml(t.def.name) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) + "<small>" + esc(sub) + "</small></div>" +
       (varT && !sts.length ? '<button type="button" class="kring na" data-ck-seg="' + esc(id) + '" aria-label="付ける"><span>―</span></button>' : '<button type="button" class="kring" data-ck-seg="' + esc(id) + '" aria-label="回・区切りを開く">' + kRing(c.kind, sts) + "</button>") +
       '<button type="button" class="more rmore" data-record="' + esc(id) + '" aria-label="記録">' + rmIc("dots") + "</button></div>";
     if (state.ckSeg === id) {
