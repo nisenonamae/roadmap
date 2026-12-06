@@ -20,6 +20,7 @@
     - 連続は、実行率が100%以上の日だけ伸びる(届かなければ切れる)
     - 未実行の連続(要再設定への近づき)は、やりきれば0に戻り(今までどおり)、届かなければ足りない分(1 − 実行率)だけ増える
     - 経験 = 実行率の通算。立て直しても0に戻らない(立て直すときの材料)
+  e13 から、実行間隔に「週に〇回」(週3・間1)。必須でない日は、付けなければ該当しない(連続は切れない)
 */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -44,10 +45,19 @@
   }
   function weekdayMon0(d) { return (new Date(d + "T00:00:00Z").getUTCDay() + 6) % 7; }
 
+  // 週に〇回(e13):「週3」「週3・間1」。月曜〜日曜の1週間に n 回、どの日でもいい。間1 は、やった次の日を休みにする
+  function weeklySpec(spec) {
+    const m = /^週\s*(\d+)\s*回?(?:\s*[・,、]?\s*間\s*(\d+))?/.exec(String(spec || "").trim());
+    return m ? { n: Math.max(1, Math.min(7, +m[1])), gap: m[2] ? Math.max(0, Math.min(3, +m[2])) : 0 } : null;
+  }
+  // 今日を除いた残りの日で、あと何回まで入れられるか(間をあけるなら、その分だけ減る)
+  function weekCap(daysLeft, gap) { return gap > 0 ? Math.ceil(daysLeft / (gap + 1)) : daysLeft; }
+
   // 実行間隔。空欄なら毎日、数字があれば最終達成日からその日数ごと、曜日があればその曜日だけ
   function isDue(spec, day, lastDone) {
     spec = (spec || "").trim();
     if (!spec) return true;
+    if (weeklySpec(spec)) return true;                     // 週に〇回:出る日かどうかは replay で決める(その週にやった数で)
     if (spec === "1回") return true;                       // 1回だけ:済ませるまで毎日出る(済ませたら達成済みで行が立たない)
     // 日付を並べたもの(例:「日付:2026-10-09,2026-10-11」)なら、その日にだけ出る
     const dates = spec.match(/\d{4}-\d{2}-\d{2}/g);
@@ -142,6 +152,7 @@
     let gen = genAt(gens, def.created).gen || 1;
     const quota = +def.quota || 0, goal = +def.goal || quota;
     const imported = def.importedUntil || null;
+    const wk = weeklySpec(def.interval);
     const days = [];
     if (!def.created || def.created > until) return { days, next: st, gen };
 
@@ -172,10 +183,19 @@
         st.status = "アーカイブ"; st.dropped = imported;
         continue;
       }
+      // 週に〇回:その週にまだ足りていなくて、休みの日(やった次の日)でなければ行が立つ。
+      // 残りの日がぎりぎりになった日だけ必須(付けなければ未実行。週の終わりに足りない数だけ ✕)。それ以外の日は、付けなければ該当しない
+      let wkInfo = null;
+      if (wk) {
+        const wd = weekdayMon0(day), ws = addDays(day, -wd);
+        if (st.wkStart !== ws) { st.wkStart = ws; st.wkDone = 0; }
+        const need = wk.n - (st.wkDone || 0), rest = wk.gap > 0 && !!st.lastDone && daysBetween(st.lastDone, day) <= wk.gap;
+        wkInfo = { n: wk.n, done: st.wkDone || 0, need: Math.max(0, need), req: need > 0 && !rest && need > weekCap(6 - wd, wk.gap) && weekCap(7 - wd, wk.gap) > weekCap(6 - wd, wk.gap), rest, gap: wk.gap };   // 今日をのがすと、入れられる回が1つ減る日だけ必須(足りない数だけ ✕ になる)
+      }
       // 取り込んだ期間は、Notionに行があった日がそのまま行の立つ日
       const generated = (imported && day <= imported)
         ? !!rec
-        : GENERATED.has(st.status) && isDue(def.interval, day, st.lastDone);
+        : GENERATED.has(st.status) && (wkInfo ? wkInfo.need > 0 && !wkInfo.rest : isDue(def.interval, day, st.lastDone));
       if (!generated) {
         // 行が立たない日(休止中・実行間隔で休みの日など)に手で入れた変更(アーカイブ・休止など)も、その日に効かせる
         for (const e of todays) { applyEvent(st, e); if (e.set) Object.assign(st, e.set); }
@@ -207,6 +227,7 @@
       if (!check) {
         if (st.od || st.status === "随時") check = "今日は該当しない";   // 随時は、記録が無ければ出番なし(定着・熟達でも自動では完了にしない)
         else if (def.emptyNA && (rec.ratio === undefined || rec.ratio === null || rec.ratio === "")) check = "今日は該当しない";   // 回数が決まっていないきっかけ:付けなかった日は、きっかけが来なかった日
+        else if (wkInfo && !wkInfo.req && (rec.ratio === undefined || rec.ratio === null || rec.ratio === "")) check = "今日は該当しない";   // 週に〇回:必須でない日は、やらなければ該当しない
         else if (AUTO_DONE.has(st.status)) check = "完了";
         else if (quota > 0 && st.bank >= quota) { check = "完了"; bankCovers = true; }
         else if (quota > 0 && st.bank > 0) check = "進行中";
@@ -220,6 +241,7 @@
         date: day, status: st.status, od: !!st.od, check, gen, genTotal: st.genTotal,
         total: st.total, streak: st.streak, best: st.best, miss: st.miss, lastDone: st.lastDone,
         bank: quota > 0 ? st.bank : null, prevBooking: st.prevBooking, rec, ratio, goal: goal || null, exp: st.exp, tries: st.tries,
+        wk: wkInfo,
       });
 
       // その日の終わり(実行率で数える。量を入れていない日は、今までどおり 1 か 0)
@@ -238,6 +260,7 @@
         genTotal: r9(st.genTotal + rr), exp: r9((st.exp || 0) + rr), tries: (st.tries || 0) + (rr > 0 ? 1 : 0),
         bank: quota > 0 ? Math.round((st.bank + (+rec.did || 0) - quota) * 100) / 100 : 0,
         prevBooking: rec.nextBooking || "",
+        wkStart: st.wkStart, wkDone: (st.wkDone || 0) + (wk && done ? 1 : 0),
       };
     }
     return { days, next: st, gen };
@@ -439,6 +462,6 @@
     return (g.pages || []).filter(p => p.status !== "進行中" || heldOn(p.holds, day)).map(p => p.status === "進行中" && heldOn(p.holds, day)
       ? Object.assign({}, p, { status: "待機させている", hold: (p.holds || []).filter(h => heldOn([h], day)).slice(-1)[0] }) : p);
   }
-  const ENGINE_VERSION = "2026-12-04 e12";
-  return { ENGINE_VERSION, ratioOf, subtractHolds, heldOn, waitingOn, applyGates, gateOpen, replay, makeLogFor, cycleIndex, cycleTrack, mergeOverlay, allDefs, mergedLogFor, targetAt, nextStatus, isDue, addDays, daysBetween, DONE, EXCUSED, AUTO_DONE, GENERATED, RULES };
+  const ENGINE_VERSION = "2026-12-06 e13";
+  return { ENGINE_VERSION, weeklySpec, ratioOf, subtractHolds, heldOn, waitingOn, applyGates, gateOpen, replay, makeLogFor, cycleIndex, cycleTrack, mergeOverlay, allDefs, mergedLogFor, targetAt, nextStatus, isDue, addDays, daysBetween, DONE, EXCUSED, AUTO_DONE, GENERATED, RULES };
 });

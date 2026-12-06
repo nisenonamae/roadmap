@@ -791,6 +791,59 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .hole-ask .h0{background:#F4E4E0;color:#B5432F}.hole-ask .hx{background:#EDE8DE;color:#6E665C}
 .hole-ask [data-ha] span{display:flex;flex-direction:column}.hole-ask [data-ha] small{font-size:.74rem;color:#6E665C;line-height:1.45}
 .hole-ask .ha-x{justify-content:center;background:none;border:none;color:#6E665C;padding:.35rem}
+/* r151 のこすもの(時刻・数)と どのくらい:省の「タスクを作る」と同じ部品 */
+.ms-pn{background:#fff;border:1.5px solid #E3DCCD;border-radius:16px;padding:.75rem .75rem .8rem;margin:0 0 .6rem}
+.ms-sec{margin-top:.75rem}.ms-pn>.ms-sec:first-child{margin-top:0}
+.ms-h{font-size:.72rem;font-weight:800;color:var(--sub);margin-bottom:.3rem}
+.ms-seg{display:flex;background:#EDE8DE;border-radius:12px;padding:3px;gap:2px}
+.ms-seg button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:none;background:none;border-radius:9px;font:inherit;font-size:.82rem;color:var(--sub);padding:.4rem .1rem;cursor:pointer;line-height:1.25;white-space:nowrap}
+.ms-seg button small{font-size:.6rem;opacity:.75}
+.ms-seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ms-wd{display:flex;gap:.3rem;margin-top:.45rem}
+.ms-wd button{flex:1;min-width:0;aspect-ratio:1;max-height:2.5rem;border-radius:50%;border:1.5px solid #E3DCCD;background:#fff;font:inherit;font-size:.84rem;color:var(--sub);cursor:pointer;padding:0}
+.ms-wd button[aria-pressed="true"]{background:#3E4F9A;border-color:#3E4F9A;color:#fff;font-weight:700}
+.ms-wd button.sel{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #3E4F9A}
+.ms-wdt{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.84rem}.ms-wdt input{font:inherit;font-size:.95rem;border:none;border-bottom:2px solid #E3DCCD;background:none;padding:.15rem .2rem}
+.ms-wdt button{border:1px solid var(--rule);background:#fff;border-radius:8px;font:inherit;font-size:.74rem;color:var(--sub);padding:.15rem .5rem;cursor:pointer}
+.ms-stp{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.45rem;font-size:.88rem}
+.ms-stp button{width:2.1rem;height:2.1rem;border-radius:10px;border:1px solid var(--rule);background:#FBF9F4;font:inherit;font-size:1rem;font-weight:800;color:var(--ink);cursor:pointer;padding:0}
+.ms-stp b{font-size:1.15rem;min-width:1.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.ms-stp2{display:flex;flex-wrap:wrap;gap:0 .9rem}
+.ms-swr{display:flex;align-items:center;gap:.5rem;font:inherit;font-size:.88rem;font-weight:700;margin-top:.55rem;border:none;background:none;padding:0;color:var(--ink);cursor:pointer}
+.ms-say{margin-top:.65rem;font-size:.82rem;line-height:1.55;color:var(--ink);background:#F4F6FB;border-radius:10px;padding:.45rem .65rem}.ms-say b{color:#3E4F9A}
+.ms-hint{font-size:.72rem;color:var(--sub);margin:.35rem 0 0;line-height:1.5}
+.ms-div{height:1px;background:#EDE8DE;margin:.85rem -.75rem .7rem}
+.ms-chips{display:flex;gap:.35rem;flex-wrap:wrap}.ms-chips button{flex:1;border:1.5px solid #E3DCCD;background:#fff;border-radius:10px;font:inherit;font-size:.86rem;padding:.35rem 0;cursor:pointer;color:var(--ink)}
+.ms-chips input{flex:1;font:inherit;font-size:1rem;border:none;border-bottom:2px solid #E3DCCD;padding:.25rem .1rem;background:none}
+.ms-tm{display:flex;align-items:center;gap:.6rem;margin-top:.55rem;font-size:.9rem}.ms-tm .ms-seg{flex:1}
+.ms-tm input{font:inherit;font-size:1rem;border:none;border-bottom:2px solid #E3DCCD;background:none;padding:.15rem .1rem;color:var(--ink)}
+.ms-tm input.ms-big{font-size:1.75rem;font-weight:800;width:8.4rem;font-variant-numeric:tabular-nums}
+.ms-last{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;font-size:.88rem}.ms-last input{font:inherit;font-size:1.05rem;font-weight:700;color:#3E4F9A;border:none;border-bottom:2px solid #E3DCCD;background:none;width:6.5rem;padding:.1rem}
+.ms-links{display:flex;flex-wrap:wrap;gap:.35rem}
+.ms-lk{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule);border-radius:10px;padding:.22rem .3rem .22rem .55rem;font-size:.8rem;background:#fff}
+.ms-lk button{border:none;background:none;color:#9A9184;font-size:.95rem;width:1.5rem;height:1.5rem;padding:0;cursor:pointer}
+select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-size:.78rem;font-weight:700;padding:.3rem .5rem;background:#fff}
+.ms-nm{display:flex;gap:.6rem;margin-top:.6rem}.ms-nm input{flex:1;min-width:0;font:inherit;font-size:1rem;font-weight:700;border:none;border-bottom:2px solid #E3DCCD;padding:.3rem .1rem;background:none;color:var(--ink)}.ms-nm input.u{flex:0 0 3.6rem;text-align:center}
+.ms-rl{margin-top:.55rem}.ms-rl .rb{position:relative;display:flex;height:.55rem}.ms-rl .rb i:first-child{border-radius:999px 0 0 999px}.ms-rl .rb i:nth-last-child(2){border-radius:0 999px 999px 0}
+.ms-rl .rb em{position:absolute;top:50%;width:.95rem;height:.95rem;border-radius:50%;background:#fff;border:2.5px solid var(--ink);transform:translate(-50%,-50%);box-sizing:border-box}
+.ms-rl .rt{position:relative;height:1.1rem;margin-top:.25rem;font-size:.7rem;color:var(--sub)}.ms-rl .rt span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.ms-mini{margin-top:.45rem;border:1px solid #EDE8DE;border-radius:10px;padding:.2rem .3rem}
+.ms-ch{width:100%;display:block}.ms-ch text{font-size:9.5px;fill:#9A9184}.ms-ch .gl{stroke:#EFEAE0;stroke-width:1}
+.ms-empty{margin:.4rem 0;text-align:center;font-size:.72rem;color:#9A9184}
+.ms-chip{display:inline-flex;align-items:center;border-radius:999px;padding:0 .5rem;font-size:.72rem;font-weight:700;line-height:1.6}
+.ms-chip.t{background:#F4F6FB;color:#3E4F9A}.ms-chip.n{background:#EEF6F1;color:#2E7D5B}
+.ms-chip.w{background:#F1ECE3;color:var(--sub);font-weight:400}.ms-chip.w.req{background:#FDF1EF;color:#C8362B;font-weight:700}
+.ms-qq{margin:.1rem 0 .45rem;font-size:.8rem;color:var(--sub)}.ms-qq b{color:var(--c);font-size:.95rem;margin-right:.35rem}
+.np-v{display:flex;align-items:baseline;gap:.4rem;margin:.1rem 0 .35rem}.np-v b{font-size:2rem;color:#2E7D5B;font-variant-numeric:tabular-nums;line-height:1}.np-v small{font-size:.8rem;color:var(--sub)}.np-v em{font-style:normal;font-weight:800;color:#2E7D5B;font-size:.9rem}
+.np-v input{width:7rem;font:inherit;font-size:1.9rem;font-weight:800;color:#2E7D5B;border:none;border-bottom:2px solid #CFE3D7;background:none;padding:0 .1rem}
+.np-b{display:flex;gap:.35rem;flex-wrap:wrap}.np-b button{border:none;border-radius:10px;background:#EEF6F1;color:#2E7D5B;font:inherit;font-weight:800;font-size:.9rem;padding:.4rem .7rem;cursor:pointer}.np-b button.u{background:#F1ECE3;color:var(--sub);font-weight:400}
+.np-l{font-size:.72rem;color:var(--sub);margin:.4rem 0 0}
+.ms-sp{display:block;border:1px solid #E3DCCD;background:#FBF9F4;border-radius:8px;padding:2px 3px;width:6.4rem;margin-top:.25rem;cursor:pointer}.ms-sp[aria-expanded="true"]{border-color:#3E4F9A}
+.ms-gp{margin:.1rem 0 .6rem;border:1px solid #E3DCCD;border-radius:14px;padding:.5rem .6rem .45rem;background:#fff}
+.ms-gh{display:flex;align-items:center;gap:.4rem;margin-bottom:.2rem}.ms-gh b{font-size:.9rem}
+.ms-tabs{margin-left:auto;display:flex;background:#EDE8DE;border-radius:999px;padding:2px}.ms-tabs button{border:none;background:none;font:inherit;font-size:.72rem;color:var(--sub);padding:.1rem .55rem;border-radius:999px;cursor:pointer}.ms-tabs button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700}
+.ms-lg{display:flex;flex-wrap:wrap;gap:.2rem .7rem;font-size:.66rem;color:var(--sub);margin-top:.15rem}.ms-lg span{display:inline-flex;align-items:center;gap:.25rem}
+.ms-lg .dt{width:.55rem;height:.55rem;border-radius:50%;background:var(--c)}.ms-lg .ln{width:.9rem;height:3px;border-radius:2px;background:var(--c)}.ms-lg .bx{width:.8rem;height:.6rem;border-radius:2px;background:var(--c);opacity:.25}
 </style>
 </head>
 <body>
@@ -1060,7 +1113,7 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-05 r150";
+const APP_VERSION = "2026-12-06 r151";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1455,9 +1508,400 @@ function cfgOf(settings, name){
     instead: String(s.instead || "").trim(), avStart: s.avStart || "", avEnd: s.avEnd || "", avSeg: Math.max(1, Math.min(6, +s.avSeg || 1)),
     trigN: Math.max(0, Math.min(6, +s.trigN || 0)),   // きっかけが1日に来る回数(0 = 決まっていない。付けなかった日は該当しない)
     trigNames: String(s.trigNames || "").trim(),        // 決まっているときの、それぞれの呼び名(朝・昼・夜 など)
+    ms: normMs(s.ms),                                   // r151 やったら のこすもの(時刻・数)
     configured: configured,
   };
 }
+
+/* ───────── のこすもの(r151):時刻で測る・数で測る ─────────
+   設定は settings.tasks[名前].ms に置く。記録には次を足す
+     時刻:ts(時刻の出来 0〜1。量 × 質 に掛ける)・tgt(その日の目標 "HH:MM" か "HH:MM-HH:MM")
+     数  :nv(その日の数)・nvs(足すときの1回ずつ [時刻, 数])・ng(その日の目標)。やった量なら実行率・量にも入れる
+   時刻で遅れても「やった」は✕にしない。下がるのは出来だけ。数の「様子・結果」は、測れば成功(数の良し悪しは入れない) */
+const MS_WD = "月火水木金土日";
+const msWdOf = day => MS_WD[(new Date(day + "T00:00:00Z").getUTCDay() + 6) % 7];
+const msM = hm => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hm || "").trim()); if (!m) return null; const h = +m[1]; return (h < 5 ? h + 24 : h) * 60 + +m[2]; };
+const msHM = m => { m = Math.round(m); const d = ((m % 1440) + 1440) % 1440; return String(Math.floor(d / 60)).padStart(2, "0") + ":" + String(d % 60).padStart(2, "0"); };
+const msHM1 = m => msHM(m).replace(/^0(\d)/, "$1");
+const MS_OK = "#3D8A5A", MS_AMB = "#E5A23A", MS_RED = "#C8362B", MS_INK = "#3E4F9A";
+function normMs(m){
+  m = m || {};
+  const type = m.type === "time" || m.type === "num" ? m.type : "";
+  const z = +m.zero;
+  return {
+    type,
+    // 時刻
+    goal: ["plan", "fixed", "win", "none"].includes(m.goal) ? m.goal : "plan",
+    at: m.at === "start" ? "start" : "end",
+    fixed: msM(m.fixed) != null ? m.fixed : "", by: m.by === "at" ? "at" : "by",
+    wd: m.wd && typeof m.wd === "object" ? Object.assign({}, m.wd) : {},
+    zero: z > 0 ? Math.min(240, z) : null,                    // 0点になるずれ(分)。選ぶまでは出来に入れない
+    with: Array.isArray(m.with) ? m.with.filter(Boolean) : [],
+    // 数
+    what: m.what === "state" ? "state" : "act", label: String(m.label || "").trim(), unit: String(m.unit || "").trim(),
+    dec: [0, 1, 2].includes(+m.dec) ? +m.dec : 0, agg: ["sum", "last", "max"].includes(m.agg) ? m.agg : (m.what === "state" ? "last" : "sum"),
+    ngoal: +m.ngoal > 0 ? +m.ngoal : null, dir: ["see", "down", "up", "keep"].includes(m.dir) ? m.dir : "see", line: m.line != null && m.line !== "" && !isNaN(+m.line) ? +m.line : null,
+    // 目標を動かす(時刻:early・late、数:up・down)。from の日から数える
+    move: ["early", "late", "up", "down"].includes(m.move) ? m.move : "", every: Math.max(1, Math.min(30, +m.every || 3)),
+    step: +m.step > 0 ? +m.step : (type === "time" ? 15 : 1), last: m.last != null ? String(m.last) : "", from: m.from || "",
+  };
+}
+const msOn = c => c && c.ms && c.ms.type && c.kind === "normal";
+const msNumOn = t => { if (!t) return false; const c = cfgOf(state.settings, t.def.name); return msOn(c) && c.ms.type === "num"; };
+const msRec = (day, id) => (((state.appLogs[day.slice(0, 7)] || {})[day]) || {})[id] || {};
+// 目標を動かした分(時刻は分、数は数)。from の日から、目標に届いた日が every 日つづくたびに step ずつ。last で止める
+function msMoved(t, m, base, day){
+  if (!m.move || !m.from || !t) return 0;
+  const sign = m.move === "early" || m.move === "down" ? -1 : 1;
+  const lastV = m.type === "time" ? msM(m.last) : (m.last !== "" && !isNaN(+m.last) ? +m.last : null);
+  const lim = lastV != null && base != null ? Math.max(0, (lastV - base) * sign) : Infinity;
+  let run = 0, sh = 0;
+  for (const d of t.days || []) {
+    if (d.date < m.from || d.date >= day || d.check === "今日は該当しない") continue;
+    const r = d.rec || {}, ok = m.type === "time" ? (r.ts != null && +r.ts >= 1) : (window.TaskEngine.DONE.has(d.check) && d.ratio != null && d.ratio >= 1);
+    if (ok) { run++; if (run >= m.every) { sh = Math.min(lim, sh + m.step); run = 0; } } else run = 0;
+  }
+  return sh * sign;
+}
+// 一緒に動く:ほかのタスクの「一緒に動く」に入っていれば、その動いた分も足す
+function msLeadShift(name, day){
+  let sh = 0;
+  for (const [n, s0] of Object.entries(state.settings.tasks || {})) {
+    if (n === name || !s0 || !s0.ms || !Array.isArray(s0.ms.with) || !s0.ms.with.includes(name)) continue;
+    const c = cfgOf(state.settings, n), t = (taskCache.list || []).find(x => x.def.name === n);
+    if (c.ms.type !== "time" || c.ms.goal !== "fixed") continue;
+    sh += msMoved(t, c.ms, msM(c.ms.wd[msWdOf(day)] || c.ms.fixed || c.fixed), day);
+  }
+  return sh;
+}
+// その日の時刻の目標。{ tgt: 分 か [始め, 終わり], base, sh }。予定は記録の plan(まだなら朝の時刻表)から
+function msTimeTarget(t, c, day, rec){
+  const m = c.ms; if (m.type !== "time" || m.goal === "none") return null;
+  const name = t ? t.def.name : "";
+  if (m.goal === "plan") {
+    let p = rec && rec.plan ? msM(rec.plan) : null;
+    if (p == null && day === taskDay()) { const p0 = lsGet("roadmap-plan0", null); if (p0 && p0.date === day && p0.map && p0.map[name] != null) p = p0.map[name] < 300 ? p0.map[name] + 1440 : p0.map[name]; }
+    if (p == null) return null;
+    return { tgt: m.at === "end" ? p + (c.min || 0) : p, base: p, sh: 0 };
+  }
+  if (m.goal === "win") { if (!c.win) return null; const s = c.win.start < 300 ? c.win.start + 1440 : c.win.start; return { tgt: [s, s + (c.win.end - c.win.start)], base: s, sh: 0 }; }
+  const base = msM(m.wd[msWdOf(day)] || m.fixed || c.fixed); if (base == null) return null;
+  const sh = msMoved(t, m, base, day) + msLeadShift(name, day);
+  return { tgt: base + sh, base, sh };
+}
+// 測る時刻(分)。始めた時刻は ▶ の記録、なければ終えた時刻 − かかった時間
+function msActual(rec, c){
+  const at = msM(rec && rec.at); if (at == null) return null;
+  if (c.ms.at !== "start") return at;
+  const s = msM(rec.start); if (s != null) return s;
+  return at - (rec.seconds > 0 ? rec.seconds / 60 : (c.min || 0));
+}
+function msGap(m, act, tgt){
+  if (Array.isArray(tgt)) return act < tgt[0] ? act - tgt[0] : act > tgt[1] ? act - tgt[1] : 0;
+  return act - tgt;
+}
+function msScore(m, act, tgt){
+  if (!m.zero) return null;
+  const g = msGap(m, act, tgt), d = Array.isArray(tgt) || (m.goal === "fixed" && m.by === "at") ? Math.abs(g) : Math.max(0, g);
+  return Math.round(Math.max(0, 1 - d / m.zero) * 1000) / 1000;
+}
+const msTgtStr = tg => Array.isArray(tg) ? msHM(tg[0]) + "-" + msHM(tg[1]) : msHM(tg);
+const msTgtParse = s => { if (!s) return null; const p = String(s).split("-"); return p.length === 2 ? [msM(p[0]), msM(p[1])] : msM(p[0]); };
+// 済みにしたとき(setAppRecord から):時刻の出来と目標を記録に足す(計算し直さずに、覚えている状態だけで)
+function msOnDone(day, id, cur, patch){
+  const t = (taskCache.list || []).find(x => x.def.id === id); if (!t) return;
+  const c = cfgOf(state.settings, t.def.name); if (!msOn(c) || c.ms.type !== "time") return;
+  const rr = Object.assign({}, cur, patch), tg = msTimeTarget(t, c, day, rr), act = msActual(rr, c);
+  if (!tg || act == null) return;
+  patch.tgt = msTgtStr(tg.tgt);
+  const sc = msScore(c.ms, act, tg.tgt); if (sc != null) patch.ts = sc;
+}
+// ずれの言い方
+function msGapText(m, g){
+  if (Math.abs(g) < 0.5) return m.goal === "win" ? "枠の中" : "ぴったり";
+  return Math.round(Math.abs(g)) + "分" + (g < 0 ? "はやい" : "おそい");
+}
+// 数:その日の数(足すなら合計)と、前に入れた数
+function msNumToday(rec){ return rec && rec.nv != null && rec.nv !== "" ? +rec.nv : null; }
+function msNumPrev(t, day){ const ds = (t.days || []).filter(d => d.date < day && d.rec && d.rec.nv != null && d.rec.nv !== ""); return ds.length ? +ds[ds.length - 1].rec.nv : null; }
+function msNumGoal(t, c, day){
+  const m = c.ms; if (m.what !== "act") return null;
+  const base = m.ngoal || (t.def.assume && +t.def.assume.n > 0 ? +t.def.assume.n : null); if (!base) return null;
+  return Math.max(m.step, base + msMoved(t, m, base, day));
+}
+const msFmt = (v, dec) => v == null ? "—" : (Math.round(v * Math.pow(10, dec)) / Math.pow(10, dec)).toFixed(dec);
+const msUnit = (c, t) => c.ms.unit || (t && t.def.assume && t.def.assume.unit) || "";
+// 今日の画面の行に出す札
+function msChips(tk, c){
+  if (!tk) return "";
+  const out = [], day = taskDay(), wk = tk.row && tk.row.wk;
+  if (wk) out.push('<span class="ms-chip w' + (wk.req ? " req" : "") + '">今週 ' + wk.done + "/" + wk.n + (wk.req ? " ・ 今日やる" : " ・ やってもいい日") + "</span>");
+  if (msOn(c)) {
+    const m = c.ms, rec = msRec(day, tk.def.id);
+    if (m.type === "time") {
+      const tg = msTimeTarget(tk, c, day, rec);
+      if (m.goal === "none") out.push('<span class="ms-chip t">時刻をのこす</span>');
+      else if (tg) out.push('<span class="ms-chip t">' + (Array.isArray(tg.tgt) ? msHM1(tg.tgt[0]) + "〜" + msHM1(tg.tgt[1]) : msHM1(tg.tgt) + (m.goal === "fixed" && m.by === "at" ? " ちょうど" : " までに")) + (m.at === "start" ? "始める" : "") + "</span>");
+    } else {
+      const v = msNumToday(rec), g = msNumGoal(tk, c, day), u = msUnit(c, tk);
+      out.push('<span class="ms-chip n">' + (m.label ? esc(m.label) + " " : "") + (v != null ? msFmt(v, m.dec) : "—") + (g ? " / " + msFmt(g, m.dec) : "") + esc(u) + "</span>");
+    }
+  }
+  return out.join("");
+}
+// 量・質の欄に添える一言(時刻で測るタスク):今押すと何分ずれか
+function msQqLine(t, day){
+  const c = cfgOf(state.settings, t.def.name); if (!msOn(c) || c.ms.type !== "time" || c.ms.goal === "none" || day !== taskDay()) return "";
+  const rec = Object.assign({}, msRec(day, t.def.id)); rec.at = rec.at || nowHM();
+  const tg = msTimeTarget(t, c, day, rec), act = msActual(rec, c); if (!tg || act == null) return "";
+  const g = msGap(c.ms, act, tg.tgt), sc = msScore(c.ms, act, tg.tgt), col = sc == null ? MS_INK : sc >= 1 ? MS_OK : sc > 0 ? MS_AMB : MS_RED;
+  return '<p class="ms-qq" style="--c:' + col + '"><b>' + (c.ms.at === "start" ? "始めた " : "いま ") + msHM1(act) + "</b>" + msGapText(c.ms, g) + (sc != null ? " ・ 出来 ×" + sc.toFixed(2) : " ・ 0点になるずれを決めると出来に入る") + "</p>";
+}
+
+/* グラフ:どの目標でも同じ形(日ごとの目標の印 + 実際の点)。数は棒(やった量)か点と7日の平均(様子) */
+function msSeries(t, c, n, day){
+  const out = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const d = addDays(day, -i), row = (t.days || []).find(x => x.date === d), rec = (row && row.rec) || (d === day ? msRec(d, t.def.id) : {});
+    out.push({ date: d, row, rec });
+  }
+  return out;
+}
+function msChart(t, c, n, w, h, bare){
+  const m = c.ms, day = taskDay(), S = msSeries(t, c, n, day), L = bare ? 3 : 38, R = bare ? 3 : 6, T = bare ? 3 : 6, B = bare ? 3 : 16;
+  const X = i => L + (i + 0.5) / n * (w - L - R), bw = Math.max(3, (w - L - R) / n * 0.62);
+  const g = [];
+  if (m.type === "time" && m.goal === "none") {
+    const hist = new Array(24).fill(0);
+    S.forEach(s => { const a = msActual(s.rec, c); if (a != null) hist[Math.floor((a % 1440) / 60)]++; });
+    const mx = Math.max(1, ...hist), cw = (w - 12) / 24;
+    hist.forEach((v, hh) => { if (v) g.push('<rect x="' + (6 + hh * cw + 1).toFixed(1) + '" y="' + (h - B - v / mx * (h - T - B)).toFixed(1) + '" width="' + (cw - 2).toFixed(1) + '" height="' + (v / mx * (h - T - B)).toFixed(1) + '" rx="2" fill="' + KIND_COL.trigger + '"/>'); });
+    if (!bare) [0, 6, 12, 18, 24].forEach(hh => g.push('<text x="' + (6 + hh * cw).toFixed(1) + '" y="' + (h - 3) + '" text-anchor="middle">' + hh + "</text>"));
+    return '<svg class="ms-ch" viewBox="0 0 ' + w + " " + h + '">' + g.join("") + "</svg>";
+  }
+  if (m.type === "time") {
+    const pts = S.map(s => { const a = msActual(s.rec, c), tg = msTgtParse(s.rec.tgt); return { a, tg, ts: s.rec.ts }; });
+    const vals = []; pts.forEach(p => { if (p.a != null) vals.push(p.a); if (Array.isArray(p.tg)) vals.push(p.tg[0], p.tg[1]); else if (p.tg != null) vals.push(p.tg); });
+    if (!vals.length) return '<p class="ms-empty">記録がたまると、ここに出ます</p>';
+    let lo = Math.min(...vals), hi = Math.max(...vals); const span = Math.max(30, hi - lo), stp = span > 240 ? 120 : span > 120 ? 60 : span > 60 ? 30 : 15;
+    lo = Math.floor((lo - 5) / stp) * stp; hi = Math.ceil((hi + 5) / stp) * stp;
+    const Y = v => T + (v - lo) / (hi - lo) * (h - T - B);      // 早いほど上
+    if (!bare) for (let v = lo; v <= hi; v += stp) g.push('<line x1="' + L + '" x2="' + (w - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" class="gl"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + msHM1(v) + "</text>");
+    pts.forEach((p, i) => {
+      const x = X(i);
+      if (Array.isArray(p.tg)) g.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + Y(p.tg[0]).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Y(p.tg[1]) - Y(p.tg[0])).toFixed(1) + '" rx="2" fill="' + MS_INK + '" opacity=".15"/>');
+      else if (p.tg != null) g.push('<line x1="' + (x - bw / 2 - 1).toFixed(1) + '" x2="' + (x + bw / 2 + 1).toFixed(1) + '" y1="' + Y(p.tg).toFixed(1) + '" y2="' + Y(p.tg).toFixed(1) + '" stroke="' + MS_INK + '" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>');
+      if (p.a == null) return;
+      const col = p.ts == null ? "#9A9184" : +p.ts >= 1 ? MS_OK : +p.ts > 0 ? MS_AMB : MS_RED;
+      if (p.tg != null && !Array.isArray(p.tg)) g.push('<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + Y(p.tg).toFixed(1) + '" y2="' + Y(p.a).toFixed(1) + '" stroke="' + col + '" stroke-width="1.5"/>');
+      g.push('<circle cx="' + x.toFixed(1) + '" cy="' + Y(p.a).toFixed(1) + '" r="3.4" fill="' + col + '"/>');
+    });
+  } else {
+    const vs = S.map(s => msNumToday(s.rec)), goals = S.map(s => s.rec.ng != null ? +s.rec.ng : null), act = m.what === "act";
+    const all = vs.concat(goals).filter(v => v != null).concat(m.line != null ? [m.line] : []);
+    if (!vs.some(v => v != null)) return '<p class="ms-empty">記録がたまると、ここに出ます</p>';
+    let lo = act ? 0 : Math.min(...all), hi = Math.max(...all); if (hi === lo) { hi += 1; if (!act) lo -= 1; }
+    const pad = (hi - lo) * 0.12; if (!act) lo -= pad; hi += pad;
+    const Y = v => h - B - (v - lo) / (hi - lo) * (h - T - B);
+    const nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))); const f = x / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
+    const stp = nice((hi - lo) / 4);
+    if (!bare) for (let v = Math.ceil(lo / stp) * stp; v <= hi + 1e-9; v += stp) g.push('<line x1="' + L + '" x2="' + (w - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" class="gl"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3.5).toFixed(1) + '" text-anchor="end">' + (+v.toFixed(2)) + "</text>");
+    if (m.line != null && !act) g.push('<line x1="' + L + '" x2="' + (w - R) + '" y1="' + Y(m.line).toFixed(1) + '" y2="' + Y(m.line).toFixed(1) + '" stroke="' + MS_INK + '" stroke-width="1.6" stroke-dasharray="5 4"/>');
+    if (act) {
+      vs.forEach((v, i) => { const x = X(i), gl = goals[i];
+        if (v != null && v > 0) g.push('<rect x="' + (x - bw / 2).toFixed(1) + '" y="' + Y(v).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (Y(0) - Y(v)).toFixed(1) + '" rx="2.5" fill="' + (gl == null || v >= gl ? MS_OK : MS_AMB) + '"/>');
+        if (gl != null) g.push('<line x1="' + (x - bw / 2 - 2).toFixed(1) + '" x2="' + (x + bw / 2 + 2).toFixed(1) + '" y1="' + Y(gl).toFixed(1) + '" y2="' + Y(gl).toFixed(1) + '" stroke="#26221E" stroke-width="2" stroke-linecap="round"/>'); });
+    } else {
+      const col = "#2E7D5B", av = vs.map((_, i) => { const xs = vs.slice(Math.max(0, i - 6), i + 1).filter(v => v != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; });
+      const path = av.map((v, i) => v == null ? null : X(i).toFixed(1) + " " + Y(v).toFixed(1)).filter(Boolean);
+      if (path.length > 1) g.push('<path d="M' + path.join(" L") + '" fill="none" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>');
+      vs.forEach((v, i) => { if (v != null) g.push('<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3.2" fill="' + col + '" opacity=".5"/>'); });
+    }
+  }
+  return '<svg class="ms-ch" viewBox="0 0 ' + w + " " + h + '">' + g.join("") + "</svg>";
+}
+function msLegend(c){
+  const m = c.ms, it = (cls, col, t) => '<span><i class="' + cls + '" style="--c:' + col + '"></i>' + t + "</span>";
+  if (m.type === "time" && m.goal === "none") return '<div class="ms-lg"><span>1日のどこに多いか(時)</span></div>';
+  if (m.type === "time") return '<div class="ms-lg">' + it(m.goal === "win" ? "bx" : "ln", MS_INK, m.goal === "plan" ? "その日の予定" : m.goal === "win" ? "枠" : "目標") + it("dt", MS_OK, "目標どおり") + it("dt", MS_AMB, "ずれた分だけ減る") + it("dt", MS_RED, "0点") + "</div>";
+  if (m.what === "act") return '<div class="ms-lg">' + it("ln", "#26221E", "目標") + it("dt", MS_OK, "とどいた") + it("dt", MS_AMB, "とどかない分だけ減る") + "</div>";
+  return '<div class="ms-lg">' + it("dt", "#2E7D5B", "毎日の数") + it("ln", "#2E7D5B", "7日の平均") + (m.line != null ? it("ln", MS_INK, "目標の線") : "") + "</div>";
+}
+// チェックのタブで開くグラフ
+function msGraphHtml(t){
+  const c = cfgOf(state.settings, t.def.name), n = state.msGraphN || 30;
+  return '<div class="ms-gp"><div class="ms-gh"><b>' + esc(t.def.name) + "</b>" + '<span class="ms-tabs">' + [[7, "7日"], [30, "30日"], [90, "90日"]].map(([v, l]) => '<button type="button" data-ms-gn="' + v + '" aria-pressed="' + (n === v) + '">' + l + "</button>").join("") + "</span></div>" +
+    msChart(t, c, n, 340, 150) + msLegend(c) + "</div>";
+}
+// チェックのタブの行に添える一言と、線の小さな絵
+function msCkSub(t, day){
+  const c = cfgOf(state.settings, t.def.name), rec = (t.row && t.row.rec) || {}, out = [];
+  const wk = t.row && t.row.wk; if (wk) out.push("今週 " + wk.done + "/" + wk.n);
+  if (!msOn(c)) return out.join("　");
+  if (c.ms.type === "time") { const a = msActual(rec, c); if (a != null) { const tg = msTgtParse(rec.tgt); out.push((c.ms.at === "start" ? "始めた " : "") + msHM1(a) + (tg != null ? "(" + msGapText(c.ms, msGap(c.ms, a, tg)) + ")" : "")); } }
+  else { const v = msNumToday(rec); if (v != null) out.push((c.ms.label ? c.ms.label + " " : "") + msFmt(v, c.ms.dec) + msUnit(c, t) + (rec.ng ? " / " + msFmt(+rec.ng, c.ms.dec) : "")); }
+  return out.join("　");
+}
+function msSpark(t){
+  const c = cfgOf(state.settings, t.def.name); if (!msOn(c)) return "";
+  return '<button type="button" class="ms-sp" data-ms-graph="' + esc(t.def.id) + '" aria-expanded="' + (state.msGraph === t.def.id) + '" aria-label="グラフを開く">' + msChart(t, c, 14, 96, 26, true).replace('class="ms-ch"', 'class="ms-ch sp"') + "</button>";
+}
+
+/* 数を入れる欄(量・質の欄のかわりに出す) */
+function npInit(t, day){
+  const c = cfgOf(state.settings, t.def.name), m = c.ms, rec = msRec(day, t.def.id);
+  const v = m.agg === "sum" ? 0 : (msNumToday(rec) != null ? msNumToday(rec) : msNumPrev(t, day));
+  return { v: v != null ? v : 0 };
+}
+function npHtml(t, q){
+  const c = cfgOf(state.settings, t.def.name), m = c.ms, rec = msRec(q.day, t.def.id), u = msUnit(c, t), g = msNumGoal(t, c, q.day), cur = msNumToday(rec), st = Math.pow(10, -m.dec);
+  const x = '<button type="button" class="btn ghost sm" data-qq-x>やめる</button>';
+  if (m.agg === "sum") {
+    const tot = (cur || 0) + (q.np.v || 0), adds = [st, 2 * st, 5 * st, 10 * st].map(v => +v.toFixed(m.dec));
+    return '<div class="qqp np"><div class="np-v"><b>' + msFmt(tot, m.dec) + "</b><small>" + (g ? "/ " + msFmt(g, m.dec) + " " : "") + esc(u) + "</small>" + (q.np.v ? '<em>＋' + msFmt(q.np.v, m.dec) + "</em>" : "") + "</div>" +
+      '<div class="np-b">' + adds.map(v => '<button type="button" data-np-add="' + v + '">＋' + msFmt(v, m.dec) + "</button>").join("") + '<button type="button" class="u" data-np-add="' + (-st) + '">−' + msFmt(st, m.dec) + "</button></div>" +
+      ((rec.nvs || []).length ? '<p class="np-l">' + rec.nvs.map(a => esc(a[0]) + " ＋" + msFmt(+a[1], m.dec)).join("　") + "</p>" : "") +
+      '<div class="qq-b"><button type="button" class="btn sm" data-np-ok' + (q.np.v > 0 ? "" : " disabled") + ">" + (cur != null ? "足す" : "これで") + "</button>" + x + "</div></div>";
+  }
+  return '<div class="qqp np"><div class="np-v"><input type="number" inputmode="decimal" step="' + st + '" data-np-in value="' + msFmt(q.np.v, m.dec) + '"><small>' + esc(u) + (g ? " / " + msFmt(g, m.dec) : "") + "</small></div>" +
+    '<div class="np-b"><button type="button" data-np-add="' + (-st) + '">−' + msFmt(st, m.dec) + '</button><button type="button" data-np-add="' + st + '">＋' + msFmt(st, m.dec) + "</button></div>" +
+    '<p class="np-l">' + (msNumPrev(t, q.day) != null ? "前回 " + msFmt(msNumPrev(t, q.day), m.dec) + esc(u) + "。" : "") + (m.what === "state" ? "測れば成功(数の良し悪しは入れない)" : m.agg === "max" ? "その日のいちばんを残す" : "") + "</p>" +
+    '<div class="qq-b"><button type="button" class="btn sm" data-np-ok>これで</button>' + x + "</div></div>";
+}
+async function npCommit(){
+  const q = state.qq; if (!q || !q.np) return;
+  const t = taskStates().find(x => x.def.id === q.id); if (!t) return;
+  const c = cfgOf(state.settings, t.def.name), m = c.ms, day = q.day, id = q.id, b = Object.assign({}, msRec(day, id)), cur = msNumToday(b);
+  let v = +q.np.v; if (isNaN(v)) return;
+  const nvs = (b.nvs || []).slice();
+  if (m.agg === "sum") { if (!(v > 0)) return; nvs.push([nowHM(), +v.toFixed(m.dec)]); v = (cur || 0) + v; }
+  else if (m.agg === "max" && cur != null) v = Math.max(cur, v);
+  v = +v.toFixed(m.dec);
+  const g = msNumGoal(t, c, day), au = qqAuto(t, day);
+  const patch = { check: "完了", nv: v, nvs: nvs.length ? nvs : null, ng: g || null };
+  if (au && au.min > 0 && !b.seconds) patch.seconds = au.min * 60;
+  if (m.what === "act" && g) { const r = v / g; patch.ratio = qqRound(Math.min(1, r) * 100); patch.qty = qqRound(Math.min(1, r) * 50); patch.qual = b.qual != null ? b.qual : 50; patch.quality = qqRound(1 + patch.qual * 0.08); patch.did = v; }
+  state.qq = null;
+  await commitAppLog(day, () => setAppRecord(day, id, patch));
+  const u = msUnit(c, t);
+  showToast("「" + t.def.name + "」" + (m.label ? m.label + " " : "") + msFmt(v, m.dec) + u + (g ? " / " + msFmt(g, m.dec) + u : "") + " を残しました" + natGlowFor(t),
+    () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, nv: b.nv ?? null, nvs: b.nvs || null, ng: b.ng ?? null, ratio: b.ratio ?? null, qty: b.qty ?? null, qual: b.qual ?? null, quality: b.quality ?? null, did: b.did ?? null, seconds: b.seconds ?? null })));
+}
+(function(){
+  document.addEventListener("click", e => {
+    const q = state.qq; if (!q || !q.np) return;
+    const a = e.target.closest && e.target.closest("[data-np-add]");
+    if (a) { const t = taskStates().find(x => x.def.id === q.id), dec = t ? cfgOf(state.settings, t.def.name).ms.dec : 0; q.np.v = Math.max(0, +((+q.np.v || 0) + (+a.dataset.npAdd)).toFixed(dec)); qqRerender(); return; }
+    if (e.target.closest && e.target.closest("[data-np-ok]")) { const i = document.querySelector("[data-np-in]"); if (i && i.value !== "") q.np.v = +i.value; npCommit(); }
+  });
+  document.addEventListener("change", e => { const i = e.target.closest && e.target.closest("[data-np-in]"); if (i && state.qq && state.qq.np) state.qq.np.v = +i.value || 0; });
+})();
+
+/* 設定の板の欄:どのくらい(実行間隔)と、やったら のこすもの */
+function msIvKind(iv){
+  iv = String(iv || "").trim(); const E = window.TaskEngine;
+  if (!iv) return "daily";
+  if (E.weeklySpec && E.weeklySpec(iv)) return "weekly";
+  if (/\d{4}-\d{2}-\d{2}/.test(iv) || iv === "1回") return "other";
+  if (/\d/.test(iv)) return "every";
+  if (Array.from(iv).some(ch => MS_WD.includes(ch))) return "week";
+  return "daily";
+}
+const msSeg = (opts, attr) => '<div class="ms-seg">' + opts.map(([v, l, s, on]) => '<button type="button" ' + attr + '="' + esc(v) + '" aria-pressed="' + !!on + '">' + l + (s ? "<small>" + s + "</small>" : "") + "</button>").join("") + "</div>";
+const msSec = (h, body) => '<div class="ms-sec"><div class="ms-h">' + h + "</div>" + body + "</div>";
+const msStp = (val, unit, dec, inc, pre) => '<div class="ms-stp">' + (pre ? "<span>" + pre + "</span>" : "") + '<button type="button" ' + dec + ' aria-label="へらす">−</button><b>' + val + "</b>" + unit + '<button type="button" ' + inc + ' aria-label="ふやす">＋</button></div>';
+const MS_ZEROS = [1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240];
+const msNext = (arr, v, d) => { const i = arr.findIndex(x => x >= v); const j = i < 0 ? arr.length - 1 : arr[i] === v ? i + d : d > 0 ? i : i - 1; return arr[Math.max(0, Math.min(arr.length - 1, j))]; };
+function msRuler(m, labMid){
+  const G = "linear-gradient(90deg," + MS_OK + "," + MS_AMB + " 55%," + MS_RED + ")", GR = "linear-gradient(90deg," + MS_RED + "," + MS_AMB + " 45%," + MS_OK + ")";
+  const segs = m.type === "num" ? [[100, "linear-gradient(90deg,#F1ECE3," + MS_AMB + " 45%," + MS_OK + ")"], [18, MS_OK]]
+    : (m.goal === "fixed" && m.by === "at") ? [[18, MS_RED], [22, GR], [6, MS_OK], [22, G], [18, MS_RED]]
+    : m.goal === "win" ? [[14, MS_RED], [18, GR], [34, MS_OK], [18, G], [14, MS_RED]]
+    : [[46, MS_OK], [30, G], [24, MS_RED]];
+  const tot = segs.reduce((a, s) => a + s[0], 0);
+  const mark = m.type === "num" ? 100 / tot * 100 : (m.goal === "fixed" && m.by === "at") ? 50 : m.goal === "win" ? 50 : 46;
+  const labs = m.type === "num" ? [[0, "0"], [42, labMid[0]], [mark, labMid[1]]]
+    : (m.goal === "fixed" && m.by === "at") ? [[13, "−" + m.zero + "分"], [50, labMid], [87, "＋" + m.zero + "分"]]
+    : m.goal === "win" ? [[10, "−" + m.zero + "分"], [50, labMid], [90, "＋" + m.zero + "分"]]
+    : [[0, "はやい"], [46, labMid], [76, "＋" + m.zero + "分"]];
+  return '<div class="ms-rl"><div class="rb">' + segs.map(([f, c]) => '<i style="flex:' + f + ";background:" + c + '"></i>').join("") + '<em style="left:' + mark.toFixed(1) + '%"></em></div><div class="rt">' + labs.map(([p, l], i) => '<span style="left:' + p + "%" + (i === 0 && p === 0 ? ";transform:none" : "") + '">' + esc(l) + "</span>").join("") + "</div></div>";
+}
+function msPanelHtml(t, c){
+  const m = c.ms, d = t.def, iv = String(d.interval || "").trim(), ik = msIvKind(iv), E = window.TaskEngine, wk = E.weeklySpec ? E.weeklySpec(iv) : null;
+  // どのくらい
+  const wdays = ik === "week" ? Array.from(iv).filter(ch => MS_WD.includes(ch)) : [], evN = ik === "every" ? +((/(\d+)/.exec(iv) || [])[1] || 3) : 3;
+  const wkS = (n, g) => "週" + n + (g ? "・間" + g : "");
+  let fq = msSeg([["", "毎日", "", ik === "daily"], ["月水金", "曜日", "", ik === "week"], [wk ? iv : "週3", "週に◯回", "", ik === "weekly"], ["3日", "◯日ごと", "", ik === "every"]].map(x => [ik === "week" && x[1] === "曜日" ? iv : ik === "every" && x[1] === "◯日ごと" ? iv : x[0], x[1], x[2], x[3]]), "data-ms-iv");
+  if (ik === "week") fq += '<div class="ms-wd">' + Array.from(MS_WD).map(ch => { const on = wdays.includes(ch), nx = Array.from(MS_WD).filter(z => z === ch ? !on : wdays.includes(z)).join(""); return '<button type="button" data-ms-iv="' + (nx || iv) + '" aria-pressed="' + on + '">' + ch + "</button>"; }).join("") + "</div>";
+  if (ik === "every") fq += msStp(evN, "日ごと", 'data-ms-iv="' + Math.max(2, evN - 1) + '日"', 'data-ms-iv="' + Math.min(60, evN + 1) + '日"');
+  if (ik === "weekly") fq += msStp(wk.n, "回", 'data-ms-iv="' + wkS(Math.max(1, wk.n - 1), wk.gap) + '"', 'data-ms-iv="' + wkS(Math.min(wk.gap ? 4 : 6, wk.n + 1), wk.gap) + '"', "週に") +
+    '<button type="button" class="ms-swr" data-ms-iv="' + wkS(wk.gap ? wk.n : Math.min(4, wk.n), wk.gap ? 0 : 1) + '"><span class="sq-sw' + (wk.gap ? " on" : "") + '"></span>間を1日あける</button>' +
+    '<div class="ms-say">どの日でもいい。残りの日がぎりぎりになると、その日は<b>必須</b>。' + (wk.gap ? "やった次の日は休み。" : "") + "</div>";
+  if (ik === "other") fq = '<p class="ms-hint">今は「' + esc(iv) + "」で出ています(組み立てで変えられます)。</p>" + fq;
+  let h = msSec("どのくらい", fq);
+  // のこすもの
+  h += '<div class="ms-div"></div>' + msSec("やったら のこすもの", msSeg([["", "しるし", "済んだか", !m.type], ["time", "時刻", "何時に", m.type === "time"], ["num", "数", "いくつ", m.type === "num"]], 'data-ms-set="type" data-v'));
+  const zeroSec = () => m.zero ? msStp(m.zero, "分", 'data-ms-set="zero" data-v="' + msNext(MS_ZEROS, m.zero, -1) + '"', 'data-ms-set="zero" data-v="' + msNext(MS_ZEROS, m.zero, 1) + '"')
+      : '<div class="ms-chips">' + [5, 10, 15, 30, 60].map(v => '<button type="button" data-ms-set="zero" data-v="' + v + '">' + v + "分</button>").join("") + "</div>";
+  const moveSec = (opts, unit, lastInp) => msSec("目標を動かす", msSeg(opts.map(([v, l]) => [v, l, "", m.move === v]), 'data-ms-set="move" data-v') +
+    (m.move ? '<div class="ms-stp2">' + msStp(m.every, "日つづいたら", 'data-ms-set="every" data-v="' + Math.max(1, m.every - 1) + '"', 'data-ms-set="every" data-v="' + Math.min(30, m.every + 1) + '"') +
+      msStp(m.type === "time" ? m.step : msFmt(m.step, m.dec), unit, 'data-ms-set="step" data-v="' + (m.type === "time" ? msNext([1, 2, 3, 5, 10, 15, 20, 30, 45, 60], m.step, -1) : Math.max(Math.pow(10, -m.dec), +(m.step - Math.pow(10, -m.dec)).toFixed(m.dec))) + '"', 'data-ms-set="step" data-v="' + (m.type === "time" ? msNext([1, 2, 3, 5, 10, 15, 20, 30, 45, 60], m.step, 1) : +(m.step + Math.pow(10, -m.dec)).toFixed(m.dec)) + '"') + "</div>" +
+      '<label class="ms-last">最後は' + lastInp + "</label>" : ""));
+  let say = "", body = "";
+  if (m.type === "time") {
+    body += msSec("目標", msSeg([["plan", "予定", "時刻表"], ["fixed", "決まった", "時刻"], ["win", "枠", "〇〜〇時"], ["none", "測らない", "残すだけ"]].map(([v, l, s]) => [v, l, s, m.goal === v]), 'data-ms-set="goal" data-v'));
+    const tg = msTimeTarget(t, c, taskDay(), msRec(taskDay(), t.def.id));
+    if (m.goal === "fixed") {
+      const sel = state.msWdSel && MS_WD.includes(state.msWdSel) ? state.msWdSel : null;
+      body += '<div class="ms-tm"><input type="time" class="ms-big" data-ms-k="fixed" value="' + esc(m.fixed || c.fixed || "") + '">' + msSeg([["by", "までに", "", m.by === "by"], ["at", "ちょうど", "", m.by === "at"]], 'data-ms-set="by" data-v') + "</div>" +
+        '<div class="ms-wd">' + Array.from(MS_WD).map(ch => '<button type="button" data-ms-wdsel="' + ch + '" aria-pressed="' + !!m.wd[ch] + '"' + (sel === ch ? ' class="sel"' : "") + ">" + ch + "</button>").join("") + "</div>" +
+        (sel ? '<div class="ms-wdt"><b>' + sel + "だけ</b><input type=\"time\" data-ms-wdt=\"" + sel + '" value="' + esc(m.wd[sel] || "") + '">' + (m.wd[sel] ? '<button type="button" data-ms-wdx="' + sel + '">ふだんに戻す</button>' : "") + "</div>"
+          : '<p class="ms-hint">' + (Object.keys(m.wd).length ? Object.entries(m.wd).map(([k, v]) => k + "だけ " + v).join("・") + "。" : "") + "曜日を押すと、その曜日だけ時刻を変えられる</p>");
+    }
+    if (m.goal === "win") body += '<div class="ms-tm"><input type="time" data-sq-k="winStart" value="' + esc(c.winStart) + '">〜<input type="time" data-sq-k="winEnd" value="' + esc(c.winEnd) + '"></div>';
+    body += msSec("測る時刻", msSeg([["start", "始めた", "", m.at === "start"], ["end", "終えた", "", m.at === "end"]], 'data-ms-set="at" data-v'));
+    if (m.goal !== "none") {
+      const mid = m.goal === "plan" ? "予定" : m.goal === "win" ? "枠" : (m.fixed || c.fixed || "目標");
+      body += msSec("0点になるずれ", zeroSec() + (m.zero ? msRuler(m, mid) : ""));
+    }
+    if (m.goal === "fixed") {
+      body += moveSec([["", "動かさない"], ["early", "早める"], ["late", "遅らせる"]], "分ずつ", '<input type="time" data-ms-k="last" value="' + esc(msM(m.last) != null ? m.last : "") + '">');
+      const others = partnerNames().filter(n => n !== t.def.name && !m.with.includes(n));
+      body += msSec("一緒に動く", '<div class="ms-links">' + m.with.map(n => '<span class="ms-lk"><span>' + esc(n) + '</span><button type="button" data-ms-with-rm="' + esc(n) + '" aria-label="外す">×</button></span>').join("") +
+        '<select class="ms-lk add" data-ms-with-add><option value="">＋ タスク</option>' + others.map(n => "<option>" + esc(n) + "</option>").join("") + "</select></div>");
+    }
+    const W = m.at === "start" ? "始めれば" : "終えれば";
+    if (m.goal === "none") say = "時刻を残すだけ。出来には入れない。グラフで、1日のどこに多いかが見える。";
+    else if (!m.zero) say = "0点になるずれを選ぶと、出来に入る(選ぶまでは時刻を残すだけ)。";
+    else if (m.goal === "plan") say = "予定どおりに" + W + "満点。<b>" + m.zero + "分</b>遅れで0点。";
+    else if (m.goal === "win") say = (c.win ? fmt(c.win.start) + "〜" + fmt(c.win.end) : "枠") + " の中で" + W + "満点。外に<b>" + m.zero + "分</b>ずれると0点。";
+    else say = esc(m.fixed || c.fixed || "目標") + (m.by === "at" ? " ちょうどに" : " までに") + W + "満点。" + (m.by === "at" ? "前後に" : "") + "<b>" + m.zero + "分</b>" + (m.by === "at" ? "ずれると" : "遅れで") + "0点。";
+    if (m.goal === "fixed" && m.move) say += m.every + "日つづけて間に合うと<b>" + m.step + "分</b>" + (m.move === "early" ? "早まる" : "遅くなる") + (msM(m.last) != null ? "(最後は" + esc(m.last) + ")" : "") + "。";
+    if (m.goal === "fixed" && m.with.length) say += esc(m.with.join("・")) + "も一緒に動く。";
+    if (tg && m.goal === "fixed" && tg.sh) say += "今の目標は <b>" + msHM1(tg.tgt) + "</b>。";
+  } else if (m.type === "num") {
+    const a0 = t.def.assume || {}, u = m.unit || a0.unit || "";
+    body += msSec("この数は", msSeg([["act", "やった量", "出来に入る", m.what === "act"], ["state", "様子・結果", "測れば成功", m.what === "state"]], 'data-ms-set="what" data-v'));
+    body += '<div class="ms-nm"><input data-ms-k="label" value="' + esc(m.label) + '" placeholder="' + (m.what === "act" ? "解いた問題" : "体重") + '"><input class="u" data-ms-k="unit" value="' + esc(u) + '" placeholder="' + (m.what === "act" ? "問" : "kg") + '"></div>' +
+      msSec("小数", msSeg([[0, "なし"], [1, "1桁"], [2, "2桁"]].map(([v, l]) => [v, l, "", m.dec === v]), 'data-ms-set="dec" data-v'));
+    body += msSec("1日に何回か入れたら", msSeg([["sum", "足す"], ["last", "最後の数"], ["max", "いちばん"]].map(([v, l]) => [v, l, "", m.agg === v]), 'data-ms-set="agg" data-v'));
+    if (m.what === "act") {
+      const g0 = m.ngoal || (+a0.n > 0 ? +a0.n : null), gNow = msNumGoal(t, c, taskDay()), st = Math.pow(10, -m.dec);
+      body += msSec("目標", g0 ? msStp(msFmt(g0, m.dec), esc(u), 'data-ms-set="ngoal" data-v="' + Math.max(st, +(g0 - st).toFixed(m.dec)) + '"', 'data-ms-set="ngoal" data-v="' + +(g0 + st).toFixed(m.dec) + '"') + msRuler(m, [msFmt(g0 / 2, m.dec) + u + " 半分", msFmt(g0, m.dec) + u + " 満点"])
+        : '<div class="ms-chips"><input type="number" inputmode="decimal" min="0" step="' + st + '" data-ms-k="ngoal" placeholder="目標の数"></div>');
+      body += moveSec([["", "動かさない"], ["up", "増やす"], ["down", "減らす"]], esc(u) + "ずつ", '<input type="number" inputmode="decimal" step="' + st + '" data-ms-k="last" value="' + esc(m.last) + '">');
+      if (g0) say = "<b>" + msFmt(g0, m.dec) + esc(u) + "</b>で満点、" + msFmt(g0 / 2, m.dec) + esc(u) + "なら半分。超えた分はグラフと記録に残る。" + (m.move ? m.every + "日つづくと" + msFmt(m.step, m.dec) + esc(u) + (m.move === "up" ? "ふえる" : "へる") + "。" : "") + (gNow && gNow !== g0 ? "今の目標は <b>" + msFmt(gNow, m.dec) + esc(u) + "</b>。" : "");
+      else say = "目標の数を決めると、何割できたかが出来に入る。";
+    } else {
+      body += msSec("向き(グラフの色だけ)", msSeg([["see", "見るだけ"], ["down", "へらす"], ["up", "ふやす"], ["keep", "たもつ"]].map(([v, l]) => [v, l, "", m.dir === v]), 'data-ms-set="dir" data-v') +
+        '<label class="ms-last">目標の線<input type="number" inputmode="decimal" step="' + Math.pow(10, -m.dec) + '" data-ms-k="line" value="' + (m.line != null ? m.line : "") + '" placeholder="なし"></label>');
+      say = "測れば成功。数の良し悪しは出来に入れない。グラフで流れを見る。";
+    }
+  }
+  if (m.type) h += body + (say ? '<div class="ms-say">' + say + "</div>" : "") + '<div class="ms-mini">' + msChart(t, c, 14, 300, 56, true) + "</div>";
+  return '<div class="ms-pn">' + h + "</div>";
+}
+async function msSave(name, fn, msg){ return sqSave(name, () => { const t0 = ensureTask(name), m = t0.ms = Object.assign({}, t0.ms || {}); fn(m); }, msg); }
 
 /* ───────── 組み立て ───────── */
 
@@ -1716,6 +2160,11 @@ function buildPlan(tasksDoc, settings, doneLocal, events, nowMin){
   const loose = [], trig = [], nodo = [];
   for (const t of groups.schedulable) {
     const x = { task: t, c: cfgOf(settings, t.name) };
+    // 決まった時刻で測るタスク:その日の目標(動かした分・曜日の分も入れて)を、時刻表の固定の時刻にする
+    if (msOn(x.c) && x.c.ms.type === "time" && x.c.ms.goal === "fixed" && x.c.ms.fixed) {
+      const tk0 = (taskCache.list || []).find(z => z.def.name === t.name), tg = msTimeTarget(tk0, x.c, (tasksDoc && tasksDoc.date) || taskDay(), {});
+      if (tg && !Array.isArray(tg.tgt)) x.c.fixed = msHM(x.c.ms.at === "end" && x.c.ms.by === "by" ? tg.tgt - x.c.min : tg.tgt);
+    }
     if (x.c.nodo || x.c.always) { nodo.push(x); continue; }   // しないタスク・ずっとやるタスク。時刻表には入れない
     if (x.c.kind === "trigger" || x.c.trigger) { trig.push(x); continue; }        // きっかけ待ち。時刻表には入れない
     if (x.c.timeBy) {                                    // 時刻は別のタスクで決める
@@ -2461,6 +2910,7 @@ function qqHtml(t, where){
     qqSlider("量", "qty", q.qty, ["0", "半分", "想定", "1.5倍", "2倍"]) + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"]) +
     (() => { const ts = q.ids.map(id => taskStates().find(x => x.def.id === id)).filter(t => t && t.def.assume && !qqInstant(t)); return ts.length ? '<p class="qq-an">かかった時間(それぞれ)</p>' + ts.map(t => qqTimeHtml(t, q, t.def.id)).join("") : ""; })() +
     '<div class="qq-b">' + x + "</div></div>";
+  if (q.np) return npHtml(t, q);
   const a = t.def.assume;
   if (!a) return '<div class="qqp"><p class="qq-h">このタスクの想定(50点になる状態)がまだありません。初めてのチェックの前に決めておくと、毎回同じ物差しで付けられます。</p><div class="qq-b"><button type="button" class="btn sm" data-qq-assume="' + esc(t.def.id) + '">想定を決める</button>' + x + "</div></div>";
   const num = +a.n > 0, unit = a.unit || "";
@@ -2475,7 +2925,7 @@ function qqHtml(t, where){
   const what = '<p class="qq-src">想定:' + (num ? (+a.n) + esc(unit) : esc(a.q50 || "ふつう")) + "(量)・" + esc(a.k50 || "ふつう") + "(質)" + (au ? "" : " ・ 時間を打つと完了") + (() => { const ts = qqTimeStats(t); return ts ? " ・ 時間の平均 " + ts.avg + "分(" + ts.n + "回)" : ""; })() + "</p>";
   const tog = '<button type="button" class="qq-diff" data-qq-open aria-expanded="' + !!q.open + '"><span>ずれたときだけ</span><u>量・質・時間を直す ' + (q.open ? "▴" : "▾") + "</u></button>";
   const fix = q.open ? qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + '<p class="qq-an">' + (inst ? "量と質を入れると完了になります(一瞬で済むタスクなので、時間は所要時間の " + qqSetMin(t) + "分で残します)。" : "量・質・かかった時間がそろうと完了になります。") + "</p>" : "";
-  return '<div class="qqp">' + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
+  return '<div class="qqp">' + msQqLine(t, q.day) + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
 }
 // 欄を開く。想定に数があれば、量は想定の数から始める
 function qqOpen(id, where, day){
@@ -2483,6 +2933,7 @@ function qqOpen(id, where, day){
   const a = t.def.assume;
   const au = qqAuto(t, day);
   state.qq = { id, where, day, qty: null, qual: null, min: au && !qqInstant(t) ? au.min : null, cnt: a && +a.n > 0 ? +a.n : null, open: false };
+  if (msNumOn(t)) state.qq.np = npInit(t, day);      // 数で測るタスクは、量・質のかわりに数を入れる欄
   renderToday(); if (where === "ck") renderTasks();
 }
 function qqRerender(){ const q = state.qq; if (!q) { renderToday(); renderTasks(); return; } if (q.where === "today") renderToday(); else renderTasks(); }
@@ -2828,6 +3279,7 @@ function stopHtml(it, time, places){
     if (c.mode) meta.push("<span>" + esc(c.mode) + "</span>");
 
     const tk = taskByName(it.task.name), pos = cyclePos(tk);
+    { const mc = msChips(tk, c); if (mc) meta.push(mc); }
     if (pos) meta.push('<button type="button" class="cyc-pos" data-tjopen="' + esc(tk.def.id) + '" aria-label="サイクルの現在地と今日の手順">' + cycleChipHtml(pos) + "</button>");
     if (!c.configured) meta.push('<span class="unset">未設定</span>');
     if (c.dayTime) meta.push('<button type="button" class="linkbtn tt-chg" data-tt-set="' + esc(it.task.name) + '">今日の時刻を変える</button>');
@@ -4351,14 +4803,15 @@ function renderTodayRecords(list){
     if (mode === "settle") sub.push(t.status + " 連続" + t.streak);
     if (isCompletion(t)) sub.push("進捗 " + Math.round(t.progress || 0) + "%");
     { const rc = (t.row && t.row.rec) || {}; if (t.row && t.row.ratio != null && (rc.did != null && rc.did !== "" || rc.ratio != null && rc.ratio !== "")) sub.push("実行率 " + Math.round(t.row.ratio * 1000) / 10 + "%"); }
+    { const ms0 = msCkSub(t, day); if (ms0) sub.push(ms0); }
     const pos = yday ? null : cyclePos(t);
     if (t.row && t.row.prevBooking) sub.push("予約:" + t.row.prevBooking);
     const subT = sub.filter(Boolean).join("　");
-    return '<div class="rec' + (na ? " na" : "") + '" data-recrow="' + esc(t.def.id) + '">' + slotIc(t.def.slot) + '<div class="rn">' + (yday ? nameHtml(t.def.name) : tjNameHtml(t, t.def.name)) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) + (subT ? "<small>" + esc(subT) + "</small>" : "") +
+    return '<div class="rec' + (na ? " na" : "") + '" data-recrow="' + esc(t.def.id) + '">' + slotIc(t.def.slot) + '<div class="rn">' + (yday ? nameHtml(t.def.name) : tjNameHtml(t, t.def.name)) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) + (subT ? "<small>" + esc(subT) + "</small>" : "") + msSpark(t) +
       (pos ? '<button type="button" class="cyc-pos" data-tjopen="' + esc(t.def.id) + '" aria-label="サイクルの現在地と今日の手順">' + cycleChipHtml(pos) + "</button>" : "") + "</div>" +
       '<button type="button" class="q' + (done ? " on" : miss ? " ng" : na ? " na" : "") + (od && !done && !miss ? " od" : "") + (done && growMark(t.status) ? " " + growMark(t.status)[0] : "") + '" data-quick="' + esc(t.def.id) +
       '" aria-label="' + esc(t.def.name) + (od && !done && !miss ? "(随時・眠っている)" : "") + (done ? "を今日は該当しないにする" : na ? "を未実行にする" : miss ? "の記録を消す" : "を完了にする") + '">' + (done ? (growMark(t.status) ? growMark(t.status)[1] : "✓") : miss ? "✕" : od ? '<span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>' : na ? "―" : "○") + "</button>" +
-      '<button type="button" class="more rmore" data-record="' + esc(t.def.id) + '" aria-label="記録">' + rmIc("dots") + "</button></div>" + qqHtml(t, "ck");
+      '<button type="button" class="more rmore" data-record="' + esc(t.def.id) + '" aria-label="記録">' + rmIc("dots") + "</button></div>" + qqHtml(t, "ck") + (state.msGraph === t.def.id ? msGraphHtml(t) : "");
   };
   const byName = (a, b) => a.def.name.localeCompare(b.def.name, "ja");
   if (mode === "slot") {
@@ -4624,7 +5077,7 @@ function sqKindHtml(t, c, sky, places){
   const k = c.kind || "normal";
   const tiles = '<div class="sq-kinds">' + ["normal", "nodo", "trigger", "always"].map(v => '<button type="button" class="sq-pl' + (k === v ? " on" : "") + '" style="--pc:' + KIND_COL[v] + '" data-sq-kind="' + v + '" aria-pressed="' + (k === v) + '"><i>' + kindIc(v, 22) + "</i>" + KIND_NAME[v] + "</button>").join("") + "</div>";
   const udot = c.configured ? "" : '<span class="udot" title="未設定"></span>';
-  if (k === "normal") return tiles + '<div class="sq-two"><div class="sq-card"><h5>いつ</h5>' + sky + '</div><div class="sq-card"><h5>どれくらい' + udot + "</h5>" + dialHtml(c.min) + "</div></div>" + '<div class="sq-places">' + places + "</div>";
+  if (k === "normal") return tiles + msPanelHtml(t, c) + '<div class="sq-two"><div class="sq-card"><h5>いつ</h5>' + sky + '</div><div class="sq-card"><h5>どれくらい' + udot + "</h5>" + dialHtml(c.min) + "</div></div>" + '<div class="sq-places">' + places + "</div>";
   if (k === "trigger") {
     const mine = Object.values(state.settings.tasks || {}).map(x => String((x && x.trigger) || "").trim()).filter(Boolean);
     const sugs = Array.from(new Set(["起きた", "食卓に着いた", "箸を持った", "食べ終わった", "家を出た", "帰ってきた"].concat(mine))).slice(0, 12);
@@ -4989,11 +5442,12 @@ function setAppRecord(day, id, patch){
   if ("check" in patch) {
     patch = Object.assign({}, patch);
     // 完了でなくしたら、その日の量と質(実行率)は外す(不実行なのに実行率が残らないように)
-    if (!window.TaskEngine.DONE.has(patch.check)) ["qty", "qual", "ratio", "quality", "did"].forEach(k => { if (!(k in patch)) patch[k] = null; });
+    if (!window.TaskEngine.DONE.has(patch.check)) ["qty", "qual", "ratio", "quality", "did", "ts", "tgt", "nv", "nvs", "ng"].forEach(k => { if (!(k in patch)) patch[k] = null; });
     if (window.TaskEngine.DONE.has(patch.check)) { if (day === taskDay() && !cur.at) { patch.at = nowHM();
         // 名前は定義から取る(ここで taskStates() を呼ぶと、まだ書いていない記録で計算し直してしまう)
         const p0 = lsGet("roadmap-plan0", null), t = allDefs().find(x => x.id === id), pm = p0 && p0.date === day && t ? p0.map[effectiveDef(t).name] : null;
-        if (pm != null) patch.plan = String(Math.floor(pm / 60) % 24).padStart(2, "0") + ":" + String(Math.round(pm % 60)).padStart(2, "0"); } }
+        if (pm != null) patch.plan = String(Math.floor(pm / 60) % 24).padStart(2, "0") + ":" + String(Math.round(pm % 60)).padStart(2, "0");
+        try { msOnDone(day, id, cur, patch); } catch (err) {} } }   // 時刻で測るタスク:目標と時刻の出来
     else { patch.at = null; patch.plan = null; }
   }
   for (const [k, v] of Object.entries(patch)) {
@@ -6302,6 +6756,8 @@ function bind(){
   // 今日の記録:○で完了、もう一度で取り消し。「記録」で詳しく
   document.getElementById("tk-today").addEventListener("click", async e => {
     if (kindTap(e)) { setTimeout(() => renderTodayRecords(taskStates()), 0); return; }
+    const mg = e.target.closest("[data-ms-graph]"); if (mg) { state.msGraph = state.msGraph === mg.dataset.msGraph ? null : mg.dataset.msGraph; renderTodayRecords(taskStates()); return; }
+    const mgn = e.target.closest("[data-ms-gn]"); if (mgn) { state.msGraphN = +mgn.dataset.msGn; renderTodayRecords(taskStates()); return; }
     const cks = e.target.closest("[data-ck-seg]"); if (cks) { state.ckSeg = state.ckSeg === cks.dataset.ckSeg ? null : cks.dataset.ckSeg; renderTodayRecords(taskStates()); return; }
     const tjb = e.target.closest("[data-tjopen]"); if (tjb) { openTejun(tjb.dataset.tjopen); return; }
     const cb = e.target.closest("[data-ck-bulk]");
@@ -6366,6 +6822,12 @@ function bind(){
   document.getElementById("tk-detail").addEventListener("change", e => {
     if (e.target.matches && e.target.matches("[data-sp-min]")) { renderTaskDetail(); return; }
     const name = (taskStates().find(x => x.def.id === state.taskOpen) || { def: {} }).def.name; if (!name) return;
+    const mk = e.target.closest && e.target.closest("[data-ms-k]");
+    if (mk) { const key = mk.dataset.msK, v = mk.value.trim(); msSave(name, m => { m[key] = key === "ngoal" ? (+v > 0 ? +v : null) : v; }); return; }
+    const mwt = e.target.closest && e.target.closest("[data-ms-wdt]");
+    if (mwt) { const d0 = mwt.dataset.msWdt, v = mwt.value.trim(); msSave(name, m => { m.wd = Object.assign({}, m.wd || {}); if (v) m.wd[d0] = v; else delete m.wd[d0]; }); return; }
+    const mwa = e.target.closest && e.target.closest("[data-ms-with-add]");
+    if (mwa) { const v = mwa.value; if (v) msSave(name, m => { m.with = (m.with || []).concat([v]); }); return; }
     const k = e.target.closest && e.target.closest("[data-sq-k]");
     if (k) { const key = k.dataset.sqK, v = k.value;
       if (key === "next") { sqSave(name, () => { const ss = state.settings; ss.tasks = ss.tasks || {}; (ss.tasks[name] = ss.tasks[name] || {}).next = v; }); return; }
@@ -6415,6 +6877,13 @@ function bind(){
         inp.addEventListener("blur", () => done(true));
         return; }
       const spl = e.target.closest("[data-sq-place]"); if (spl) { sqSave(nm, () => { ensureTask(nm).place = spl.dataset.sqPlace; }); return; }
+      const mse = e.target.closest("[data-ms-set]");
+      if (mse) { const k = mse.dataset.msSet, v0 = mse.dataset.v; msSave(nm, m => { const v = ["zero", "every", "step", "dec", "ngoal"].includes(k) ? +v0 : v0; m[k] = v; if (k === "move") m.from = v ? taskDay() : ""; }); return; }
+      const miv = e.target.closest("[data-ms-iv]");
+      if (miv) { const st = document.getElementById("sq-status"); await tgSetApply([tcur.def.id], { interval: miv.dataset.msIv }); renderTaskDetail(); renderToday(); const st2 = document.getElementById("sq-status"); if (st2) st2.textContent = "保存しました"; return; }
+      const mws = e.target.closest("[data-ms-wdsel]"); if (mws) { state.msWdSel = state.msWdSel === mws.dataset.msWdsel ? null : mws.dataset.msWdsel; renderTaskDetail(); return; }
+      const mwx = e.target.closest("[data-ms-wdx]"); if (mwx) { msSave(nm, m => { m.wd = Object.assign({}, m.wd || {}); delete m.wd[mwx.dataset.msWdx]; }); return; }
+      const mwr = e.target.closest("[data-ms-with-rm]"); if (mwr) { msSave(nm, m => { m.with = (m.with || []).filter(x => x !== mwr.dataset.msWithRm); }); return; }
       const sset = e.target.closest("[data-sq-set]");
       if (sset) { const k = sset.dataset.sqSet, v = sset.dataset.v; sqSave(nm, () => { const t0 = ensureTask(nm); t0[k] = (k === "priority" || k === "avSeg" || k === "trigN") ? +v : v; }); return; }
       const skd = e.target.closest("[data-sq-kind]");
