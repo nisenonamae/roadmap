@@ -830,6 +830,10 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 .ms-mini{margin-top:.45rem;border:1px solid #EDE8DE;border-radius:10px;padding:.2rem .3rem}
 .ms-ch{width:100%;display:block}.ms-ch text{font-size:9.5px;fill:#9A9184}.ms-ch .gl{stroke:#EFEAE0;stroke-width:1}
 .ms-empty{margin:.4rem 0;text-align:center;font-size:.72rem;color:#9A9184}
+.qq-tmf{display:flex;align-items:center;gap:.6rem;margin:0 0 .55rem;padding:.45rem .6rem;border-radius:12px;background:#F4F6FB;font-size:.82rem;font-weight:700;color:#3E4F9A;flex-wrap:wrap}
+.qq-tmf input{font:inherit;font-size:1.35rem;font-weight:800;color:var(--ink);border:none;border-bottom:2px solid #3E4F9A;background:none;padding:0 .1rem;min-width:7.5rem;width:auto}
+.qq-tmf.need{background:#FDF1EF;color:#C8362B}.qq-tmf.need input{border-bottom-color:#C8362B}.qq-tmf em{font-style:normal;font-size:.72rem;font-weight:400}
+.qqp.tm-need .qq-big{opacity:.4;pointer-events:none}
 .ms-chip{display:inline-flex;align-items:center;border-radius:999px;padding:0 .5rem;font-size:.72rem;font-weight:700;line-height:1.6}
 .ms-chip.t{background:#F4F6FB;color:#3E4F9A}.ms-chip.n{background:#EEF6F1;color:#2E7D5B}
 .ms-chip.w{background:#F1ECE3;color:var(--sub);font-weight:400}.ms-chip.w.req{background:#FDF1EF;color:#C8362B;font-weight:700}
@@ -1115,7 +1119,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-07 r153";
+const APP_VERSION = "2026-12-07 r154";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1617,6 +1621,16 @@ function msOnDone(day, id, cur, patch){
   if (!tg || act == null) return;
   patch.tgt = msTgtStr(tg.tgt);
   const sc = msScore(c.ms, act, tg.tgt); if (sc != null) patch.ts = sc;
+}
+// 時刻で測るタスクか(チェックのとき時刻がいる)
+const msTimeOn = t => { if (!t) return false; const c = cfgOf(state.settings, t.def.name); return msOn(c) && c.ms.type === "time"; };
+// 量・質の欄で入れた時刻を記録に入れ、その日の目標と比べて出来を出す
+function msApplyTime(t, day, hm, patch){
+  const c = cfgOf(state.settings, t.def.name), id = t.def.id;
+  if (c.ms.at === "start") { patch.start = hm; patch.at = day === taskDay() ? nowHM() : msHM(msM(hm) + (patch.seconds > 0 ? patch.seconds / 60 : (c.min || 0))); }
+  else patch.at = hm;
+  const rr = Object.assign({}, msRec(day, id), patch), tg = msTimeTarget(t, c, day, rr), act = msActual(rr, c);
+  if (tg && act != null) { patch.tgt = msTgtStr(tg.tgt); const sc = msScore(c.ms, act, tg.tgt); if (sc != null) patch.ts = sc; }
 }
 // ずれの言い方
 function msGapText(m, g){
@@ -2937,13 +2951,14 @@ function qqHtml(t, where){
     : qqSlider("量", "qty", q.qty, ["0", "半分", a.q50 || "想定", "1.5倍", "2倍"], a.q100 ? "100:" + esc(a.q100) : "");
   const an = ["50:" + esc(a.k50 || "ふつう"), a.k100 ? "100:" + esc(a.k100) : "", a.k0 ? "0:" + esc(a.k0) : ""].filter(Boolean).join(" / ");
   const inst = qqInstant(t), au = qqAuto(t, q.day);
+  const tmOn = msTimeOn(t), tmF = tmOn ? '<label class="qq-tmf' + (q.tm ? "" : " need") + '"><span>' + (cfgOf(state.settings, t.def.name).ms.at === "start" ? "始めた時刻" : "終えた時刻") + '</span><input type="time" data-qq-tm value="' + esc(q.tm || "") + '">' + (q.tm ? "" : "<em>入れると完了できる</em>") + "</label>" : "";
   // まず「想定どおり」(押せば完了)。ずれたときだけ、量・質・時間を直す
   const big = au ? '<button type="button" class="qq-big" data-qq-asis="' + au.min + '"><b>想定どおり</b><span><em>' + au.min + "分</em>" + au.src + "</span></button>"
     : '<div class="qq-big nt"><b>想定どおり</b><span class="qq-bigin"><input type="number" inputmode="numeric" min="1" step="1" data-qq-asismin placeholder="何分">分</span></div>';
   const what = '<p class="qq-src">想定:' + (num ? (+a.n) + esc(unit) : esc(a.q50 || "ふつう")) + "(量)・" + esc(a.k50 || "ふつう") + "(質)" + (au ? "" : " ・ 時間を打つと完了") + (() => { const ts = qqTimeStats(t); return ts ? " ・ 時間の平均 " + ts.avg + "分(" + ts.n + "回)" : ""; })() + "</p>";
   const tog = '<button type="button" class="qq-diff" data-qq-open aria-expanded="' + !!q.open + '"><span>ずれたときだけ</span><u>量・質・時間を直す ' + (q.open ? "▴" : "▾") + "</u></button>";
   const fix = q.open ? qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + '<p class="qq-an">' + (inst ? "量と質を入れると完了になります(一瞬で済むタスクなので、時間は所要時間の " + qqSetMin(t) + "分で残します)。" : "量・質・かかった時間がそろうと完了になります。") + "</p>" : "";
-  return '<div class="qqp">' + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
+  return '<div class="qqp' + (tmOn && !q.tm ? " tm-need" : "") + '">' + tmF + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
 }
 // 欄を開く。想定に数があれば、量は想定の数から始める
 function qqOpen(id, where, day){
@@ -2952,6 +2967,8 @@ function qqOpen(id, where, day){
   const au = qqAuto(t, day);
   state.qq = { id, where, day, qty: null, qual: null, min: au && !qqInstant(t) ? au.min : null, cnt: a && +a.n > 0 ? +a.n : null, open: false };
   if (msNumOn(t)) state.qq.np = npInit(t, day);      // 数で測るタスクは、量・質のかわりに数を入れる欄
+  if (msTimeOn(t)) { const c = cfgOf(state.settings, t.def.name), r0 = msRec(day, id), a0 = msActual(r0, c);   // 時刻で測るタスクは、時刻がいる(今日は今の時刻から)
+    state.qq.tm = a0 != null ? msHM(a0) : day === taskDay() ? nowHM() : ""; }
   renderToday(); if (where === "ck") renderTasks();
 }
 function qqRerender(){ const q = state.qq; if (!q) { renderToday(); renderTasks(); return; } if (q.where === "today") renderToday(); else renderTasks(); }
@@ -2959,6 +2976,7 @@ function qqRerender(){ const q = state.qq; if (!q) { renderToday(); renderTasks(
 function qqAsis(min){
   const q = state.qq; if (!q || !(min > 0)) return;
   const t = taskStates().find(x => x.def.id === q.id); if (!t || !t.def.assume) return;
+  if (msTimeOn(t) && !q.tm) { qqMaybeCommit(); return; }
   const a = t.def.assume; q.qty = 50; q.qual = 50; q.min = min; q.asis = true; if (+a.n > 0) q.cnt = +a.n;
   qqMaybeCommit();
 }
@@ -2967,28 +2985,30 @@ async function qqMaybeCommit(){
   const q = state.qq; if (!q) return;
   if (q.where === "bulk") {
     if (q.qty == null || q.qual == null) return;
-    const day = q.day, ts = q.ids.map(id => taskStates().find(x => x.def.id === id)).filter(Boolean), ok = ts.filter(t => t.def.assume), skip = ts.length - ok.length, before = {};
+    const day = q.day, ts = q.ids.map(id => taskStates().find(x => x.def.id === id)).filter(Boolean), ok = ts.filter(t => t.def.assume && !msTimeOn(t) && !msNumOn(t)), skip = ts.length - ok.length, before = {};
     const secOf = t => qqInstant(t) ? qqSetMin(t) * 60 : ((q.mins || {})[t.def.id] > 0 ? q.mins[t.def.id] * 60 : null);
     if (ok.some(t => secOf(t) == null)) return;
     state.qq = null;
     ok.forEach(t => { before[t.def.id] = Object.assign({}, (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[t.def.id] || {})); });
     await commitAppLog(day, () => ok.forEach(t => setAppRecord(day, t.def.id, { check: "完了", qty: q.qty, qual: q.qual, ratio: qqRound(q.qty * 2), quality: qqRound(1 + q.qual * 0.08), seconds: secOf(t) })));
-    showToast(ok.length + "件を量 " + q.qty + "・質 " + q.qual + " で完了にしました" + (skip ? "(想定がまだの " + skip + "件は外しました)" : ""),
+    showToast(ok.length + "件を量 " + q.qty + "・質 " + q.qual + " で完了にしました" + (skip ? "(想定がまだのもの・時刻や数を入れるものの " + skip + "件は外しました)" : ""),
       () => commitAppLog(day, () => ok.forEach(t => { const b = before[t.def.id]; setAppRecord(day, t.def.id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, seconds: b.seconds ?? null }); })));
     renderTasks(); return;
   }
   const t = taskStates().find(x => x.def.id === q.id); if (!t || !t.def.assume) return;
+  if (msTimeOn(t) && !q.tm) { const el = document.querySelector("[data-qq-tm]"); if (el) { el.focus(); try { el.showPicker && el.showPicker(); } catch (err) {} } return; }   // 時刻で測るタスクは、時刻を入れるまで完了にしない
   const a = t.def.assume, num = +a.n > 0;
   if ((num ? q.cnt == null : q.qty == null) || q.qual == null) return;
   const sec = qqInstant(t) ? qqSetMin(t) * 60 : (q.min > 0 ? q.min * 60 : null); if (sec == null) return;
   const qty = num ? qqRound(Math.min(100, 50 * q.cnt / +a.n)) : q.qty, ratio = num ? qqRound(q.cnt / +a.n * 100) : qqRound(q.qty * 2);
   const patch = { check: "完了", qty, qual: q.qual, ratio, quality: qqRound(1 + q.qual * 0.08), seconds: sec, asis: q.asis ? true : null };
   if (num) patch.did = q.cnt;
+  if (msTimeOn(t)) msApplyTime(t, q.day, q.tm, patch);
   const day = q.day, id = q.id, b = Object.assign({}, (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || {}));
   state.qq = null;
   await commitAppLog(day, () => setAppRecord(day, id, patch));
   showToast("「" + t.def.name + "」を" + (q.asis ? "想定どおり" : (num ? q.cnt + (a.unit || "") : "量 " + Math.round(qty)) + "・質 " + q.qual) + "・" + Math.round(sec / 60) + "分 で完了にしました" + natGlowFor(t),
-    () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, did: b.did ?? null, seconds: b.seconds ?? null, asis: b.asis ?? null })));
+    () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, did: b.did ?? null, seconds: b.seconds ?? null, asis: b.asis ?? null, at: b.at ?? null, start: b.start ?? null, tgt: b.tgt ?? null, ts: b.ts ?? null })));
 }
 // 目盛りを指で触る・なぞる(画面は描き直さず、その目盛りだけ動かす。スクロールの位置も変えない)
 (function(){
@@ -3019,7 +3039,8 @@ async function qqMaybeCommit(){
   const minOf = el => { const v = Math.round(+el.value); return el.value.trim() !== "" && v > 0 ? v : null; };
   document.addEventListener("input", e => { const el = e.target.closest && e.target.closest("[data-qq-min]"); if (!el || !state.qq) return;
     if (el.dataset.qqMin) (state.qq.mins = state.qq.mins || {})[el.dataset.qqMin] = minOf(el); else state.qq.min = minOf(el); });
-  document.addEventListener("change", e => { const el = e.target.closest && e.target.closest("[data-qq-min]"); if (el && state.qq) qqMaybeCommit();
+  document.addEventListener("change", e => { const tm = e.target.closest && e.target.closest("[data-qq-tm]"); if (tm && state.qq) { state.qq.tm = tm.value || ""; qqRerender(); return; }
+    const el = e.target.closest && e.target.closest("[data-qq-min]"); if (el && state.qq) qqMaybeCommit();
     const am = e.target.closest && e.target.closest("[data-qq-asismin]"); if (am && state.qq) { const v = minOf(am); if (v) qqAsis(v); } });
 })();
 // 直す板の「想定」:量と質の 0・50・100、想定の数、きつさ(身体・精神)、価値。決めると重みも決まる
@@ -5463,11 +5484,11 @@ function setAppRecord(day, id, patch){
     patch = Object.assign({}, patch);
     // 完了でなくしたら、その日の量と質(実行率)は外す(不実行なのに実行率が残らないように)
     if (!window.TaskEngine.DONE.has(patch.check)) ["qty", "qual", "ratio", "quality", "did", "ts", "tgt", "nv", "nvs", "ng"].forEach(k => { if (!(k in patch)) patch[k] = null; });
-    if (window.TaskEngine.DONE.has(patch.check)) { if (day === taskDay() && !cur.at) { patch.at = nowHM();
+    if (window.TaskEngine.DONE.has(patch.check)) { if (day === taskDay() && !cur.at) { patch.at = patch.at || nowHM();
         // 名前は定義から取る(ここで taskStates() を呼ぶと、まだ書いていない記録で計算し直してしまう)
         const p0 = lsGet("roadmap-plan0", null), t = allDefs().find(x => x.id === id), pm = p0 && p0.date === day && t ? p0.map[effectiveDef(t).name] : null;
         if (pm != null) patch.plan = String(Math.floor(pm / 60) % 24).padStart(2, "0") + ":" + String(Math.round(pm % 60)).padStart(2, "0");
-        try { msOnDone(day, id, cur, patch); } catch (err) {} } }   // 時刻で測るタスク:目標と時刻の出来
+        try { if (!("tgt" in patch)) msOnDone(day, id, cur, patch); } catch (err) {} } }   // 時刻で測るタスク:目標と時刻の出来
     else { patch.at = null; patch.plan = null; }
   }
   for (const [k, v] of Object.entries(patch)) {
@@ -6640,8 +6661,10 @@ function bind(){
     if (window.TaskEngine.DONE.has(patch.check) && !patch.seconds) { const t0 = taskStates().find(x => x.def.id === id);
       if (t0 && qqInstant(t0)) patch.seconds = qqSetMin(t0) * 60;
       else { const ms = box.querySelector(".rec-err") || box.querySelector("[data-rec-save]").insertAdjacentElement("afterend", Object.assign(document.createElement("p"), { className: "rec-err" })); ms.textContent = "完了にするときは、かかった時間を入れてください。"; return; } }
-    const today = checkDay();
+    const today = checkDay(), tmEl = box.querySelector("[data-ms-fixin]");
+    if (tmEl && window.TaskEngine.DONE.has(patch.check) && !tmEl.value) { const ms = box.querySelector(".rec-err") || box.querySelector("[data-rec-save]").insertAdjacentElement("afterend", Object.assign(document.createElement("p"), { className: "rec-err" })); ms.textContent = "完了にするときは、時刻を入れてください。"; ms.style.color = "#B5432F"; return; }
     await commitAppLog(today, () => setAppRecord(today, id, patch));
+    if (tmEl && tmEl.value && window.TaskEngine.DONE.has(patch.check)) await msFixTime(today, id, tmEl.value);
   });
 
   // 今日/昨日
