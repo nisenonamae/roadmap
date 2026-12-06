@@ -838,8 +838,10 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 .np-v input{width:7rem;font:inherit;font-size:1.9rem;font-weight:800;color:#2E7D5B;border:none;border-bottom:2px solid #CFE3D7;background:none;padding:0 .1rem}
 .np-b{display:flex;gap:.35rem;flex-wrap:wrap}.np-b button{border:none;border-radius:10px;background:#EEF6F1;color:#2E7D5B;font:inherit;font-weight:800;font-size:.9rem;padding:.4rem .7rem;cursor:pointer}.np-b button.u{background:#F1ECE3;color:var(--sub);font-weight:400}
 .np-l{font-size:.72rem;color:var(--sub);margin:.4rem 0 0}
-.ms-sp{display:block;border:1px solid #E3DCCD;background:#FBF9F4;border-radius:8px;padding:2px 3px;width:6.4rem;margin-top:.25rem;cursor:pointer}.ms-sp[aria-expanded="true"]{border-color:#3E4F9A}
-.ms-gp{margin:.1rem 0 .6rem;border:1px solid #E3DCCD;border-radius:14px;padding:.5rem .6rem .45rem;background:#fff}
+.ms-fix{display:inline-flex;align-items:baseline;gap:.35rem;margin-top:.25rem;border:1.5px solid color-mix(in srgb,var(--c) 35%,#fff);background:color-mix(in srgb,var(--c) 8%,#fff);color:var(--c);border-radius:999px;padding:.1rem .6rem;font:inherit;font-size:.78rem;cursor:pointer}
+.ms-fix b{font-size:.92rem}.ms-fix.none{--c:#6E665C;border-style:dashed}
+.ms-fixin{display:inline-flex;align-items:center;gap:.4rem;margin-top:.25rem;font-size:.8rem;color:var(--sub)}.ms-fixin input{font:inherit;font-size:1rem;border:none;border-bottom:2px solid #3E4F9A;background:none;padding:.1rem}
+.ms-gp{margin:.7rem 0 0;border:1px solid #EDE8DE;border-radius:12px;padding:.45rem .55rem .4rem;background:#fff}
 .ms-gh{display:flex;align-items:center;gap:.4rem;margin-bottom:.2rem}.ms-gh b{font-size:.9rem}
 .ms-tabs{margin-left:auto;display:flex;background:#EDE8DE;border-radius:999px;padding:2px}.ms-tabs button{border:none;background:none;font:inherit;font-size:.72rem;color:var(--sub);padding:.1rem .55rem;border-radius:999px;cursor:pointer}.ms-tabs button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700}
 .ms-lg{display:flex;flex-wrap:wrap;gap:.2rem .7rem;font-size:.66rem;color:var(--sub);margin-top:.15rem}.ms-lg span{display:inline-flex;align-items:center;gap:.25rem}
@@ -1113,7 +1115,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-06 r151";
+const APP_VERSION = "2026-12-06 r152";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1730,7 +1732,7 @@ function msLegend(c){
 // チェックのタブで開くグラフ
 function msGraphHtml(t){
   const c = cfgOf(state.settings, t.def.name), n = state.msGraphN || 30;
-  return '<div class="ms-gp"><div class="ms-gh"><b>' + esc(t.def.name) + "</b>" + '<span class="ms-tabs">' + [[7, "7日"], [30, "30日"], [90, "90日"]].map(([v, l]) => '<button type="button" data-ms-gn="' + v + '" aria-pressed="' + (n === v) + '">' + l + "</button>").join("") + "</span></div>" +
+  return '<div class="ms-gp"><div class="ms-gh"><b>記録</b>' + '<span class="ms-tabs">' + [[7, "7日"], [30, "30日"], [90, "90日"]].map(([v, l]) => '<button type="button" data-ms-gn="' + v + '" aria-pressed="' + (n === v) + '">' + l + "</button>").join("") + "</span></div>" +
     msChart(t, c, n, 340, 150) + msLegend(c) + "</div>";
 }
 // チェックのタブの行に添える一言と、線の小さな絵
@@ -1738,14 +1740,30 @@ function msCkSub(t, day){
   const c = cfgOf(state.settings, t.def.name), rec = (t.row && t.row.rec) || {}, out = [];
   const wk = t.row && t.row.wk; if (wk) out.push("今週 " + wk.done + "/" + wk.n);
   if (!msOn(c)) return out.join("　");
-  if (c.ms.type === "time") { const a = msActual(rec, c); if (a != null) { const tg = msTgtParse(rec.tgt); out.push((c.ms.at === "start" ? "始めた " : "") + msHM1(a) + (tg != null ? "(" + msGapText(c.ms, msGap(c.ms, a, tg)) + ")" : "")); } }
-  else { const v = msNumToday(rec); if (v != null) out.push((c.ms.label ? c.ms.label + " " : "") + msFmt(v, c.ms.dec) + msUnit(c, t) + (rec.ng ? " / " + msFmt(+rec.ng, c.ms.dec) : "")); }
+  if (c.ms.type !== "time") { const v = msNumToday(rec); if (v != null) out.push((c.ms.label ? c.ms.label + " " : "") + msFmt(v, c.ms.dec) + msUnit(c, t) + (rec.ng ? " / " + msFmt(+rec.ng, c.ms.dec) : "")); }
   return out.join("　");
 }
-function msSpark(t){
-  const c = cfgOf(state.settings, t.def.name); if (!msOn(c)) return "";
-  return '<button type="button" class="ms-sp" data-ms-graph="' + esc(t.def.id) + '" aria-expanded="' + (state.msGraph === t.def.id) + '" aria-label="グラフを開く">' + msChart(t, c, 14, 96, 26, true).replace('class="ms-ch"', 'class="ms-ch sp"') + "</button>";
+// チェックのタブ:時刻で測るタスクの、その日の時刻。押すと直せる(済ませたあとで押したとき・昨日の分を付けたとき)
+function msFixHtml(t, day){
+  const c = cfgOf(state.settings, t.def.name); if (!msOn(c) || c.ms.type !== "time" || !t.row || !window.TaskEngine.DONE.has(t.check)) return "";
+  const rec = t.row.rec || {}, id = t.def.id, a = msActual(rec, c), lab = c.ms.at === "start" ? "始めた" : (c.ms.goal === "none" ? "時刻" : "終えた");
+  if (state.msFix === id) return '<label class="ms-fixin">' + lab + ' <input type="time" data-ms-fixin="' + esc(id) + '" data-day="' + day + '" value="' + (a != null ? msHM(a) : "") + '"></label>';
+  if (a == null) return '<button type="button" class="ms-fix none" data-ms-fix="' + esc(id) + '">' + lab + "時刻を入れる</button>";
+  const tg = msTgtParse(rec.tgt), ts = rec.ts != null ? +rec.ts : null, col = ts == null ? "#6E665C" : ts >= 1 ? MS_OK : ts > 0 ? MS_AMB : MS_RED;
+  return '<button type="button" class="ms-fix" data-ms-fix="' + esc(id) + '" style="--c:' + col + '"><b>' + msHM1(a) + "</b>" + (tg != null ? msGapText(c.ms, msGap(c.ms, a, tg)) : lab) + "</button>";
 }
+// 時刻を直す:始めた時刻か終えた時刻を入れ直し、目標(その日に決まっていたもの)と比べて出来を出し直す
+async function msFixTime(day, id, hm){
+  const t = taskStates().find(x => x.def.id === id); if (!t || msM(hm) == null) return;
+  const c = cfgOf(state.settings, t.def.name), rec = msRec(day, id), b = Object.assign({}, rec);
+  const patch = c.ms.at === "start" ? { start: hm } : { at: hm };
+  if (c.ms.at === "start" && !rec.at) patch.at = hm;
+  const rr = Object.assign({}, rec, patch), tg0 = msTgtParse(rec.tgt), tg = tg0 != null ? { tgt: tg0 } : msTimeTarget(t, c, day, rr), act = msActual(rr, c);
+  if (tg && act != null) { patch.tgt = msTgtStr(tg.tgt); const sc = msScore(c.ms, act, tg.tgt); if (sc != null) patch.ts = sc; }
+  await commitAppLog(day, () => setAppRecord(day, id, patch));
+  showToast("「" + t.def.name + "」の時刻を " + hm + " にしました", () => commitAppLog(day, () => setAppRecord(day, id, { at: b.at ?? null, start: b.start ?? null, tgt: b.tgt ?? null, ts: b.ts ?? null })));
+}
+document.addEventListener("change", e => { const i = e.target.closest && e.target.closest("[data-ms-fixin]"); if (!i) return; const id = i.dataset.msFixin, day = i.dataset.day; state.msFix = null; if (i.value) msFixTime(day, id, i.value); else renderTodayRecords(taskStates()); });
 
 /* 数を入れる欄(量・質の欄のかわりに出す) */
 function npInit(t, day){
@@ -1898,7 +1916,7 @@ function msPanelHtml(t, c){
       say = "測れば成功。数の良し悪しは出来に入れない。グラフで流れを見る。";
     }
   }
-  if (m.type) h += body + (say ? '<div class="ms-say">' + say + "</div>" : "") + '<div class="ms-mini">' + msChart(t, c, 14, 300, 56, true) + "</div>";
+  if (m.type) h += body + (say ? '<div class="ms-say">' + say + "</div>" : "") + msGraphHtml(t);
   return '<div class="ms-pn">' + h + "</div>";
 }
 async function msSave(name, fn, msg){ return sqSave(name, () => { const t0 = ensureTask(name), m = t0.ms = Object.assign({}, t0.ms || {}); fn(m); }, msg); }
@@ -4807,11 +4825,11 @@ function renderTodayRecords(list){
     const pos = yday ? null : cyclePos(t);
     if (t.row && t.row.prevBooking) sub.push("予約:" + t.row.prevBooking);
     const subT = sub.filter(Boolean).join("　");
-    return '<div class="rec' + (na ? " na" : "") + '" data-recrow="' + esc(t.def.id) + '">' + slotIc(t.def.slot) + '<div class="rn">' + (yday ? nameHtml(t.def.name) : tjNameHtml(t, t.def.name)) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) + (subT ? "<small>" + esc(subT) + "</small>" : "") + msSpark(t) +
+    return '<div class="rec' + (na ? " na" : "") + '" data-recrow="' + esc(t.def.id) + '">' + slotIc(t.def.slot) + '<div class="rn">' + (yday ? nameHtml(t.def.name) : tjNameHtml(t, t.def.name)) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) + (subT ? "<small>" + esc(subT) + "</small>" : "") + msFixHtml(t, day) +
       (pos ? '<button type="button" class="cyc-pos" data-tjopen="' + esc(t.def.id) + '" aria-label="サイクルの現在地と今日の手順">' + cycleChipHtml(pos) + "</button>" : "") + "</div>" +
       '<button type="button" class="q' + (done ? " on" : miss ? " ng" : na ? " na" : "") + (od && !done && !miss ? " od" : "") + (done && growMark(t.status) ? " " + growMark(t.status)[0] : "") + '" data-quick="' + esc(t.def.id) +
       '" aria-label="' + esc(t.def.name) + (od && !done && !miss ? "(随時・眠っている)" : "") + (done ? "を今日は該当しないにする" : na ? "を未実行にする" : miss ? "の記録を消す" : "を完了にする") + '">' + (done ? (growMark(t.status) ? growMark(t.status)[1] : "✓") : miss ? "✕" : od ? '<span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>' : na ? "―" : "○") + "</button>" +
-      '<button type="button" class="more rmore" data-record="' + esc(t.def.id) + '" aria-label="記録">' + rmIc("dots") + "</button></div>" + qqHtml(t, "ck") + (state.msGraph === t.def.id ? msGraphHtml(t) : "");
+      '<button type="button" class="more rmore" data-record="' + esc(t.def.id) + '" aria-label="記録">' + rmIc("dots") + "</button></div>" + qqHtml(t, "ck");
   };
   const byName = (a, b) => a.def.name.localeCompare(b.def.name, "ja");
   if (mode === "slot") {
@@ -6756,8 +6774,7 @@ function bind(){
   // 今日の記録:○で完了、もう一度で取り消し。「記録」で詳しく
   document.getElementById("tk-today").addEventListener("click", async e => {
     if (kindTap(e)) { setTimeout(() => renderTodayRecords(taskStates()), 0); return; }
-    const mg = e.target.closest("[data-ms-graph]"); if (mg) { state.msGraph = state.msGraph === mg.dataset.msGraph ? null : mg.dataset.msGraph; renderTodayRecords(taskStates()); return; }
-    const mgn = e.target.closest("[data-ms-gn]"); if (mgn) { state.msGraphN = +mgn.dataset.msGn; renderTodayRecords(taskStates()); return; }
+    const mfx = e.target.closest("[data-ms-fix]"); if (mfx) { state.msFix = mfx.dataset.msFix; renderTodayRecords(taskStates()); const i = document.querySelector("[data-ms-fixin]"); if (i) { i.focus({ preventScroll: true }); try { i.showPicker && i.showPicker(); } catch (err) {} } return; }
     const cks = e.target.closest("[data-ck-seg]"); if (cks) { state.ckSeg = state.ckSeg === cks.dataset.ckSeg ? null : cks.dataset.ckSeg; renderTodayRecords(taskStates()); return; }
     const tjb = e.target.closest("[data-tjopen]"); if (tjb) { openTejun(tjb.dataset.tjopen); return; }
     const cb = e.target.closest("[data-ck-bulk]");
@@ -6881,6 +6898,7 @@ function bind(){
       if (mse) { const k = mse.dataset.msSet, v0 = mse.dataset.v; msSave(nm, m => { const v = ["zero", "every", "step", "dec", "ngoal"].includes(k) ? +v0 : v0; m[k] = v; if (k === "move") m.from = v ? taskDay() : ""; }); return; }
       const miv = e.target.closest("[data-ms-iv]");
       if (miv) { const st = document.getElementById("sq-status"); await tgSetApply([tcur.def.id], { interval: miv.dataset.msIv }); renderTaskDetail(); renderToday(); const st2 = document.getElementById("sq-status"); if (st2) st2.textContent = "保存しました"; return; }
+      const mgn = e.target.closest("[data-ms-gn]"); if (mgn) { state.msGraphN = +mgn.dataset.msGn; renderTaskDetail(); return; }
       const mws = e.target.closest("[data-ms-wdsel]"); if (mws) { state.msWdSel = state.msWdSel === mws.dataset.msWdsel ? null : mws.dataset.msWdsel; renderTaskDetail(); return; }
       const mwx = e.target.closest("[data-ms-wdx]"); if (mwx) { msSave(nm, m => { m.wd = Object.assign({}, m.wd || {}); delete m.wd[mwx.dataset.msWdx]; }); return; }
       const mwr = e.target.closest("[data-ms-with-rm]"); if (mwr) { msSave(nm, m => { m.with = (m.with || []).filter(x => x !== mwr.dataset.msWithRm); }); return; }
