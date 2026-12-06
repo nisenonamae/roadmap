@@ -1115,7 +1115,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-06 r152";
+const APP_VERSION = "2026-12-07 r153";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1763,7 +1763,7 @@ async function msFixTime(day, id, hm){
   await commitAppLog(day, () => setAppRecord(day, id, patch));
   showToast("「" + t.def.name + "」の時刻を " + hm + " にしました", () => commitAppLog(day, () => setAppRecord(day, id, { at: b.at ?? null, start: b.start ?? null, tgt: b.tgt ?? null, ts: b.ts ?? null })));
 }
-document.addEventListener("change", e => { const i = e.target.closest && e.target.closest("[data-ms-fixin]"); if (!i) return; const id = i.dataset.msFixin, day = i.dataset.day; state.msFix = null; if (i.value) msFixTime(day, id, i.value); else renderTodayRecords(taskStates()); });
+document.addEventListener("change", e => { const i = e.target.closest && e.target.closest("[data-ms-fixin]"); if (!i) return; const id = i.dataset.msFixin, day = i.dataset.day; state.msFix = null; if (i.value) msFixTime(day, id, i.value).then(() => { if (state.recordOpen) renderRecordSheet(); }); });
 
 /* 数を入れる欄(量・質の欄のかわりに出す) */
 function npInit(t, day){
@@ -2943,7 +2943,7 @@ function qqHtml(t, where){
   const what = '<p class="qq-src">想定:' + (num ? (+a.n) + esc(unit) : esc(a.q50 || "ふつう")) + "(量)・" + esc(a.k50 || "ふつう") + "(質)" + (au ? "" : " ・ 時間を打つと完了") + (() => { const ts = qqTimeStats(t); return ts ? " ・ 時間の平均 " + ts.avg + "分(" + ts.n + "回)" : ""; })() + "</p>";
   const tog = '<button type="button" class="qq-diff" data-qq-open aria-expanded="' + !!q.open + '"><span>ずれたときだけ</span><u>量・質・時間を直す ' + (q.open ? "▴" : "▾") + "</u></button>";
   const fix = q.open ? qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + '<p class="qq-an">' + (inst ? "量と質を入れると完了になります(一瞬で済むタスクなので、時間は所要時間の " + qqSetMin(t) + "分で残します)。" : "量・質・かかった時間がそろうと完了になります。") + "</p>" : "";
-  return '<div class="qqp">' + msQqLine(t, q.day) + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
+  return '<div class="qqp">' + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
 }
 // 欄を開く。想定に数があれば、量は想定の数から始める
 function qqOpen(id, where, day){
@@ -4825,7 +4825,7 @@ function renderTodayRecords(list){
     const pos = yday ? null : cyclePos(t);
     if (t.row && t.row.prevBooking) sub.push("予約:" + t.row.prevBooking);
     const subT = sub.filter(Boolean).join("　");
-    return '<div class="rec' + (na ? " na" : "") + '" data-recrow="' + esc(t.def.id) + '">' + slotIc(t.def.slot) + '<div class="rn">' + (yday ? nameHtml(t.def.name) : tjNameHtml(t, t.def.name)) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) + (subT ? "<small>" + esc(subT) + "</small>" : "") + msFixHtml(t, day) +
+    return '<div class="rec' + (na ? " na" : "") + '" data-recrow="' + esc(t.def.id) + '">' + slotIc(t.def.slot) + '<div class="rn">' + (yday ? nameHtml(t.def.name) : tjNameHtml(t, t.def.name)) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) + (subT ? "<small>" + esc(subT) + "</small>" : "") +
       (pos ? '<button type="button" class="cyc-pos" data-tjopen="' + esc(t.def.id) + '" aria-label="サイクルの現在地と今日の手順">' + cycleChipHtml(pos) + "</button>" : "") + "</div>" +
       '<button type="button" class="q' + (done ? " on" : miss ? " ng" : na ? " na" : "") + (od && !done && !miss ? " od" : "") + (done && growMark(t.status) ? " " + growMark(t.status)[0] : "") + '" data-quick="' + esc(t.def.id) +
       '" aria-label="' + esc(t.def.name) + (od && !done && !miss ? "(随時・眠っている)" : "") + (done ? "を今日は該当しないにする" : na ? "を未実行にする" : miss ? "の記録を消す" : "を完了にする") + '">' + (done ? (growMark(t.status) ? growMark(t.status)[1] : "✓") : miss ? "✕" : od ? '<span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>' : na ? "―" : "○") + "</button>" +
@@ -4941,6 +4941,8 @@ function renderRecordSheet(){
         '<div class="f"><label for="rc-qty">量(0〜100。想定 = 50' + (d.assume && d.assume.q50 ? ":" + esc(d.assume.q50) : "") + ')</label><input id="rc-qty" data-rk="qty" type="number" step="1" min="0" max="100" value="' + (r.qty != null ? r.qty : r.ratio != null ? Math.min(100, Math.round(r.ratio / 2)) : "") + '"></div>' +
         '<div class="f"><label for="rc-qual">質(0〜100。ふつう = 50)</label><input id="rc-qual" data-rk="qual" type="number" step="1" min="0" max="100" value="' + (r.qual != null ? r.qual : r.quality != null ? Math.round((r.quality - 1) / 0.08) : "") + '"></div>' +
         ((+d.goal || +d.quota) > 0 ? '<div class="f"><label for="rc-did">やった量(目標 ' + (+d.goal || +d.quota) + ')</label><input id="rc-did" data-rk="did" type="number" step="any" min="0" value="' + (r.did != null ? r.did : "") + '"></div>' : "") +
+        (() => { const c = cfgOf(state.settings, d.name); if (!msOn(c) || c.ms.type !== "time") return ""; const a = msActual(r, c);   // 時刻で測るタスク:時刻を直す(直すと出来も出し直す)
+          return '<div class="f"><label>' + (c.ms.at === "start" ? "始めた時刻" : "終えた時刻") + '</label><input type="time" data-ms-fixin="' + esc(d.id) + '" data-day="' + checkDay() + '" value="' + (a != null ? msHM(a) : "") + '"></div>'; })() +
         (isCompletion(t) ? '<div class="f"><label for="rc-pg">進捗率(%)' + (t.progressDate ? "　前回 " + esc(t.progressDate.slice(5)) : "") +
           '</label><input id="rc-pg" data-rk="progress" type="number" min="0" max="100" step="1" value="' + (t.progress != null ? Math.round(t.progress) : "") + '"></div>' : "") +
       "</div>" +
