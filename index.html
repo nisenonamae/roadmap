@@ -1119,7 +1119,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-07 r154";
+const APP_VERSION = "2026-12-07 r155";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -2907,7 +2907,8 @@ function qqSinceLast(day, id){
   return best != null && best >= 1 && best <= 240 ? Math.round(best) : null;
 }
 // 始めた時刻(▶ 始める)。記録の start に "HH:MM" で残す(どの端末で押しても同じ)
-const qqHM2m = hm => { const [h, mi] = String(hm || "").split(":").map(Number); return isNaN(h) ? null : (h < 5 ? h + 24 : h) * 60 + (mi || 0); };
+// 空や形のちがう値は null(空を 0:00 と読んで「始めてから 500分」のようになるのを防ぐ)
+const qqHM2m = hm => { const m = /^\s*(\d{1,2}):(\d{2})/.exec(String(hm || "")); if (!m) return null; const h = +m[1]; return (h < 5 ? h + 24 : h) * 60 + +m[2]; };
 function qqElapsed(day, id){
   if (day !== taskDay()) return null;
   const r = (((state.appLogs[day.slice(0, 7)] || {})[day]) || {})[id], s0 = r && qqHM2m(r.start); if (s0 == null) return null;
