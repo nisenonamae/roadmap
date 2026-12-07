@@ -673,6 +673,33 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .sq-card,.sq-cardx{border:1px solid var(--rule);border-radius:14px;padding:.45rem .55rem;background:var(--sheet)}
 .sq-card h5,.sq-cardx h5{display:flex;align-items:center;gap:.3rem;margin:0 0 .25rem;font-size:.7rem;color:var(--sub);font-weight:700}
 .sq-cardx{margin-bottom:.55rem;padding:.55rem .65rem}
+/* r156 変更の歴史 */
+.hs-now{background:#fff;border:1.5px solid #CFD6EE;border-radius:14px;padding:.55rem .65rem .6rem;margin:0 0 .6rem}
+.hs-tt{display:flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:800;color:#3E4F9A}.hs-tt svg{width:.95rem;height:.95rem}
+.hs-cs{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}
+.hs-c{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.3rem;background:#F4F6FB;border-radius:10px;padding:.15rem .55rem;font-size:.8rem;line-height:1.5;max-width:100%}
+.hs-c em{font-style:normal;color:#6E665C;font-size:.74rem}.hs-c s{color:#9A9184}.hs-c i{font-style:normal;color:#3E4F9A}.hs-c b{color:var(--ink);overflow-wrap:anywhere}
+.hs-c b.p{color:#2F7A4E}.hs-c b.m{color:#B5432F}
+.hs-why{display:flex;gap:.4rem;align-items:center;margin-top:.45rem}
+.hs-why input{flex:1;min-width:0;font:inherit;font-size:.88rem;border:none;border-bottom:2px solid #CFD6EE;background:none;padding:.3rem .1rem;border-radius:0}
+.hs-why input:focus{outline:none;border-bottom-color:#3E4F9A}
+.hs-why button,.hs-sv{border:none;background:#3E4F9A;color:#fff;border-radius:10px;font:inherit;font-size:.8rem;font-weight:700;padding:.35rem .75rem}
+.hs-ok{margin:.3rem 0 0;font-size:.72rem;color:#3E4F9A}
+.hs-box h5{flex-wrap:wrap}.hs-box h5 small{font-weight:400;color:var(--sub)}
+.hs-write{margin-left:auto;border:1.5px dashed #CFC6B5;background:#fff;border-radius:10px;font:inherit;font-size:.76rem;font-weight:700;color:#6E665C;padding:.2rem .6rem}
+.hs-tl{position:relative;padding-left:1.25rem;margin-top:.4rem}
+.hs-tl:before{content:"";position:absolute;left:.4rem;top:.4rem;bottom:.4rem;width:2px;background:#E3DCCD}
+.hs-ev{position:relative;background:#fff;border:1px solid #EDE8DE;border-radius:12px;padding:.45rem .6rem;margin-bottom:.5rem}
+.hs-ev:before{content:"";position:absolute;left:-1.08rem;top:.7rem;width:.62rem;height:.62rem;border-radius:50%;background:#fff;border:2.5px solid #3E4F9A}
+.hs-ev.k-note:before{border-color:#C07A00}.hs-ev.k-made:before,.hs-ev.k-gen:before{background:#3E4F9A}
+.hs-dt{display:flex;align-items:center;gap:.3rem;font-size:.72rem;color:#9A9184;font-weight:700}
+.hs-tag{font-size:.64rem;font-weight:800;border-radius:6px;padding:0 .35rem;background:#EEF0F8;color:#3E4F9A}.hs-tag.n{background:#FFF3DC;color:#9A6A00}.hs-tag.g{background:#3E4F9A;color:#fff}
+.hs-pen{margin-left:auto;border:none;background:none;color:#9A9184;padding:.1rem}.hs-pen svg{width:.9rem;height:.9rem;display:block}
+.hs-ev p{margin:.3rem 0 0;font-size:.86rem;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.hs-add{margin-top:.3rem;border:none;background:none;padding:0;font:inherit;font-size:.76rem;color:#3E4F9A;font-weight:700}
+.hs-ed textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.88rem;border:1.5px solid #CFD6EE;border-radius:10px;padding:.35rem .45rem;margin-top:.35rem;resize:vertical}
+.hs-edb{display:flex;gap:.4rem;justify-content:flex-end;margin-top:.35rem}
+.hs-cx,.hs-del{border:1px solid var(--rule);background:#fff;border-radius:10px;font:inherit;font-size:.78rem;padding:.3rem .65rem;color:#6E665C}.hs-del{margin-right:auto;color:#B5432F}
 .sq-cardx h5 small{font-weight:400;font-size:.66rem;margin-left:.2rem}.sq-cardx h5{flex-wrap:wrap}
 .sq-sky{position:relative;height:4.4rem}.sq-sky svg.arc{position:absolute;left:0;right:0;top:0;width:100%;height:3.2rem}
 .sq-p{position:absolute;transform:translate(-50%,-50%);width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--rule);color:var(--sub);padding:0}
@@ -1119,7 +1146,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-07 r155";
+const APP_VERSION = "2026-12-07 r156";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4983,9 +5010,10 @@ function sheetHost(box, on){
 }
 function renderTaskDetail(){
   const box = document.getElementById("tk-detail");
-  if (state.taskMode === "new") { sheetHost(box, true); box.innerHTML = newTaskHtml(); return; }
+  if (state.taskMode === "new") { histClose(); sheetHost(box, true); box.innerHTML = newTaskHtml(); return; }
   const t = state.taskOpen && taskStates().find(x => x.def.id === state.taskOpen);
-  if (!t) { sheetHost(box, false); box.innerHTML = ""; return; }
+  if (!t) { histClose(); sheetHost(box, false); box.innerHTML = ""; return; }
+  histTrack(t);
   sheetHost(box, true);
   const today = taskDay();
   const E = window.TaskEngine;
@@ -5063,13 +5091,15 @@ function renderTaskDetail(){
     "</div>";
   const pane = state.sqPane;
   const keep = box.scrollTop;
-  box.innerHTML = pane === "state" ? sqHead(t, "状況・中身") + '<div class="sq-body sq-legacy">' + legacyHtml + "</div>"
+  let sqHtml = pane === "state" ? sqHead(t, "状況・中身") + '<div class="sq-body sq-legacy">' + legacyHtml + "</div>"
     : pane === "build" ? sqHead(t, "組み立て") + sqBuildHtml(t)
     : pane === "assume" ? sqHead(t, "想定") + sqAssumeHtml(t)
     : pane === "split" ? sqHead(t, "分ける") + sqSplitHtml(t)
     : pane === "merge" ? sqHead(t, "まとめる") + sqMergeHtml(t)
-    : pane === "lineage" ? sqHead(t, "系譜") + sqLineageHtml(t)
+    : pane === "lineage" ? sqHead(t, "系譜・歴史") + sqLineageHtml(t).replace('<div class="sq-body">', () => '<div class="sq-body">' + histPaneHtml(t))
     : sqTopHtml(t, strip, dates);
+  const hcard = pane === "lineage" ? "" : histCardHtml(t);
+  box.innerHTML = hcard ? sqHtml.replace(/<div class="sq-body[^"]*">/, m => m + hcard) : sqHtml;
   box.dataset.pane = pane || "top";
   if (box.dataset.last === (t.def.id + "|" + (pane || ""))) box.scrollTop = keep; else box.scrollTop = 0;
   box.dataset.last = t.def.id + "|" + (pane || "");
@@ -5154,8 +5184,166 @@ function sqTopHtml(t, strip, dates){
       '<button type="button" class="sq-door" data-sq-pane="state"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>状況・中身</button>' +
       '<button type="button" class="sq-door" data-sq-pane="split"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7M12 10l-6 6v5M12 10l6 6v5"/></svg></i>分ける</button>' +
       '<button type="button" class="sq-door" data-sq-pane="merge"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5l6 6M18 3v5l-6 6M12 14v7"/></svg></i>まとめる</button>' +
-      '<button type="button" class="sq-door" data-sq-pane="lineage"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c0 5 8 5 8 10s-8 4-8 8"/><circle cx="8" cy="3" r="1.2"/><circle cx="8" cy="21" r="1.6"/></svg></i>系譜</button></div></div>';
+      '<button type="button" class="sq-door" data-sq-pane="lineage"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c0 5 8 5 8 10s-8 4-8 8"/><circle cx="8" cy="3" r="1.2"/><circle cx="8" cy="21" r="1.6"/></svg></i>系譜・歴史</button></div></div>';
 }
+/* ───────── 変更の歴史(r156) ─────────
+   設定の板を開いてから閉じるまでに変えたところを、自動で1つの出来事として残す(overlay.tasks[id].hist。ほかの端末とも同期)
+   出来事 { at:"2026-12-07T11:52", sid, ch:[{k, b, a} か {k, add, rm}], why } / メモ { at, sid, note }
+   理由は書かなくても残る(細かい変更のたびに手が止まらないように) */
+const HS_NAG = { "": "ふつう", no: "しない", pref: "優先する" };
+const hsMin = m => !(m > 0) ? "" : m < 60 ? m + "分" : m % 60 ? Math.floor(m / 60) + "時間" + (m % 60) + "分" : (m / 60) + "時間";
+const hsRange = (a, b) => a || b ? (a || "?") + "〜" + (b || "?") : "";
+function histSnap(t){
+  const d = t.def, c = cfgOf(state.settings, d.name), a = d.assume || {}, m = c.ms, o = {};
+  const put = (k, v) => { o[k] = Array.isArray(v) ? v.map(String) : (v == null ? "" : String(v)); };
+  put("名前", d.name); put("種類", KIND_NAME[c.kind]); put("いつ", curSlot({ name: d.name, slot: d.slot }) || "一日中");
+  put("どれくらい", c.configured ? hsMin(c.min) : ""); put("場所", c.configured ? c.place : ""); put("ふさがる器官", c.configured ? c.organs : []);
+  put("固定の時刻", c.fixed); put("このタスクだけの枠", hsRange(c.winStart, c.winEnd)); put("時刻を決めるタスク", c.timeBy);
+  put("価値", c.priority ? (c.priority > 0 ? "+" : "") + c.priority : ""); put("集中の型", c.mode); put("この後に続ける", c.next);
+  put("ながら", c.nagara ? HS_NAG[c.nagara] : ""); put("一緒にやりたい", c.pair); put("一緒にしない", c.avoid); put("要石", c.keystone ? "あり" : "");
+  if (c.kind === "trigger") { put("きっかけ", c.trigger); put("1日に来る回数", c.trigN ? c.trigN + "回" : "決まっていない"); put("呼び名", c.trigNames); }
+  if (c.kind === "nodo" || c.kind === "always") { put(c.kind === "nodo" ? "守る時間" : "意識する時間", hsRange(c.avStart, c.avEnd)); put("区切り", c.avSeg); put("代わりに", c.instead); }
+  if (c.kind === "normal") {
+    put("のこすもの", m.type === "time" ? "時刻で測る" : m.type === "num" ? "数で測る" : "");
+    if (m.type === "time") {
+      put("時刻の目標", ({ plan: "計画の時刻", fixed: "決めた時刻" + (m.fixed ? " " + m.fixed : ""), win: "枠", none: "なし" })[m.goal] + (m.goal === "none" ? "" : m.by === "at" ? "ちょうど" : "まで"));
+      put("測る時刻", m.at === "start" ? "始めた時刻" : "終えた時刻"); put("0点になるずれ", m.zero ? m.zero + "分" : "");
+      put("曜日ごとの時刻", Object.keys(m.wd).filter(k => m.wd[k]).map(k => k + " " + m.wd[k]));
+    }
+    if (m.type === "num") { put("数えるもの", (m.label || "") + (m.unit ? "(" + m.unit + ")" : "")); put("数の目標", m.ngoal != null ? m.ngoal + (m.unit || "") : ""); }
+    if (m.type && m.move) put("目標を動かす", ({ early: "早める", late: "遅らせる", up: "上げる", down: "下げる" })[m.move] + " " + m.every + "日ごとに" + m.step + (m.type === "time" ? "分" : m.unit || "") + (m.last ? "(" + m.last + "まで)" : ""));
+  }
+  put("実行間隔", d.interval || "毎日"); put("重み", d.weight != null && d.weight !== "" ? +d.weight : 1); put("攻守", d.stance); put("型", d.kind);
+  put("1日の目標量", d.goal); put("1日の分量", d.quota); put("達成要件", d.requirement); put("省", d.ministries || []);
+  put("WAVE・STAGE", (d.waves || []).map(w => typeof w === "string" ? w : w.label || ""));
+  put("想定の量(0)", a.q0); put("想定の量(50)", a.q50); put("想定の量(100)", a.q100);
+  put("想定の質(0)", a.k0); put("想定の質(50)", a.k50); put("想定の質(100)", a.k100);
+  put("想定の数", +a.n > 0 ? +a.n + (a.unit || "") : ""); put("きつさ(身体)", a.body); put("きつさ(精神)", a.mind); put("想定の価値", a.value);
+  put("サイクル", ((d.cycle && d.cycle.items) || []).map(x => typeof x === "string" ? x : (x && x.name) || ""));
+  return o;
+}
+function histDiff(A, B){
+  const ch = [];
+  Object.keys(Object.assign({}, A, B)).forEach(k => {
+    const x = A[k], y = B[k];
+    if (Array.isArray(x) || Array.isArray(y)) {
+      const X = Array.isArray(x) ? x : [], Y = Array.isArray(y) ? y : [], add = Y.filter(v => !X.includes(v)), rm = X.filter(v => !Y.includes(v));
+      if (add.length || rm.length) ch.push({ k, add, rm });
+    } else if ((x || "") !== (y || "")) ch.push({ k, b: x || "", a: y || "" });
+  });
+  return ch;
+}
+const histList = id => ((((state.overlay || {}).tasks || {})[id] || {}).hist || []);
+function histNow(){ const n = new Date(), p = v => String(v).padStart(2, "0"); return n.getFullYear() + "-" + p(n.getMonth() + 1) + "-" + p(n.getDate()) + "T" + p(n.getHours()) + ":" + p(n.getMinutes()); }
+// 板を描くたびに呼ぶ:開いたときの形と今の形を比べて、変わっていれば(少し待って)残す
+function histTrack(t){
+  const id = t.def.id, snap = histSnap(t), S = state.histSes;
+  if (!S || S.id !== id) { if (S) histFlush(S); state.histEdit = null; state.histSes = { id, sid: Date.now().toString(36), base: snap, ch: [], key: "[]", draft: null }; return; }
+  const ch = histDiff(S.base, snap), key = JSON.stringify(ch);
+  if (key === S.key) return;
+  S.key = key; S.ch = ch;
+  clearTimeout(S.tm); S.tm = setTimeout(() => histFlush(S), 1500);
+}
+function histClose(){ const S = state.histSes; if (S) histFlush(S); state.histSes = null; }
+function histFlush(S, why){
+  clearTimeout(S.tm);
+  const e = histList(S.id).find(x => x.sid === S.sid);
+  if ((why === undefined || (e ? (e.why || "") === why : !why)) && (e ? JSON.stringify(e.ch) === S.key : !S.ch.length)) return Promise.resolve(true);
+  const ch = S.ch.map(x => Object.assign({}, x));
+  return histCommit(S.id, h => {
+    const i = h.findIndex(x => x.sid === S.sid), cur = i >= 0 ? h[i] : null;
+    const w = why !== undefined ? why : (cur && cur.why) || "";
+    if (!ch.length && !w) { if (i >= 0) h.splice(i, 1); return; }
+    const ne = Object.assign({}, cur || { at: histNow(), sid: S.sid }, { ch, why: w });
+    if (i >= 0) h[i] = ne; else h.push(ne);
+  });
+}
+// 歴史だけを書く(描き直さない:理由を打っている途中で消えないように)。ぶつかったら読み直してやり直す
+let histQ = Promise.resolve(true);
+function histCommit(id, mut){
+  // mut は何度かけても同じになるように書く(先に手元へかけ、書く直前にもう一度かける)
+  const apply = () => { const o = state.overlay.tasks[id] = Object.assign({}, state.overlay.tasks[id] || {}); const h = (o.hist || []).map(x => Object.assign({}, x)); mut(h); o.hist = h; };
+  apply(); cacheSave();
+  const run = async () => {
+    apply();
+    if (!state.conn) return false;
+    for (let k = 0; k < 4; k++) {
+      try { state.overlaySha = await writeJson(OVERLAY_PATH, state.overlay, state.overlaySha); cacheSave(); return true; }
+      catch (e) {
+        if (!((e.status === 409 || e.status === 422) && k < 3)) { tkStatus(e.status ? e.message : "通信できませんでした。歴史はこの端末に残っています。", true); return false; }
+        try { const fresh = await readJson(OVERLAY_PATH); state.overlay = (fresh.data && fresh.data.tasks) ? fresh.data : { version: 1, tasks: {} };
+          state.overlay.waveUrls = state.overlay.waveUrls || {}; state.overlay.newTasks = state.overlay.newTasks || []; state.overlaySha = fresh.sha; apply(); taskCache.key = null; }
+        catch (e2) { return false; }
+      }
+    }
+    return false;
+  };
+  histQ = histQ.then(run, run); return histQ;
+}
+const HS_WD = "日月火水木金土";
+function histWhen(at){ const m = /^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d:\d\d))?/.exec(at || ""); if (!m) return esc(at || "");
+  return +m[2] + "/" + +m[3] + "(" + HS_WD[new Date(+m[1], +m[2] - 1, +m[3]).getDay()] + ")" + (m[4] ? " " + m[4] : ""); }
+function histChips(ch){
+  return ch.map(x => '<span class="hs-c"><em>' + esc(x.k) + "</em>" + (x.add ? x.add.map(v => '<b class="p">＋ ' + esc(v) + "</b>").join("") + x.rm.map(v => '<b class="m">− ' + esc(v) + "</b>").join("")
+    : (x.b ? "<s>" + esc(x.b) + "</s><i>→</i>" : "") + "<b>" + (x.a ? esc(x.a) : "なし") + "</b>") + "</span>").join("");
+}
+// 板のいちばん上:この板で変えたところ(自動で残る)と、理由のひとこと
+function histCardHtml(t){
+  const S = state.histSes; if (!S || S.id !== t.def.id || !S.ch.length) return "";
+  const e = histList(S.id).find(x => x.sid === S.sid), why = S.draft != null ? S.draft : (e && e.why) || "";
+  return '<div class="hs-now"><div class="hs-tt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>変えたところを歴史に残しました</div>' +
+    '<div class="hs-cs">' + histChips(S.ch) + "</div>" +
+    '<div class="hs-why"><input data-hs-why value="' + esc(why) + '" placeholder="なぜ変えた?(書かなくてもいい)"><button type="button" data-hs-whysave>残す</button></div>' +
+    (S.saved ? '<p class="hs-ok">理由も残しました</p>' : "") + "</div>";
+}
+function histPaneHtml(t){
+  const id = t.def.id, d = t.def, ev = [];
+  histList(id).forEach((x, i) => ev.push(Object.assign({ kind: x.note != null ? "note" : "set", i: i + 1 }, x)));
+  (d.generations || []).forEach(g => { if (g.gen > 1 && g.from) ev.push({ kind: "gen", at: g.from, text: "世代 " + g.gen + " に上げた" + (g.target != null ? "(目標 " + g.target + ")" : "") }); });
+  if (d.created) ev.push({ kind: "made", at: d.created, text: "作った" + ((d.ministries || []).length ? "(" + d.ministries.map(minName).join("・") + ")" : "") });
+  ev.sort((a, b) => (a.at.slice(0, 10) < b.at.slice(0, 10) ? 1 : a.at.slice(0, 10) > b.at.slice(0, 10) ? -1 : (a.kind === "made") - (b.kind === "made") || (b.i || 0) - (a.i || 0) || (a.at < b.at ? 1 : -1)));
+  const TAG = { set: ["設定", ""], note: ["メモ", " n"], gen: ["世代", " g"], made: ["作った", " g"] };
+  const ed = state.histEdit;
+  const row = x => {
+    const [tg, cls] = TAG[x.kind], editing = ed && ed === x.sid;
+    let body = "";
+    if (x.kind === "set") body = '<div class="hs-cs">' + histChips(x.ch || []) + "</div>" +
+      (editing ? "" : x.why ? '<p>' + esc(x.why) + "</p>" : '<button type="button" class="hs-add" data-hs-edit="' + esc(x.sid) + '">＋ 理由を書く</button>');
+    else if (x.kind === "note") body = editing ? "" : "<p>" + esc(x.note).replace(/\n/g, "<br>") + "</p>";
+    else body = "<p>" + esc(x.text) + "</p>";
+    if (editing) body += '<div class="hs-ed"><textarea data-hs-edtext rows="2" placeholder="' + (x.kind === "note" ? "気づいたこと" : "なぜ変えた?") + '">' + esc(x.kind === "note" ? x.note : x.why || "") + '</textarea><div class="hs-edb">' +
+      '<button type="button" class="hs-del" data-hs-del="' + esc(x.sid) + '">消す</button><button type="button" class="hs-cx" data-hs-edit="">やめる</button><button type="button" class="hs-sv" data-hs-edsave="' + esc(x.sid) + '">残す</button></div></div>';
+    const pen = (x.kind === "set" && x.why) || x.kind === "note" ? (editing ? "" : '<button type="button" class="hs-pen" data-hs-edit="' + esc(x.sid) + '" aria-label="書き直す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>') : "";
+    return '<div class="hs-ev k-' + x.kind + '"><div class="hs-dt">' + histWhen(x.at) + '<span class="hs-tag' + cls + '">' + tg + "</span>" + pen + "</div>" + body + "</div>";
+  };
+  const write = ed === "new" ? '<div class="hs-ev k-note hs-newnote"><div class="hs-ed"><textarea data-hs-edtext rows="3" placeholder="気づいたこと(例:朝に入ると目が覚める)"></textarea><div class="hs-edb"><button type="button" class="hs-cx" data-hs-edit="">やめる</button><button type="button" class="hs-sv" data-hs-edsave="new">残す</button></div></div></div>' : "";
+  return '<div class="sq-cardx hs-box"><h5>歴史<small>設定を変えると自動で残る。新しいものが上</small><button type="button" class="hs-write" data-hs-edit="new">＋ 書く</button></h5>' +
+    '<div class="hs-tl">' + write + (ev.length ? ev.map(row).join("") : '<p class="sq-note">まだ何もありません。</p>') + "</div></div>";
+}
+async function histEditSave(sid){
+  const ta = document.querySelector("#tk-detail [data-hs-edtext]"), v = ta ? ta.value.trim() : "", id = state.taskOpen; if (!id) return;
+  if (sid === "new") { if (!v) { state.histEdit = null; renderTaskDetail(); return; } state.histEdit = null; const ne = { at: histNow(), sid: "n" + Date.now().toString(36), note: v }; const p = histCommit(id, h => { if (!h.some(x => x.sid === ne.sid)) h.push(ne); }); renderTaskDetail(); await p; return; }
+  const S = state.histSes;
+  if (S && S.id === id && S.sid === sid) { S.draft = v; state.histEdit = null; const p = histFlush(S, v); renderTaskDetail(); await p; return; }
+  state.histEdit = null;
+  const p = histCommit(id, h => { const i = h.findIndex(x => x.sid === sid); if (i < 0) return; if (h[i].note != null) { if (v) h[i].note = v; else h.splice(i, 1); } else h[i].why = v; });
+  renderTaskDetail(); await p;
+}
+async function histDel(sid){
+  const id = state.taskOpen; if (!id) return; state.histEdit = null;
+  const S = state.histSes; if (S && S.sid === sid) { S.base = histSnap(taskStates().find(x => x.def.id === id)); S.ch = []; S.key = "[]"; S.draft = null; }
+  const p = histCommit(id, h => { const i = h.findIndex(x => x.sid === sid); if (i >= 0) h.splice(i, 1); }); renderTaskDetail(); await p;
+}
+document.addEventListener("click", async e => {
+  if (!e.target.closest) return;
+  const ed = e.target.closest("[data-hs-edit]"); if (ed) { state.histEdit = ed.dataset.hsEdit || null; renderTaskDetail(); const ta = document.querySelector("#tk-detail [data-hs-edtext]"); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } return; }
+  const sv = e.target.closest("[data-hs-edsave]"); if (sv) { await histEditSave(sv.dataset.hsEdsave); return; }
+  const dl = e.target.closest("[data-hs-del]"); if (dl) { await histDel(dl.dataset.hsDel); return; }
+  if (e.target.closest("[data-hs-whysave]")) { const S = state.histSes, inp = document.querySelector("#tk-detail [data-hs-why]"); if (!S || !inp) return; S.draft = inp.value.trim(); S.saved = true; const p = histFlush(S, S.draft); renderTaskDetail(); await p; }
+});
+document.addEventListener("input", e => { if (e.target.matches && e.target.matches("[data-hs-why]") && state.histSes) { state.histSes.draft = e.target.value; state.histSes.saved = false; } });
+// 「残す」を押さずに離れても、理由は残す
+document.addEventListener("change", e => { if (e.target.matches && e.target.matches("[data-hs-why]") && state.histSes) { const S = state.histSes; S.draft = e.target.value.trim(); histFlush(S, S.draft); } });
 /* ───────── 分ける・まとめる・系譜(r136) ─────────
    分けただけ・まとめただけでは、国力は増えも減りもしないようにする:重みは所要時間で分け、まとめるときは足す。
    分ける:元の記録(定着)をそれぞれがそのまま引き継ぐ。まとめる:全部を済ませた日で記録を数え直す */
@@ -5796,7 +5984,7 @@ async function flushAct(){
 }
 
 // タスクの定義を比べて、作った・直したタスクを見つける
-function overlaySnap(){ const o = state.overlay || {}, m = {}; Object.entries(o.tasks || {}).forEach(([k, v]) => m[k] = JSON.stringify(v)); (o.newTasks || []).forEach(t => m["new:" + t.id] = JSON.stringify(t)); return m; }
+function overlaySnap(){ const o = state.overlay || {}, m = {}; Object.entries(o.tasks || {}).forEach(([k, v]) => m[k] = JSON.stringify(v, (kk, vv) => kk === "hist" ? undefined : vv)); (o.newTasks || []).forEach(t => m["new:" + t.id] = JSON.stringify(t)); return m; }
 async function commitOverlay(mutate){
   const status = tkStatus;
   const before = overlaySnap();
