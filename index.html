@@ -729,6 +729,13 @@ body.bd-on{overflow:hidden}
 .bd-tray em{font-style:normal}
 .bd-chip{display:flex;align-items:center;gap:5px;border:1.5px solid #E3DCCD;border-radius:10px;padding:4px 10px;background:#FBF8F1;font:inherit;font-weight:700;font-size:.8rem;color:#26221E;flex:0 0 auto}
 .bd-chip i{width:9px;height:9px;border-radius:3px}.bd-chip.used{opacity:.38}.bd-chip.done{text-decoration:line-through}
+/* r159 数のきっかけ */
+.tgn{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto}
+.tgn-v{display:inline-flex;align-items:baseline;gap:.1rem;font-size:.8rem;color:var(--sub);position:relative;padding-bottom:5px;min-width:3.6rem;justify-content:flex-end}.tgn-v b{font-size:1.15rem;color:var(--ink)}.tgn-v small{margin-left:.15rem}
+.tgn-bar{position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:#EDE6D8;overflow:hidden}.tgn-bar i{display:block;height:100%;background:#C07A00;border-radius:2px}
+.tgn.full .tgn-bar i{background:#3D7A55}.tgn.full .tgn-v b{color:#3D7A55}
+.tgn-p{border:none;background:#C07A00;color:#fff;border-radius:10px;font:inherit;font-weight:800;font-size:.85rem;padding:.35rem .7rem;white-space:nowrap}
+.tgn-m{border:1.5px solid var(--rule);background:#fff;color:var(--sub);border-radius:50%;width:1.8rem;height:1.8rem;font:inherit;font-weight:800;padding:0}
 /* r156 変更の歴史 */
 .hs-now{background:#fff;border:1.5px solid #CFD6EE;border-radius:14px;padding:.55rem .65rem .6rem;margin:0 0 .6rem}
 .hs-tt{display:flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:800;color:#3E4F9A}.hs-tt svg{width:.95rem;height:.95rem}
@@ -1202,7 +1209,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-07 r158";
+const APP_VERSION = "2026-12-07 r159";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1632,10 +1639,12 @@ function normMs(m){
     ngoal: +m.ngoal > 0 ? +m.ngoal : null, dir: ["see", "down", "up", "keep"].includes(m.dir) ? m.dir : "see", line: m.line != null && m.line !== "" && !isNaN(+m.line) ? +m.line : null,
     // 目標を動かす(時刻:early・late、数:up・down)。from の日から数える
     move: ["early", "late", "up", "down"].includes(m.move) ? m.move : "", every: Math.max(1, Math.min(30, +m.every || 3)),
+    qstep: +m.qstep > 0 ? +m.qstep : null,                     // r159 1回に足す量(きっかけの「＋」)
     step: +m.step > 0 ? +m.step : (type === "time" ? 15 : 1), last: m.last != null ? String(m.last) : "", from: m.from || "",
   };
 }
-const msOn = c => c && c.ms && c.ms.type && c.kind === "normal";
+const msOn = c => c && c.ms && c.ms.type && (c.kind === "normal" || (c.kind === "trigger" && c.ms.type === "num"));   // r159 きっかけでも「数(足す)」を使える
+const tgNumOn = c => c && c.kind === "trigger" && c.ms && c.ms.type === "num";
 const msNumOn = t => { if (!t) return false; const c = cfgOf(state.settings, t.def.name); return msOn(c) && c.ms.type === "num"; };
 const msRec = (day, id) => (((state.appLogs[day.slice(0, 7)] || {})[day]) || {})[id] || {};
 // 目標を動かした分(時刻は分、数は数)。from の日から、目標に届いた日が every 日つづくたびに step ずつ。last で止める
@@ -1876,7 +1885,7 @@ function npHtml(t, q){
     return '<div class="qqp np"><div class="np-v"><b>' + msFmt(tot, m.dec) + "</b><small>" + (g ? "/ " + msFmt(g, m.dec) + " " : "") + esc(u) + "</small>" + (q.np.v ? '<em>＋' + msFmt(q.np.v, m.dec) + "</em>" : "") + "</div>" +
       '<div class="np-b">' + adds.map(v => '<button type="button" data-np-add="' + v + '">＋' + msFmt(v, m.dec) + "</button>").join("") + '<button type="button" class="u" data-np-add="' + (-st) + '">−' + msFmt(st, m.dec) + "</button></div>" +
       ((rec.nvs || []).length ? '<p class="np-l">' + rec.nvs.map(a => esc(a[0]) + " ＋" + msFmt(+a[1], m.dec)).join("　") + "</p>" : "") +
-      '<div class="qq-b"><button type="button" class="btn sm" data-np-ok' + (q.np.v > 0 ? "" : " disabled") + ">" + (cur != null ? "足す" : "これで") + "</button>" + x + "</div></div>";
+      '<div class="qq-b"><button type="button" class="btn sm" data-np-ok' + (q.np.v > 0 ? "" : " disabled") + ">" + (cur != null ? "足す" : "これで") + "</button>" + x + (cur != null ? '<button type="button" class="btn ghost sm" data-np-clear>今日の記録を消す</button>' : "") + "</div></div>";
   }
   return '<div class="qqp np"><div class="np-v"><input type="number" inputmode="decimal" step="' + st + '" data-np-in value="' + msFmt(q.np.v, m.dec) + '"><small>' + esc(u) + (g ? " / " + msFmt(g, m.dec) : "") + "</small></div>" +
     '<div class="np-b"><button type="button" data-np-add="' + (-st) + '">−' + msFmt(st, m.dec) + '</button><button type="button" data-np-add="' + st + '">＋' + msFmt(st, m.dec) + "</button></div>" +
@@ -1907,6 +1916,8 @@ async function npCommit(){
     const q = state.qq; if (!q || !q.np) return;
     const a = e.target.closest && e.target.closest("[data-np-add]");
     if (a) { const t = taskStates().find(x => x.def.id === q.id), dec = t ? cfgOf(state.settings, t.def.name).ms.dec : 0; q.np.v = Math.max(0, +((+q.np.v || 0) + (+a.dataset.npAdd)).toFixed(dec)); qqRerender(); return; }
+    if (e.target.closest && e.target.closest("[data-np-clear]")) { const q0 = state.qq; if (!q0) return; const t0 = taskStates().find(x => x.def.id === q0.id); state.qq = null;
+      commitAppLog(q0.day, () => setAppRecord(q0.day, q0.id, { check: t0 ? uncheckValue(q0.day, t0) : null, nv: null, nvs: null, ng: null, ratio: null, qty: null, qual: null, quality: null, did: null, seconds: null })); return; }
     if (e.target.closest && e.target.closest("[data-np-ok]")) { const i = document.querySelector("[data-np-in]"); if (i && i.value !== "") q.np.v = +i.value; npCommit(); }
   });
   document.addEventListener("change", e => { const i = e.target.closest && e.target.closest("[data-np-in]"); if (i && state.qq && state.qq.np) state.qq.np.v = +i.value || 0; });
@@ -2659,6 +2670,23 @@ async function avSetMany(date, id, upd, nSeg){
   const patch = { av, ratio: marked ? Math.round(kept / nSeg * 10000) / 100 : null, check: marked && kept === nSeg ? "完了" : null };
   await commitAppLog(date, () => setAppRecord(date, id, patch));
 }
+// r159 数のきっかけ:「＋」で足す・最後の1回を戻す。合計と目標から出来(割合)を出す。目標に届いたら完了
+async function tgNumAdd(date, id, dir){
+  const t = taskStates().find(x => x.def.id === id); if (!t) return; const c = cfgOf(state.settings, t.def.name), m = c.ms, b = msRec(date, id);
+  const nvs = (b.nvs || []).slice(), q = m.qstep || Math.pow(10, -m.dec);
+  if (dir > 0) nvs.push([nowHM(), q]); else if (nvs.length) nvs.pop(); else return;
+  const v = +nvs.reduce((a, x) => a + (+x[1] || 0), 0).toFixed(m.dec), g = msNumGoal(t, c, date);
+  const patch = nvs.length ? { nv: v, nvs, ng: g || null, check: g && v >= g ? "完了" : null } : { nv: null, nvs: null, ng: null, check: null, ratio: null, qty: null, qual: null, quality: null, did: null };
+  if (nvs.length && g) { const r = Math.min(1, v / g); patch.ratio = qqRound(r * 100); patch.qty = qqRound(r * 50); patch.qual = b.qual != null ? b.qual : 50; patch.quality = qqRound(1 + patch.qual * 0.08); patch.did = v; }
+  await commitAppLog(date, () => setAppRecord(date, id, patch));
+}
+function tgNumHtml(t, c, date){
+  const m = c.ms, id = t.def.id, rec = msRec(date, id), v = msNumToday(rec) || 0, g = msNumGoal(t, c, date), u = msUnit(c, t), q = m.qstep || Math.pow(10, -m.dec), dd = ' data-av-day="' + date + '"';
+  const pc = g ? Math.min(100, v / g * 100) : 0;
+  return '<span class="tgn' + (g && v >= g ? " full" : "") + '"><span class="tgn-v"><b>' + msFmt(v, m.dec) + "</b>" + (g ? "/" + msFmt(g, m.dec) : "") + "<small>" + esc(u) + "</small>" + (g ? '<i class="tgn-bar"><i style="width:' + pc.toFixed(0) + '%"></i></i>' : "") + "</span>" +
+    ((rec.nvs || []).length ? '<button type="button" class="tgn-m" data-tgn="' + esc(id) + ':-1"' + dd + ' title="最後の1回(' + esc((rec.nvs[rec.nvs.length - 1] || [])[0] || "") + ')を戻す">−</button>' : "") +
+    '<button type="button" class="tgn-p" data-tgn="' + esc(id) + ':1"' + dd + ">＋" + msFmt(q, m.dec) + esc(u) + "</button></span>";
+}
 // 回数が決まっていないきっかけ:できた・忘れたを数える(どちらも0なら記録を消す = 該当しない)
 async function tgCount(date, id, k, d){
   const rec = avRec(date, id), av = Object.assign({}, rec.av || {});
@@ -2676,6 +2704,8 @@ function kindTap(e){
       const segs = avSegs(c), nowM = nowMinutes(), ds = toMin((state.settings.dayStart) || "04:00") || 240, nm = nowM < ds ? nowM + 1440 : nowM, marks = (avRec(date, id).av || {}).segs || [], upd = {};
       segs.forEach((g, i) => { if ((marks[i] ?? null) === null && nm >= g.s) upd[i] = true; });
       state.avOpen = true; avSetMany(date, id, upd, segs.length); return true; }
+    const tgn = e.target.closest("[data-tgn]");
+    if (tgn) { const [id, d] = tgn.dataset.tgn.split(":"), date = tgn.dataset.avDay || (state.tasksDoc || {}).date || taskDay(); tgNumAdd(date, id, +d); return true; }
     const tga = e.target.closest("[data-tg-add], [data-tg-undo]");
     if (tga) { const [id, k] = (tga.dataset.tgAdd || tga.dataset.tgUndo).split(":"), date = tga.dataset.avDay || (state.tasksDoc || {}).date || taskDay();
       tgCount(date, id, k, tga.dataset.tgAdd ? 1 : -1); return true; }
@@ -2927,7 +2957,8 @@ function trigHtml(plan, date){
     const tk = taskByName(x.task.name), id = tk ? tk.def.id : x.task.name, rec = avRec(date, id), av = rec.av || {}, c = x.c;
     const yv = tk && (tk.days || []).find(d => d.date === y), yBroke = yv && yv.ratio !== null && yv.ratio !== undefined && yv.ratio < 1;
     let right = "";
-    if (c.trigN > 0) {
+    if (tgNumOn(c) && tk) { const v = msNumToday(rec) || 0, g = msNumGoal(tk, c, date); allN++; if (g && v >= g) okN++; right = tgNumHtml(tk, c, date); }
+    else if (c.trigN > 0) {
       const names = trigSegNames(c), marks = av.segs || [];
       right = '<span class="av-pills">' + names.map((nm, i) => { const m = marks[i] ?? null; allN++; if (m === true) okN++;
         return '<span class="av-pw"><button type="button" class="av-pill kp" data-av-cyc="' + esc(id) + ":" + i + '" title="' + esc(nm) + '(押すたびに 未→できた→忘れた)">' + kSym("trigger", m === true ? "ok" : m === false ? "ng" : "off", 26) + '</button><small class="av-pt">' + esc(nm) + "</small></span>"; }).join("") + "</span>";
@@ -4058,7 +4089,7 @@ function waveKey(def, label){ return (((def.ministries || [])[0]) || "所属な�
 function effectiveDef(def){
   const ov = (state.overlay.tasks || {})[def.id] || {};
   const out = window.TaskEngine.mergeOverlay(def, ov, taskDay());
-  { const c = cfgOf(state.settings || {}, out.name); if (c.kind === "trigger" && !(c.trigN > 0)) out.emptyNA = true; }   // 回数が決まっていないきっかけ:付けなかった日は該当しない
+  { const c = cfgOf(state.settings || {}, out.name); if (c.kind === "trigger" && !(c.trigN > 0) && !tgNumOn(c)) out.emptyNA = true; }   // 回数が決まっていないきっかけ:付けなかった日は該当しない
   const urls = state.overlay.waveUrls || {};
   out.waves = (out.waves || []).map(w => ({ label: w.label, key: waveKey(out, w.label), url: urls[waveKey(out, w.label)] || w.url || "" }));
   return out;
@@ -4903,6 +4934,8 @@ function renderTodayRecords(list){
   const kc = t => cfgOf(state.settings, t.def.name), isK = t => kc(t).kind !== "normal";
   const kindRow = t => {
     const c = kc(t), id = t.def.id, rec = (t.row && t.row.rec) || {}, sts = kindStates(c, rec, day, yday), varT = c.kind === "trigger" && !(c.trigN > 0), ok = sts.filter(x => x === "ok").length;
+    if (tgNumOn(c)) return '<div class="rec" data-recrow="' + esc(id) + '"><span class="tz2 kz" style="--k:' + KIND_COL.trigger + '" title="きっかけ">' + kindIc("trigger", 15) + '</span><div class="rn">' + nameHtml(t.def.name) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) +
+        "<small>" + esc(trigLab(c)) + "</small></div>" + tgNumHtml(t, c, day) + '<button type="button" class="more rmore" data-record="' + esc(id) + '" aria-label="記録">' + rmIc("dots") + "</button></div>";
     const sub = c.kind === "trigger" ? trigLab(c) + (sts.length ? " ・ " + sts.length + "回中" + ok + "回" : varT ? (yday ? " ・ 来なかった" : " ・ 付けなければ該当しない") : "") : sts.length + "区切り中" + ok + "つ";
     const yr = !yday && (t.days || []).find(d => d.date === addDays(day, -1)), yB = yr && yr.ratio !== null && yr.ratio !== undefined && yr.ratio < 1;
     let h = '<div class="rec" data-recrow="' + esc(id) + '"><span class="tz2 kz" style="--k:' + KIND_COL[c.kind] + '" title="' + KIND_NAME[c.kind] + '">' + kindIc(c.kind, 15) + '</span><div class="rn">' + nameHtml(t.def.name) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) + "<small>" + esc(sub) + "</small></div>" +
@@ -5201,6 +5234,17 @@ const PLACE_IC = { 机: '<rect x="3" y="8" width="18" height="3" rx="1"/><path d
   外: '<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.5-6 2.5 2v4M9 11l3-3 3 3 3 1M12 8l-1.5 5"/>', ベッド: '<path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>', 階段: '<path d="M4 20h4v-4h4v-4h4V8h4"/>', どこでも: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16"/>' };
 const PLACE_COL = ["#2F5DA8", "#3D7A55", "#3E8A9A", "#C0612A", "#6E665C", "#7A5BA8", "#8A7A2E", "#A8476F"];
 // r148 種類:場所と同じタイルで選ぶ。種類ごとに、その下の欄が替わる
+// r159 きっかけ:のこすもの(しるし / 数を足す)。数なら、来るたびに「＋」で足して、1日の目標に近づける
+function tgNumCard(t, c){
+  const m = c.ms, on = tgNumOn(c), st = Math.pow(10, -m.dec), g = m.ngoal, q = m.qstep || st, u = m.unit || "";
+  let h = '<div class="sq-cardx"><h5>来たら のこすもの</h5>' + msSeg([["", "しるし", "できた・忘れた", !on], ["num", "数を足す", "1日の合計", on]], 'data-ms-set="type" data-v');
+  if (on) h += '<div class="ms-nm"><input data-ms-k="label" value="' + esc(m.label) + '" placeholder="野菜"><input class="u" data-ms-k="unit" value="' + esc(u) + '" placeholder="皿"></div>' +
+    '<div class="sq-two" style="margin-top:.4rem"><div class="sq-card"><h5>1日の目標</h5>' + (g ? msStp(msFmt(g, m.dec), esc(u), 'data-ms-set="ngoal" data-v="' + Math.max(st, +(g - st).toFixed(m.dec)) + '"', 'data-ms-set="ngoal" data-v="' + +(g + st).toFixed(m.dec) + '"')
+        : '<div class="ms-chips"><input type="number" inputmode="decimal" min="0" step="' + st + '" data-ms-k="ngoal" placeholder="目標"></div>') + "</div>" +
+      '<div class="sq-card"><h5>1回に足す量</h5>' + msStp(msFmt(q, m.dec), esc(u), 'data-ms-set="qstep" data-v="' + Math.max(st, +(q - st).toFixed(m.dec)) + '"', 'data-ms-set="qstep" data-v="' + +(q + st).toFixed(m.dec) + '"') + "</div></div>" +
+    '<div class="ms-say">' + esc(trigLab(c)) + "、「＋" + msFmt(q, m.dec) + esc(u) + "」を押して足す。" + (g ? "<b>" + msFmt(g, m.dec) + esc(u) + "</b>で満点、足りなければその割合。何も付けなかった日は 0。" : "目標を決めると、何割できたかが出来に入る。") + "</div>" + msGraphHtml(t);
+  return h + "</div>";
+}
 function sqKindHtml(t, c, sky, places){
   const k = c.kind || "normal";
   const tiles = '<div class="sq-kinds">' + ["normal", "nodo", "trigger", "always"].map(v => '<button type="button" class="sq-pl' + (k === v ? " on" : "") + '" style="--pc:' + KIND_COL[v] + '" data-sq-kind="' + v + '" aria-pressed="' + (k === v) + '"><i>' + kindIc(v, 22) + "</i>" + KIND_NAME[v] + "</button>").join("") + "</div>";
@@ -5212,9 +5256,10 @@ function sqKindHtml(t, c, sky, places){
     const varT = !(c.trigN > 0);
     return tiles + '<div class="sq-cardx"><h5>きっかけ</h5><div class="sq-ift"><span class="w">もし</span><input data-sq-k="trigger" value="' + esc(c.trigger) + '" placeholder="外食した"><span class="w">ら</span></div>' +
       '<div class="sq-sugs">' + sugs.map(v => '<button type="button" data-sq-set="trigger" data-v="' + esc(v) + '"' + (v === c.trigger ? ' class="on"' : "") + ">" + esc(v) + "</button>").join("") + "</div></div>" +
+      tgNumCard(t, c) + (tgNumOn(c) ? '<div class="sq-two"><div class="sq-card" style="grid-column:1/-1"><h5>どれくらい(1回ぶん)' + udot + "</h5>" + dialHtml(c.min) + "</div></div>" + '<div class="sq-places">' + places + "</div>" :
       '<div class="sq-two"><div class="sq-card" style="--k:' + KIND_COL.trigger + '"><h5>1日に来る回数</h5><div class="sq-seg2"><button type="button" data-sq-set="trigN" data-v="' + (c.trigN > 0 ? c.trigN : 3) + '"' + (varT ? "" : ' class="on"') + '>決まっている</button><button type="button" data-sq-set="trigN" data-v="0"' + (varT ? ' class="on"' : "") + ">決まっていない</button></div>" +
         (varT ? '<p class="sq-hint2">付けなかった日は 該当しない</p>' : '<div class="sq-n"><button type="button" data-sq-set="trigN" data-v="' + Math.max(1, c.trigN - 1) + '">−</button><b>' + c.trigN + '</b>回<button type="button" data-sq-set="trigN" data-v="' + Math.min(6, c.trigN + 1) + '">＋</button></div><input class="sq-nm" data-sq-k="trigNames" value="' + esc(c.trigNames) + '" placeholder="呼び名(例:朝・昼・夜)"><p class="sq-hint2">押さなかった回は、日が終わると ✕</p>') + "</div>" +
-      '<div class="sq-card"><h5>どれくらい(' + (varT ? "1回ぶん" : "1日ぶん") + ")" + udot + "</h5>" + dialHtml(c.min) + "</div></div>" + '<div class="sq-places">' + places + "</div>";
+      '<div class="sq-card"><h5>どれくらい(' + (varT ? "1回ぶん" : "1日ぶん") + ")" + udot + "</h5>" + dialHtml(c.min) + "</div></div>" + '<div class="sq-places">' + places + "</div>");
   }
   // しない・ずっとやる:守る(意識する)時間と区切り
   const segs = avSegs(c), X = m => Math.max(0, Math.min(100, ((m % 1440) + (m >= 1440 && m % 1440 === 0 ? 1440 : 0)) / 1440 * 100));
@@ -5257,16 +5302,16 @@ function histSnap(t){
   put("固定の時刻", c.fixed); put("このタスクだけの枠", hsRange(c.winStart, c.winEnd)); put("時刻を決めるタスク", c.timeBy);
   put("価値", c.priority ? (c.priority > 0 ? "+" : "") + c.priority : ""); put("集中の型", c.mode); put("この後に続ける", c.next);
   put("ながら", c.nagara ? HS_NAG[c.nagara] : ""); put("一緒にやりたい", c.pair); put("一緒にしない", c.avoid); put("要石", c.keystone ? "あり" : "");
-  if (c.kind === "trigger") { put("きっかけ", c.trigger); put("1日に来る回数", c.trigN ? c.trigN + "回" : "決まっていない"); put("呼び名", c.trigNames); }
+  if (c.kind === "trigger") { put("きっかけ", c.trigger); if (!tgNumOn(c)) put("1日に来る回数", c.trigN ? c.trigN + "回" : "決まっていない"); put("呼び名", c.trigNames); }
   if (c.kind === "nodo" || c.kind === "always") { put(c.kind === "nodo" ? "守る時間" : "意識する時間", hsRange(c.avStart, c.avEnd)); put("区切り", c.avSeg); put("代わりに", c.instead); }
-  if (c.kind === "normal") {
+  if (c.kind === "normal" || tgNumOn(c)) {
     put("のこすもの", m.type === "time" ? "時刻で測る" : m.type === "num" ? "数で測る" : "");
     if (m.type === "time") {
       put("時刻の目標", ({ plan: "計画の時刻", fixed: "決めた時刻" + (m.fixed ? " " + m.fixed : ""), win: "枠", none: "なし" })[m.goal] + (m.goal === "none" ? "" : m.by === "at" ? "ちょうど" : "まで"));
       put("測る時刻", m.at === "start" ? "始めた時刻" : "終えた時刻"); put("0点になるずれ", m.zero ? m.zero + "分" : "");
       put("曜日ごとの時刻", Object.keys(m.wd).filter(k => m.wd[k]).map(k => k + " " + m.wd[k]));
     }
-    if (m.type === "num") { put("数えるもの", (m.label || "") + (m.unit ? "(" + m.unit + ")" : "")); put("数の目標", m.ngoal != null ? m.ngoal + (m.unit || "") : ""); }
+    if (m.type === "num") { put("数えるもの", (m.label || "") + (m.unit ? "(" + m.unit + ")" : "")); put("数の目標", m.ngoal != null ? m.ngoal + (m.unit || "") : ""); if (tgNumOn(c)) put("1回に足す量", (m.qstep || 1) + (m.unit || "")); }
     if (m.type && m.move) put("目標を動かす", ({ early: "早める", late: "遅らせる", up: "上げる", down: "下げる" })[m.move] + " " + m.every + "日ごとに" + m.step + (m.type === "time" ? "分" : m.unit || "") + (m.last ? "(" + m.last + "まで)" : ""));
   }
   put("実行間隔", d.interval || "毎日"); put("重み", d.weight != null && d.weight !== "" ? +d.weight : 1); put("攻守", d.stance); put("型", d.kind);
@@ -6833,6 +6878,7 @@ function bind(){
     if (tk && tk.row) {
       const today = taskDay(), id = tk.def.id;
       const before = (((state.appLogs[today.slice(0, 7)] || {})[today] || {})[id] || {}).check || null;
+      if (u && msNumOn(tk) && cfgOf(state.settings, tk.def.name).ms.agg === "sum") { if (state.qq && state.qq.id === id && state.qq.where === "today") { state.qq = null; renderToday(); return; } qqOpen(id, "today", today); return; }   // r159 足す数は、済んだあとも押せば足せる
       if (u) { restore(); save(() => commitAppLog(today, () => setAppRecord(today, id, { check: uncheckValue(today, tk) }))); return; }
       // 量と質を付ける欄を開く(もう一度押すと閉じる)。両方入れると完了になる
       if (state.qq && state.qq.id === id && state.qq.where === "today") { state.qq = null; renderToday(); return; }
@@ -7110,7 +7156,7 @@ function bind(){
     if (e.target.matches && e.target.matches("[data-sp-min]")) { renderTaskDetail(); return; }
     const name = (taskStates().find(x => x.def.id === state.taskOpen) || { def: {} }).def.name; if (!name) return;
     const mk = e.target.closest && e.target.closest("[data-ms-k]");
-    if (mk) { const key = mk.dataset.msK, v = mk.value.trim(); msSave(name, m => { m[key] = key === "ngoal" ? (+v > 0 ? +v : null) : v; }); return; }
+    if (mk) { const key = mk.dataset.msK, v = mk.value.trim(); msSave(name, m => { m[key] = key === "ngoal" || key === "qstep" ? (+v > 0 ? +v : null) : v; }); return; }
     const mwt = e.target.closest && e.target.closest("[data-ms-wdt]");
     if (mwt) { const d0 = mwt.dataset.msWdt, v = mwt.value.trim(); msSave(name, m => { m.wd = Object.assign({}, m.wd || {}); if (v) m.wd[d0] = v; else delete m.wd[d0]; }); return; }
     const mwa = e.target.closest && e.target.closest("[data-ms-with-add]");
@@ -7165,7 +7211,7 @@ function bind(){
         return; }
       const spl = e.target.closest("[data-sq-place]"); if (spl) { sqSave(nm, () => { ensureTask(nm).place = spl.dataset.sqPlace; }); return; }
       const mse = e.target.closest("[data-ms-set]");
-      if (mse) { const k = mse.dataset.msSet, v0 = mse.dataset.v; msSave(nm, m => { const v = ["zero", "every", "step", "dec", "ngoal"].includes(k) ? +v0 : v0; m[k] = v; if (k === "move") m.from = v ? taskDay() : ""; }); return; }
+      if (mse) { const k = mse.dataset.msSet, v0 = mse.dataset.v; msSave(nm, m => { const v = ["zero", "every", "step", "dec", "ngoal", "qstep"].includes(k) ? +v0 : v0; m[k] = v; if (k === "type" && v === "num") { m.what = "act"; m.agg = "sum"; } if (k === "move") m.from = v ? taskDay() : ""; }); return; }
       const miv = e.target.closest("[data-ms-iv]");
       if (miv) { const st = document.getElementById("sq-status"); await tgSetApply([tcur.def.id], { interval: miv.dataset.msIv }); renderTaskDetail(); renderToday(); const st2 = document.getElementById("sq-status"); if (st2) st2.textContent = "保存しました"; return; }
       const mgn = e.target.closest("[data-ms-gn]"); if (mgn) { state.msGraphN = +mgn.dataset.msGn; renderTaskDetail(); return; }
