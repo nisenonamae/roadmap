@@ -673,6 +673,39 @@ details.ck-bulk2>summary::-webkit-details-marker{display:none}details.ck-bulk2 .
 .sq-card,.sq-cardx{border:1px solid var(--rule);border-radius:14px;padding:.45rem .55rem;background:var(--sheet)}
 .sq-card h5,.sq-cardx h5{display:flex;align-items:center;gap:.3rem;margin:0 0 .25rem;font-size:.7rem;color:var(--sub);font-weight:700}
 .sq-cardx{margin-bottom:.55rem;padding:.55rem .65rem}
+/* r157 整理の板 */
+#bd-tab{flex:0 0 auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:.35rem .7rem!important;color:var(--ink)!important;font-size:.66rem!important;border-left:1px solid var(--rule)!important}
+#bd-tab .bd-th{display:block;line-height:0}
+#bd{position:fixed;inset:0;z-index:95;background:#FBF8F1;display:flex;flex-direction:column}#bd[hidden]{display:none}
+body.bd-on{overflow:hidden}
+.bd-top{display:flex;align-items:center;gap:.6rem;padding:.55rem .9rem;background:#26221E;color:#fff;flex-wrap:wrap}
+.bd-top>svg{width:1.15rem;height:1.15rem}.bd-top b{font-size:1rem}.bd-top small{opacity:.72;font-size:.74rem}.bd-top .sp{flex:1}
+.bd-top button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;font:inherit;font-size:.76rem;padding:.3rem .7rem}
+.bd-top .bd-clr.sure{background:#C8362B;border-color:#C8362B;font-weight:800}
+.bd-top .bd-close{width:2rem;height:2rem;border-radius:50%;padding:0;display:grid;place-items:center}.bd-top .bd-close svg{width:1rem;height:1rem}
+.bd-pv{font-size:.8rem;background:#E0A43A;color:#26221E;border-radius:8px;padding:.15rem .5rem;font-weight:700}
+.bd-main{flex:1;display:flex;min-height:0;position:relative}
+.bd-tools{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;margin:10px 0 10px 10px;background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.1);align-self:flex-start;max-height:calc(100% - 20px);overflow:auto;z-index:2}
+.bd-t{width:46px;border:none;background:none;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 4px;color:#6E665C;font:inherit;font-size:.58rem}
+.bd-t svg{width:21px;height:21px}.bd-t.on{background:#26221E;color:#fff}.bd-t:disabled{opacity:.3}
+.bd-sep{display:block;width:30px;height:1px;background:#EDE8DE;margin:3px 0}
+.bd-c{width:24px;height:24px;border-radius:50%;border:none;margin:2px 0;padding:0}.bd-c.on{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #26221E}
+.bd-w{width:34px;height:26px;border:none;background:none;border-radius:8px;display:grid;place-items:center;padding:0}.bd-w i{display:block;border-radius:50%;background:#26221E}.bd-w.on{background:#EEE8DC}
+.bd-stage{flex:1;position:relative;overflow:hidden;margin:10px}
+.bd-paper{position:absolute;top:0;width:1600px;height:1000px;transform-origin:0 0;background:#FFFDF8 radial-gradient(circle,#DDD5C5 1.3px,transparent 1.6px) 0 0/32px 32px;border-radius:14px;box-shadow:0 0 0 1px #E9E2D3;touch-action:none;user-select:none;-webkit-user-select:none}
+.bd-paper.tool-pen{cursor:crosshair}.bd-paper.tool-text{cursor:text}.bd-paper.tool-erase{cursor:cell}.bd-paper.tool-move .bd-x,.bd-paper.tool-move .bd-k{cursor:grab}
+.bd-svg{position:absolute;left:0;top:0}
+.bd-x{position:absolute;font-weight:700;white-space:pre;line-height:1.35}
+.bd-paper.tool-text .bd-x:hover{outline:2px dashed #CFD6EE;outline-offset:3px}
+.bd-k{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border:2.5px solid #26221E;border-radius:14px;padding:8px 15px;font-weight:800;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.12);white-space:nowrap}
+.bd-k i{width:13px;height:13px;border-radius:4px}.bd-k small{font-weight:500;color:#9A9184;font-size:17px}
+.bd-k.done{opacity:.5;text-decoration:line-through;text-decoration-thickness:2px}.bd-k .bd-ok{font-size:15px;background:#3D8A5A;color:#fff;border-radius:6px;padding:1px 6px;text-decoration:none}
+.bd-paper.tool-erase .bd-x:hover,.bd-paper.tool-erase .bd-k:hover{opacity:.35}
+.bd-ta{position:absolute;font:inherit;font-weight:700;line-height:1.35;border:none;border-bottom:3px solid #3E4F9A;background:rgba(255,255,255,.85);outline:none;resize:none;overflow:hidden;padding:0 4px;min-width:220px}
+.bd-tray{display:flex;align-items:center;gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #EDE8DE;overflow-x:auto;font-size:.74rem;color:#6E665C;white-space:nowrap}
+.bd-tray em{font-style:normal}
+.bd-chip{display:flex;align-items:center;gap:5px;border:1.5px solid #E3DCCD;border-radius:10px;padding:4px 10px;background:#FBF8F1;font:inherit;font-weight:700;font-size:.8rem;color:#26221E;flex:0 0 auto}
+.bd-chip i{width:9px;height:9px;border-radius:3px}.bd-chip.used{opacity:.38}.bd-chip.done{text-decoration:line-through}
 /* r156 変更の歴史 */
 .hs-now{background:#fff;border:1.5px solid #CFD6EE;border-radius:14px;padding:.55rem .65rem .6rem;margin:0 0 .6rem}
 .hs-tt{display:flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:800;color:#3E4F9A}.hs-tt svg{width:.95rem;height:.95rem}
@@ -1146,7 +1179,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-07 r156";
+const APP_VERSION = "2026-12-07 r157";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -6704,12 +6737,12 @@ function showView(name){
   if (name === "plan") renderPlan();
   if (name === "settings") renderSettings();
   if (name === "tasks" || name === "check") renderTasks();
-  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === name)));
+  document.querySelectorAll("nav.tabs button[data-view]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.view === name)));
   window.scrollTo(0, 0);
 }
 
 function bind(){
-  document.querySelectorAll("nav.tabs button").forEach(b =>
+  document.querySelectorAll("nav.tabs button[data-view]").forEach(b =>
     b.addEventListener("click", () => showView(b.dataset.view)));
 
   // 今日:タップで済み/戻す
@@ -7725,6 +7758,195 @@ function boot(){
     showView("connect");
   }
 }
+
+/* ───────── 整理の板(r157) ─────────
+   今やること・順番を手書きでまとめる板。下のタブの右端から開く(ほかの項目にかぶらない)。
+   描いたものは roadmap/board.json に残る(ほかの端末にも)。まっさらにしたときだけ消え、前の板は1つ取っておく。
+   板の中は 1600×1000 の座標。画面に合わせて縮める */
+const BOARD_PATH = "roadmap/board.json", KEY_BOARD = "roadmap-board";
+const BD_W = 1600, BD_H = 1000, BD_COLS = ["#26221E", "#C8362B", "#3E4F9A", "#3D8A5A"], BD_WS = [3, 5, 10];
+const BD = { doc: null, sha: null, loaded: false, open: false, tool: "pen", col: 0, wid: 1, undo: [], redo: [], drag: null, edit: null, view: "now", saveT: 0, busy: false };
+function bdDoc(){ if (!BD.doc) { BD.doc = lsGet(KEY_BOARD, null) || { version: 1, items: [], prev: null, at: "" }; BD.doc.items = BD.doc.items || []; } return BD.doc; }
+async function bdLoad(){
+  if (BD.loaded || !state.conn) return; BD.loaded = true;
+  try { const r = await readJson(BOARD_PATH); if (r.data && (!BD.doc || !BD.dirty || (r.data.at || "") > (BD.doc.at || ""))) { BD.doc = r.data; BD.doc.items = BD.doc.items || []; lsSet(KEY_BOARD, BD.doc); } BD.sha = r.sha; }
+  catch (e) { BD.loaded = false; }
+  bdRender(); bdThumb();
+}
+function bdChanged(){
+  const d = bdDoc(); d.at = new Date().toISOString(); BD.dirty = true; lsSet(KEY_BOARD, d); bdThumb();
+  clearTimeout(BD.saveT); BD.saveT = setTimeout(bdSave, 1200);
+}
+async function bdSave(){
+  if (!state.conn) return; if (BD.busy) { BD.saveT = setTimeout(bdSave, 800); return; }
+  BD.busy = true; const st = document.getElementById("bd-st");
+  try {
+    for (let k = 0; k < 3; k++) {
+      try { BD.sha = await writeJson(BOARD_PATH, BD.doc, BD.sha); BD.dirty = false; if (st) st.textContent = "残しました"; break; }
+      catch (e) { if ((e.status === 409 || e.status === 422) && k < 2) { const r = await readJson(BOARD_PATH); BD.sha = r.sha; continue; } throw e; }   // いちばん新しく描いたほうを残す
+    }
+  } catch (e) { if (st) st.textContent = "この端末には残っています(つながったら送ります)"; }
+  finally { BD.busy = false; }
+}
+function bdPush(){ BD.undo.push(JSON.stringify(bdDoc().items)); if (BD.undo.length > 80) BD.undo.shift(); BD.redo = []; }
+function bdUndo(){ if (!BD.undo.length) return; BD.redo.push(JSON.stringify(bdDoc().items)); bdDoc().items = JSON.parse(BD.undo.pop()); BD.edit = null; bdChanged(); bdRender(); }
+function bdRedo(){ if (!BD.redo.length) return; BD.undo.push(JSON.stringify(bdDoc().items)); bdDoc().items = JSON.parse(BD.redo.pop()); bdChanged(); bdRender(); }
+const bdId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+// 今日のタスク(済んだかどうかも)。済んだものは板の上でも薄くなる
+function bdToday(){
+  const doc = state.tasksDoc; if (!doc) return [];
+  const done = getDone(doc.date);
+  try { for (const t of taskStates()) if (t.row && window.TaskEngine.DONE.has(t.check)) { done.add(t.def.name); (t.def.aliases || []).forEach(a => done.add(a)); } } catch (e) {}
+  return (doc.tasks || []).filter(x => x && x.name && x.check !== "今日は該当しない").map(x => { const tk = taskByName(x.name); return { name: x.name, done: done.has(x.name), col: minColor(((tk && tk.def.ministries) || x.ministries || [])[0] || "") }; });
+}
+const bdPath = p => p.length ? "M" + p.map(q => q[0] + " " + q[1]).join(" L") : "";
+function bdSmooth(p){   // 手のぶれを少しならした線(2点の中点を通る曲線)
+  if (p.length < 3) return bdPath(p);
+  let d = "M" + p[0][0] + " " + p[0][1];
+  for (let i = 1; i < p.length - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; d += " Q" + p[i][0] + " " + p[i][1] + " " + mx.toFixed(1) + " " + my.toFixed(1); }
+  const l = p[p.length - 1]; return d + " L" + l[0] + " " + l[1];
+}
+function bdItemsHtml(items, live){
+  const today = new Map(bdToday().map(x => [x.name, x]));
+  let svg = "", html = "";
+  items.forEach((it, i) => {
+    if (it.t === "s") svg += '<path d="' + bdSmooth(it.p) + '" stroke="' + it.c + '" stroke-width="' + it.w + '" data-bi="' + i + '"/>';
+    else if (it.t === "x") { if (live && BD.edit === it.id) return; html += '<div class="bd-x" data-bi="' + i + '" style="left:' + it.x + "px;top:" + it.y + "px;color:" + it.c + ";font-size:" + (it.z || 26) + 'px">' + esc(it.s).replace(/\n/g, "<br>") + "</div>"; }
+    else if (it.t === "k") { const td = today.get(it.name), tk = taskByName(it.name), mn = tk ? cfgOf(state.settings, tk.def.name).min : null;
+      html += '<div class="bd-k' + (td && td.done ? " done" : "") + '" data-bi="' + i + '" style="left:' + it.x + "px;top:" + it.y + 'px"><i style="background:' + ((td && td.col) || minColor(((tk && tk.def.ministries) || [])[0] || "")) + '"></i>' + esc(it.name) + (mn ? "<small>" + (mn < 60 ? mn + "分" : Math.round(mn / 6) / 10 + "時間") + "</small>" : "") + (td && td.done ? '<b class="bd-ok">済</b>' : "") + "</div>"; }
+  });
+  return { svg, html };
+}
+function bdHtml(){
+  const d = bdDoc(), prev = BD.view === "prev" && d.prev, items = prev ? d.prev.items : d.items, { svg, html } = bdItemsHtml(items, !prev);
+  const ic = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>";
+  const T = [["pen", "ペン", ic('<path d="M4 20h4L19 9l-4-4L4 16z"/>')], ["text", "文字", ic('<path d="M5 6h14M12 6v13"/>')], ["erase", "消しゴム", ic('<path d="M16 4l5 5-9 9H7l-3-3z"/><path d="M8 20h12"/>')], ["move", "動かす", ic('<path d="M5 3l14 9-6 1-3 6z"/>')]];
+  const placed = new Set(d.items.filter(x => x.t === "k").map(x => x.name)), tday = bdToday();
+  const ed = BD.edit && d.items.find(x => x.id === BD.edit);
+  return '<div class="bd-top">' + ic('<path d="M4 20h4L19 9l-4-4L4 16z"/>') + "<b>整理の板</b>" +
+      (prev ? '<span class="bd-pv">前の板(' + esc((d.prev.at || "").slice(5, 10).replace("-", "/")) + ' まで)を見ています</span><button type="button" data-bd-view="now">今の板にもどる</button><button type="button" data-bd-restore>この板に戻す</button>'
+        : '<small id="bd-st">' + (BD.dirty ? "残しています…" : "描いたものはそのまま残る(ほかの端末にも)") + "</small>") +
+      '<span class="sp"></span>' + (!prev && d.prev ? '<button type="button" data-bd-view="prev">前の板</button>' : "") +
+      (!prev ? '<button type="button" class="bd-clr' + (BD.clr ? " sure" : "") + '" data-bd-clear>' + (BD.clr ? "本当に まっさらにする" : "まっさらにする") + "</button>" : "") +
+      '<button type="button" class="bd-close" data-bd-close aria-label="閉じる">' + ic('<path d="M6 6l12 12M18 6L6 18"/>') + "</button></div>" +
+    '<div class="bd-main">' + (prev ? "" : '<div class="bd-tools">' + T.map(([k, l, s]) => '<button type="button" class="bd-t' + (BD.tool === k ? " on" : "") + '" data-bd-tool="' + k + '" title="' + l + '">' + s + "<span>" + l + "</span></button>").join("") +
+        '<i class="bd-sep"></i>' + BD_COLS.map((c, i) => '<button type="button" class="bd-c' + (BD.col === i ? " on" : "") + '" data-bd-col="' + i + '" style="background:' + c + '" aria-label="色"></button>').join("") +
+        '<i class="bd-sep"></i>' + BD_WS.map((w, i) => '<button type="button" class="bd-w' + (BD.wid === i ? " on" : "") + '" data-bd-wid="' + i + '" aria-label="太さ"><i style="width:' + (w + 3) + "px;height:" + (w + 3) + 'px"></i></button>').join("") +
+        '<i class="bd-sep"></i><button type="button" class="bd-t" data-bd-undo title="ひとつ戻す"' + (BD.undo.length ? "" : " disabled") + ">" + ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>') + "<span>戻す</span></button>" +
+        '<button type="button" class="bd-t" data-bd-redo title="やり直す"' + (BD.redo.length ? "" : " disabled") + ">" + ic('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>') + "<span>進む</span></button></div>") +
+      '<div class="bd-stage"><div class="bd-paper tool-' + (prev ? "view" : BD.tool) + '" id="bd-paper"><svg class="bd-svg" viewBox="0 0 ' + BD_W + " " + BD_H + '" width="' + BD_W + '" height="' + BD_H + '"><g fill="none" stroke-linecap="round" stroke-linejoin="round">' + svg + '<path id="bd-live" d=""/></g></svg>' + html +
+        (ed ? '<textarea class="bd-ta" id="bd-ta" style="left:' + ed.x + "px;top:" + ed.y + "px;color:" + ed.c + ";font-size:" + (ed.z || 26) + 'px" rows="1" placeholder="ここに書く">' + esc(ed.s) + "</textarea>" : "") + "</div></div></div>" +
+    (prev ? "" : '<div class="bd-tray"><span>今日のタスクを板に置く</span>' + (tday.length ? tday.map(x => '<button type="button" class="bd-chip' + (placed.has(x.name) ? " used" : "") + (x.done ? " done" : "") + '" data-bd-put="' + esc(x.name) + '"><i style="background:' + x.col + '"></i>' + esc(x.name) + "</button>").join("") : '<em>今日のタスクがまだ届いていません</em>') + "</div>");
+}
+function bdFit(){
+  const st = document.querySelector("#bd .bd-stage"), pp = document.getElementById("bd-paper"); if (!st || !pp) return;
+  const s = Math.min(st.clientWidth / BD_W, st.clientHeight / BD_H); BD.scale = s;
+  pp.style.transform = "scale(" + s + ")"; pp.style.left = Math.max(0, (st.clientWidth - BD_W * s) / 2) + "px";
+}
+function bdRender(){
+  const el = document.getElementById("bd"); if (!el || !BD.open) return;
+  el.innerHTML = bdHtml(); bdFit();
+  const ta = document.getElementById("bd-ta"); if (ta) { bdGrow(ta); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+}
+function bdGrow(ta){ ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; ta.style.width = "auto"; ta.style.width = Math.max(220, Math.min(900, ta.scrollWidth + 12)) + "px"; }
+function bdOpen(){
+  let el = document.getElementById("bd"); if (!el) { el = document.createElement("div"); el.id = "bd"; document.body.appendChild(el); }
+  BD.open = true; BD.view = "now"; BD.clr = false; el.hidden = false; document.body.classList.add("bd-on"); bdRender(); bdLoad();
+}
+function bdClose(){ bdCommitText(); BD.open = false; const el = document.getElementById("bd"); if (el) { el.hidden = true; el.innerHTML = ""; } document.body.classList.remove("bd-on"); if (BD.dirty) { clearTimeout(BD.saveT); bdSave(); } }
+function bdPt(e){ const pp = document.getElementById("bd-paper"), r = pp.getBoundingClientRect(), s = BD.scale || 1; return [Math.round((e.clientX - r.left) / s * 10) / 10, Math.round((e.clientY - r.top) / s * 10) / 10]; }
+function bdCommitText(){
+  if (!BD.edit) return false; const ta = document.getElementById("bd-ta"), d = bdDoc(), i = d.items.findIndex(x => x.id === BD.edit); BD.edit = null;
+  if (i < 0) return true; const v = ta ? ta.value.replace(/\s+$/, "") : d.items[i].s;
+  if (!v.trim()) { if (d.items[i].s) bdPush(); d.items.splice(i, 1); bdChanged(); return true; }
+  if (v !== d.items[i].s) { if (d.items[i].s !== "") bdPush(); d.items[i].s = v; bdChanged(); } return true;
+}
+// 線にさわったか(消しゴム・動かす)
+function bdHitStroke(it, p, r){ const q = it.p; for (let j = 0; j < q.length; j++) { const a = q[j], b = q[j + 1] || a, dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)) : 0;
+  if (Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]) <= r + it.w / 2) return true; } return false; }
+function bdHitAt(e, p, r){
+  const d = bdDoc(), el = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches && x.matches(".bd-x,.bd-k")); if (el) return +el.dataset.bi;
+  for (let i = d.items.length - 1; i >= 0; i--) if (d.items[i].t === "s" && bdHitStroke(d.items[i], p, r)) return i; return -1;
+}
+function bdThumb(){
+  const b = document.getElementById("bd-tab"); if (!b) return; const d = bdDoc(), W = 40, H = 25, s = W / BD_W;
+  let g = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '"><rect width="' + W + '" height="' + H + '" rx="4" fill="#FBF8F1" stroke="currentColor" stroke-width="1.2"/>';
+  d.items.forEach(it => { if (it.t === "s") g += '<path d="' + bdPath(it.p.filter((_, j) => j % 3 === 0 || j === it.p.length - 1).map(q => [(q[0] * s).toFixed(1), (q[1] * s).toFixed(1)])) + '" stroke="' + it.c + '" stroke-width=".7" fill="none"/>';
+    else g += '<rect x="' + (it.x * s).toFixed(1) + '" y="' + (it.y * s).toFixed(1) + '" width="' + (it.t === "k" ? 7 : Math.min(10, (it.s || "").length * .9)).toFixed(1) + '" height="' + (it.t === "k" ? 2.2 : 1.6) + '" rx=".6" fill="' + (it.t === "k" ? "#26221E" : it.c) + '"/>'; });
+  b.querySelector(".bd-th").innerHTML = g + "</svg>";
+}
+function bdMountTab(){
+  const nav = document.querySelector("nav.tabs"); if (!nav || document.getElementById("bd-tab")) return;
+  const b = document.createElement("button"); b.type = "button"; b.id = "bd-tab"; b.setAttribute("aria-label", "整理の板を開く");
+  b.innerHTML = '<span class="bd-th"></span><span>整理</span>'; nav.appendChild(b); bdThumb();
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest) return;
+  if (e.target.closest("#bd-tab")) { bdOpen(); return; }
+  if (!BD.open || !e.target.closest("#bd")) return;
+  if (e.target.closest("[data-bd-close]")) { bdClose(); return; }
+  const tl = e.target.closest("[data-bd-tool]"); if (tl) { bdCommitText(); BD.tool = tl.dataset.bdTool; bdRender(); return; }
+  const cl = e.target.closest("[data-bd-col]"); if (cl) { BD.col = +cl.dataset.bdCol; if (BD.tool === "erase" || BD.tool === "move") BD.tool = "pen";
+    if (BD.edit) { const it = bdDoc().items.find(x => x.id === BD.edit), ta = document.getElementById("bd-ta"); if (it) { it.c = BD_COLS[BD.col]; if (ta) it.s = ta.value; } } bdRender(); return; }
+  const wd = e.target.closest("[data-bd-wid]"); if (wd) { BD.wid = +wd.dataset.bdWid; if (BD.tool === "erase" || BD.tool === "move") BD.tool = "pen"; bdRender(); return; }
+  if (e.target.closest("[data-bd-undo]")) { bdUndo(); return; }
+  if (e.target.closest("[data-bd-redo]")) { bdRedo(); return; }
+  const vw = e.target.closest("[data-bd-view]"); if (vw) { bdCommitText(); BD.view = vw.dataset.bdView; bdRender(); return; }
+  if (e.target.closest("[data-bd-restore]")) { const d = bdDoc(); bdPush(); const cur = { items: d.items, at: d.at }; d.items = JSON.parse(JSON.stringify(d.prev.items)); d.prev = cur; BD.view = "now"; bdChanged(); bdRender(); return; }
+  if (e.target.closest("[data-bd-clear]")) {
+    if (!BD.clr) { BD.clr = true; bdRender(); setTimeout(() => { if (BD.clr) { BD.clr = false; bdRender(); } }, 3500); return; }
+    bdCommitText(); const d = bdDoc(); BD.clr = false; if (d.items.length) { bdPush(); d.prev = { items: d.items, at: d.at || new Date().toISOString() }; d.items = []; bdChanged(); } bdRender(); return; }
+  const put = e.target.closest("[data-bd-put]"); if (put) { bdCommitText(); const d = bdDoc(), n = d.items.filter(x => x.t === "k").length;
+    bdPush(); d.items.push({ t: "k", id: bdId(), name: put.dataset.bdPut, x: 120 + (n % 4) * 340, y: 90 + Math.floor(n / 4) % 6 * 120 }); BD.tool = "move"; bdChanged(); bdRender(); return; }
+});
+document.addEventListener("pointerdown", e => {
+  if (!BD.open || BD.view !== "now" || !e.target.closest || !e.target.closest("#bd-paper") || e.target.closest("#bd-ta") || e.button > 0) return;
+  const p = bdPt(e), d = bdDoc(), tool = BD.tool;
+  if (tool === "text") {
+    const el = e.target.closest(".bd-x"); e.preventDefault();
+    const eid = el && d.items[+el.dataset.bi] ? d.items[+el.dataset.bi].id : null;   // 書いている文字を閉じると番号がずれるので、先に覚える
+    bdCommitText();
+    if (eid) { if (d.items.some(x => x.id === eid)) { BD.edit = eid; bdRender(); return; } }
+    bdPush(); const it = { t: "x", id: bdId(), x: Math.round(p[0]), y: Math.round(p[1] - 18), c: BD_COLS[BD.col], z: [22, 28, 38][BD.wid], s: "" }; d.items.push(it); BD.undo.pop(); BD.edit = it.id; bdRender(); return;
+  }
+  if (bdCommitText()) bdRender();
+  e.preventDefault(); const pp = document.getElementById("bd-paper"); try { pp.setPointerCapture(e.pointerId); } catch (x) {}
+  if (tool === "pen") { BD.drag = { kind: "pen", p: [p] }; return; }
+  if (tool === "erase") { BD.drag = { kind: "erase", pushed: false }; bdErase(e, p); return; }
+  if (tool === "move") { const i = bdHitAt(e, p, 10); if (i < 0) return; BD.drag = { kind: "move", i, from: p, orig: JSON.stringify(d.items[i]), moved: false }; }
+});
+function bdErase(e, p){
+  const d = bdDoc(), i = bdHitAt(e, p, 12); if (i < 0) return;
+  if (!BD.drag.pushed) { bdPush(); BD.drag.pushed = true; } d.items.splice(i, 1); bdChanged(); bdRender();
+}
+document.addEventListener("pointermove", e => {
+  const g = BD.drag; if (!g || !BD.open) return; const p = bdPt(e);
+  if (g.kind === "pen") { const l = g.p[g.p.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 2.2) return; g.p.push(p);
+    const lv = document.getElementById("bd-live"); if (lv) { lv.setAttribute("d", bdSmooth(g.p)); lv.setAttribute("stroke", BD_COLS[BD.col]); lv.setAttribute("stroke-width", BD_WS[BD.wid]); } return; }
+  if (g.kind === "erase") { bdErase(e, p); return; }
+  if (g.kind === "move") { const d = bdDoc(), it = d.items[g.i], o = JSON.parse(g.orig), dx = p[0] - g.from[0], dy = p[1] - g.from[1]; g.moved = true;
+    if (it.t === "s") it.p = o.p.map(q => [Math.round((q[0] + dx) * 10) / 10, Math.round((q[1] + dy) * 10) / 10]); else { it.x = Math.round(o.x + dx); it.y = Math.round(o.y + dy); }
+    const el = document.querySelector('#bd-paper [data-bi="' + g.i + '"]');
+    if (el && it.t === "s") el.setAttribute("d", bdSmooth(it.p)); else if (el) { el.style.left = it.x + "px"; el.style.top = it.y + "px"; } }
+});
+document.addEventListener("pointerup", () => {
+  const g = BD.drag; if (!g) return; BD.drag = null; const d = bdDoc();
+  if (g.kind === "pen") { if (g.p.length === 1) g.p.push([g.p[0][0] + .5, g.p[0][1] + .5]); bdPush(); d.items.push({ t: "s", c: BD_COLS[BD.col], w: BD_WS[BD.wid], p: g.p.map(q => [Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]) }); bdChanged(); bdRender(); }
+  else if (g.kind === "move" && g.moved) { BD.undo.push(JSON.stringify(d.items.map((x, j) => j === g.i ? JSON.parse(g.orig) : x))); BD.redo = []; bdChanged(); bdRender(); }
+});
+document.addEventListener("input", e => { if (e.target.id === "bd-ta") bdGrow(e.target); });
+document.addEventListener("keydown", e => {
+  if (!BD.open) return;
+  if (e.target.id === "bd-ta") { if (e.key === "Escape") { e.preventDefault(); bdCommitText(); bdRender(); } return; }
+  if (e.key === "Escape") { bdClose(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) bdRedo(); else bdUndo(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); bdRedo(); return; }
+  const k = { p: "pen", t: "text", e: "erase", v: "move" }[e.key]; if (k && !e.ctrlKey && !e.metaKey) { BD.tool = k; bdRender(); }
+});
+window.addEventListener("resize", () => { if (BD.open) bdFit(); });
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bdMountTab); else setTimeout(bdMountTab, 0);
+// ほかの端末で描いたものは、板を開いたときに読み直す
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !BD.dirty) { BD.loaded = false; if (BD.open) bdLoad(); } });
 
 window.__roadmapAct = actQ;
 window.__roadmap = { computePrestige, savePrestige, computeGovernance, saveGovernance, expectNext, findFlows, flowStats, buildPlan, cfgOf, classify, state, loadAll, saveSettings, saveEvents, eventsFor,
