@@ -940,6 +940,39 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 .ms-tabs{margin-left:auto;display:flex;background:#EDE8DE;border-radius:999px;padding:2px}.ms-tabs button{border:none;background:none;font:inherit;font-size:.72rem;color:var(--sub);padding:.1rem .55rem;border-radius:999px;cursor:pointer}.ms-tabs button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700}
 .ms-lg{display:flex;flex-wrap:wrap;gap:.2rem .7rem;font-size:.66rem;color:var(--sub);margin-top:.15rem}.ms-lg span{display:inline-flex;align-items:center;gap:.25rem}
 .ms-lg .dt{width:.55rem;height:.55rem;border-radius:50%;background:var(--c)}.ms-lg .ln{width:.9rem;height:3px;border-radius:2px;background:var(--c)}.ms-lg .bx{width:.8rem;height:.6rem;border-radius:2px;background:var(--c);opacity:.25}
+/* r160 チェックのビュー:札(ぜんぶ・種類・自分のビュー)と、ビューを作るシート */
+.ck-top{display:flex;align-items:center;gap:.6rem}.ck-top .seg{margin:0}
+.ck-q{width:100%;margin:.6rem 0 0;padding:.4rem .6rem;border:1px solid var(--rule);border-radius:6px;font:inherit;background:#fff;box-sizing:border-box}
+.vw{display:flex;gap:.4rem;overflow-x:auto;padding:.8rem 0 .5rem;scrollbar-width:none}.vw::-webkit-scrollbar{display:none}
+.vw button{flex:0 0 auto;display:flex;align-items:center;gap:.32rem;height:2.15rem;padding:0 .75rem 0 .6rem;border:1.5px solid #d9d2c4;border-radius:999px;background:#fff;font:inherit;font-size:.9rem;font-weight:700;color:#3A342D;cursor:pointer;white-space:nowrap}
+.vw button .kz{width:1.1rem;height:1.1rem}
+.vw button b{font-size:.78rem;font-weight:800;min-width:1.15rem;height:1.15rem;padding:0 .3rem;border-radius:999px;background:#efe9dd;color:#6c6356;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.vw button b.zero{background:none;color:#b7ad9c}
+.vw button[aria-pressed="true"]{background:#2a2621;border-color:#2a2621;color:#fff}
+.vw button[aria-pressed="true"] b{background:rgba(255,255,255,.18);color:#fff}
+.vw button[aria-pressed="true"] .kz{background:#fff;border-radius:50%}
+.vw .vw-add{padding:0 .7rem;border-style:dashed;color:#8a8070}
+.vw .mine::before{content:"";width:.42rem;height:.42rem;border-radius:2px;background:var(--c,#8a8070)}
+.vw-edit{display:flex;justify-content:flex-end;margin:-.1rem 0 .1rem}
+.vw-edit button{border:none;background:none;color:#8a8070;font:inherit;font-size:.8rem;cursor:pointer;padding:.2rem 0}
+.vsh-bg{position:fixed;inset:0;background:rgba(30,26,22,.35);z-index:60}
+.vsh{position:fixed;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;background:#fbf8f2;border-radius:18px 18px 0 0;padding:.9rem 1.1rem 1.1rem;z-index:61;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-height:86vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.18);box-sizing:border-box}
+.vsh.on{transform:none}
+.vsh-grab{width:2.6rem;height:.28rem;border-radius:2px;background:#d9d2c4;margin:0 auto .7rem}
+.vsh-name{display:flex;gap:.5rem;align-items:center}
+.vsh-name input{flex:1;min-width:0;font:inherit;font-size:1.05rem;font-weight:700;border:none;border-bottom:2px solid #2a2621;background:transparent;padding:.35rem .1rem;outline:none}
+.vsh-col{display:flex;gap:.3rem}.vsh-col i{width:1.3rem;height:1.3rem;border-radius:5px;cursor:pointer;border:2px solid transparent;box-sizing:border-box}.vsh-col i.on{border-color:#2a2621}
+.vsh .cg{margin-top:.9rem}.vsh .cg h4{margin:0 0 .35rem;font-size:.78rem;color:#9a9080;font-weight:700}
+.vsh .cs{display:flex;flex-wrap:wrap;gap:.35rem}
+.vsh .cs button{display:flex;align-items:center;gap:.28rem;height:1.95rem;padding:0 .65rem;border:1.5px solid #d9d2c4;border-radius:8px;background:#fff;font:inherit;font-size:.86rem;color:#3A342D;cursor:pointer}
+.vsh .cs button .kz,.vsh .cs button .tz2{width:1rem;height:1rem}
+.vsh .cs button[aria-pressed="true"]{border-color:#2a2621;background:#2a2621;color:#fff}
+.vsh .cs button[aria-pressed="true"] .kz,.vsh .cs button[aria-pressed="true"] .tz2{background:#fff;border-radius:50%}
+.vsh-foot{display:flex;align-items:center;gap:.6rem;margin-top:1.1rem;position:sticky;bottom:-1.1rem;background:#fbf8f2;padding:.6rem 0 .2rem}
+.vsh-foot .hit{font-size:.86rem;color:#6c6356}.vsh-foot .hit b{font-size:1.1rem;color:#2a2621}
+.vsh-foot .go{margin-left:auto;height:2.5rem;padding:0 1.3rem;border:none;border-radius:999px;background:#2a2621;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.vsh-foot .go:disabled{opacity:.35}
+.vsh-foot .del{border:none;background:none;color:#c8362b;font:inherit;font-size:.84rem;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1035,20 +1068,15 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
       <h1>チェック</h1>
       <div class="date" id="ck-date">—</div>
     </header>
-    <div class="seg" role="group" aria-label="記録する日"><button type="button" data-ckday="0" aria-pressed="true">今日</button><button type="button" data-ckday="1" aria-pressed="false">昨日</button></div>
-    <div class="tk-bar">
-      <label>並べ方 <select id="ck-sort">
-        <option value="slot">時間帯</option><option value="prio">優先度順</option><option value="settle">定着度順</option>
-      </select></label>
-    </div>
-    <div class="tk-bar">
-      <input id="ck-q" type="search" placeholder="名前で探す" autocomplete="off" style="flex:1 1 9rem;min-width:8rem;padding:.3rem .5rem;border:1px solid var(--rule);border-radius:3px;font:inherit;background:#fff">
-      <select id="ck-min"><option value="">すべての省</option></select>
-      <select id="ck-done"><option value="">すべて</option><option value="open">まだ</option><option value="done">済んだ</option></select>
-    </div>
+    <div class="ck-top"><div class="seg" role="group" aria-label="記録する日"><button type="button" data-ckday="0" aria-pressed="true">今日</button><button type="button" data-ckday="1" aria-pressed="false">昨日</button></div>
+      <button type="button" class="tk-find" data-ck-find aria-label="名前で探す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></div>
+    <input id="ck-q" class="ck-q" type="search" placeholder="名前で探す" autocomplete="off" hidden>
+    <div class="vw" id="ck-views" role="group" aria-label="ビュー"></div>
     <div id="tk-today"></div>
     <div id="ck-detail"></div>
     <span class="status tkst" id="ck-status"></span>
+    <div class="vsh-bg" id="ck-vsh-bg" hidden></div>
+    <div class="vsh" id="ck-vsh" aria-hidden="true"></div>
   </section>
 
   <section class="view" id="view-tasks" hidden>
@@ -1209,7 +1237,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-07 r159";
+const APP_VERSION = "2026-12-14 r160";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4900,38 +4928,129 @@ function dayView(t, day){
   return row ? Object.assign({}, t, { row, check: row.check, status: row.status, streak: row.streak, miss: row.miss, cycle: null }) : Object.assign({}, t, { row: null });
 }
 
+/* ───── r160 チェックのビュー:ぜんぶ・種類の札は最初から。自分のビューは条件の組み合わせ(設定に入れて同期)。並べ方はビューごと ───── */
+const VKORD = ["normal", "nodo", "always", "trigger"], VCOLS = ["#8a8070", "#2F7F8A", "#C07A00", "#5E5A73", "#B5432F", "#2E6B3F"];
+const VSORT = { slot: "時間帯", prio: "優先度順", settle: "定着度順" }, KEY_CKCUR = "roadmap-ckcur";
+const ckCurId = () => lsGet(KEY_CKCUR, "all") || "all";
+function ckViewList(){
+  const s = state.settings || {}, so = s.ckViewSort || {}, old = (lsGet(KEY_CKVIEW, {}) || {}).sort;
+  const fixed = [{ id: "all", name: "ぜんぶ", c: {} }].concat(VKORD.map(k => ({ id: "k:" + k, kind: k, name: k === "always" ? "ずっと" : KIND_NAME[k], c: { kind: [k] } })));
+  fixed.forEach(v => { v.sort = so[v.id] || (v.id === "all" ? old : "") || "slot"; });
+  return fixed.concat((s.ckViews || []).map(v => Object.assign({}, v, { mine: true, sort: v.sort || "slot", c: v.c || {} })));
+}
+function ckMatch(c, t, kc, isDone){
+  const has = (k, v) => !c[k] || !c[k].length || c[k].includes(v);
+  return has("kind", kc(t).kind) && has("slot", CHECK_SLOTS.includes(t.def.slot) ? t.def.slot : "その他") && has("place", kc(t).place) &&
+    (!c.min || !c.min.length || (t.def.ministries || []).some(m => c.min.includes(m))) && has("st", t.status) &&
+    (!c.reach || isReach(t) || isPreReach(t)) && (!c.open || !isDone(t));
+}
+const vKz = k => '<span class="tz2 kz" style="--k:' + KIND_COL[k] + ";color:" + KIND_COL[k] + '">' + kindIc(k, 15) + "</span>";
+function ckViewsRender(list, cur, today, kc, isDone){
+  const box = document.getElementById("ck-views"); if (!box) return;
+  const sl = box.scrollLeft, isNA = t => t.check === "今日は該当しない";
+  const left = v => today.filter(t => ckMatch(v.c, t, kc, isDone) && !isDone(t) && !isNA(t)).length;
+  // 種類の札は、その種類のタスクがある日だけ出す。1種類しかない日は「ぜんぶ」と同じなので出さない
+  const kinds = new Set(today.map(t => kc(t).kind));
+  const shown = list.filter(v => !v.kind || v.id === cur.id || (kinds.size > 1 && kinds.has(v.kind)));
+  box.innerHTML = shown.map(v => { const n = left(v);
+    return '<button type="button" class="' + (v.mine ? "mine" : "") + '"' + (v.col ? ' style="--c:' + esc(v.col) + '"' : "") + ' data-ckv="' + esc(v.id) + '" aria-pressed="' + (v.id === cur.id) + '">' +
+      (v.kind ? vKz(v.kind) : "") + esc(v.name) + '<b class="' + (n ? "" : "zero") + '">' + (n || "✓") + "</b></button>"; }).join("") +
+    '<button type="button" class="vw-add" data-ckv-add>＋ ビュー</button>';
+  box.scrollLeft = sl;
+  const on = box.querySelector('[aria-pressed="true"]');   // 選んでいる札が見えないところにあれば、見えるところまで寄せる
+  if (on && (on.offsetLeft < box.scrollLeft || on.offsetLeft + on.offsetWidth > box.scrollLeft + box.clientWidth)) box.scrollLeft = Math.max(0, on.offsetLeft - 16);
+}
+let ckSheet = null;
+function ckSheetOpen(edit){
+  const v = edit ? ckViewList().find(x => x.id === ckCurId()) : null;
+  ckSheet = { edit: !!v, fixed: !!(v && !v.mine), id: v ? v.id : null, name: v ? v.name : "", col: (v && v.col) || VCOLS[1], sort: (v && v.sort) || "slot", c: JSON.parse(JSON.stringify((v && v.c) || {})) };
+  ckSheetDraw();
+  document.getElementById("ck-vsh-bg").hidden = false;
+  const sh = document.getElementById("ck-vsh"); sh.setAttribute("aria-hidden", "false"); requestAnimationFrame(() => sh.classList.add("on"));
+}
+function ckSheetClose(){
+  const sh = document.getElementById("ck-vsh"); sh.classList.remove("on"); sh.setAttribute("aria-hidden", "true");
+  document.getElementById("ck-vsh-bg").hidden = true; ckSheet = null;
+}
+function ckSheetDraw(){
+  const S = ckSheet, sh = document.getElementById("ck-vsh"); if (!S || !sh) return;
+  const today = state.ckToday || [], kc = t => cfgOf(state.settings, t.def.name), isDone = t => window.TaskEngine.DONE.has(t.check);
+  const sortG = '<div class="cg"><h4>並べ方</h4><div class="cs">' + Object.keys(VSORT).map(k => '<button type="button" data-vsort="' + k + '" aria-pressed="' + (S.sort === k) + '">' + VSORT[k] + "</button>").join("") + "</div></div>";
+  if (S.fixed) {
+    sh.innerHTML = '<div class="vsh-grab"></div><div class="vsh-name"><b style="font-size:1.05rem">' + esc(S.name) + "</b></div>" + sortG +
+      '<div class="vsh-foot"><span class="hit"></span><button type="button" class="go" data-vsave>決める</button></div>';
+    return;
+  }
+  const uniq = arr => Array.from(new Set(arr.filter(Boolean)));
+  const places = uniq(today.map(t => kc(t).place)).sort((a, b) => (a === ANYWHERE) - (b === ANYWHERE) || a.localeCompare(b, "ja"));
+  const mins = realMins(uniq(today.flatMap(t => t.def.ministries || []))).sort((a, b) => minName(a).localeCompare(minName(b), "ja"));
+  const SO = ["新規", "進行中", "定着", "熟達", "随時", "実験"], sts = uniq(today.map(t => t.status)).sort((a, b) => SO.indexOf(a) - SO.indexOf(b));
+  const slots = CHECK_SLOTS.concat(today.some(t => !CHECK_SLOTS.includes(t.def.slot)) ? ["その他"] : []);
+  const grp = (key, label, opts, lab) => '<div class="cg"><h4>' + label + '</h4><div class="cs">' + opts.map(o => '<button type="button" data-vk="' + key + '" data-vo="' + esc(o) + '" aria-pressed="' + (S.c[key] || []).includes(o) + '">' + (lab ? lab(o) : esc(o)) + "</button>").join("") + "</div></div>";
+  const n = today.filter(t => ckMatch(S.c, t, kc, isDone)).length;
+  sh.innerHTML = '<div class="vsh-grab"></div><div class="vsh-name"><input id="ck-vsh-name" placeholder="ビューの名前" value="' + esc(S.name) + '"><span class="vsh-col">' +
+      VCOLS.map(c => '<i data-vcol="' + c + '" class="' + (c === S.col ? "on" : "") + '" style="background:' + c + '"></i>').join("") + "</span></div>" +
+    grp("kind", "種類", VKORD, k => vKz(k) + (k === "always" ? "ずっと" : KIND_NAME[k])) + grp("slot", "時間帯", slots, o => (o === "その他" ? "" : slotIc(o)) + esc(o)) +
+    (places.length > 1 ? grp("place", "場所", places) : "") + (mins.length > 1 ? grp("min", "省", mins, o => esc(minName(o))) : "") + (sts.length > 1 ? grp("st", "状況", sts) : "") +
+    '<div class="cg"><h4>しぼる</h4><div class="cs"><button type="button" data-vtg="reach" aria-pressed="' + !!S.c.reach + '">' + hgHtml(1) + '落ちそうなもの</button><button type="button" data-vtg="open" aria-pressed="' + !!S.c.open + '">まだのもの</button></div></div>' +
+    sortG + '<div class="vsh-foot">' + (S.edit ? '<button type="button" class="del" data-vdel>消す</button>' : "") + '<span class="hit">当てはまる <b>' + n + '</b> 件</span><button type="button" class="go" data-vsave>' + (S.edit ? "直す" : "作る") + "</button></div>";
+}
+async function ckSheetClick(b){
+  const S = ckSheet; if (!S) return;
+  const ni = document.getElementById("ck-vsh-name"); if (ni) S.name = ni.value;
+  if (b.dataset.vcol) { S.col = b.dataset.vcol; return ckSheetDraw(); }
+  if (b.dataset.vk) { const a = S.c[b.dataset.vk] = S.c[b.dataset.vk] || [], o = b.dataset.vo, i = a.indexOf(o); if (i < 0) a.push(o); else a.splice(i, 1); if (!a.length) delete S.c[b.dataset.vk]; return ckSheetDraw(); }
+  if (b.dataset.vtg) { if (S.c[b.dataset.vtg]) delete S.c[b.dataset.vtg]; else S.c[b.dataset.vtg] = true; return ckSheetDraw(); }
+  if (b.dataset.vsort) { S.sort = b.dataset.vsort; return ckSheetDraw(); }
+  const st = state.settings;
+  if (b.hasAttribute("data-vdel")) {
+    if (!confirm("「" + S.name + "」を消しますか?")) return;
+    st.ckViews = (st.ckViews || []).filter(v => v.id !== S.id); lsSet(KEY_CKCUR, "all");
+  } else if (b.hasAttribute("data-vsave")) {
+    if (S.fixed) st.ckViewSort = Object.assign({}, st.ckViewSort || {}, { [S.id]: S.sort });
+    else {
+      const v = { id: S.id || "v" + Date.now().toString(36), name: (S.name || "").trim() || "自分のビュー", col: S.col, c: S.c, sort: S.sort };
+      const arr = (st.ckViews || []).slice(), i = arr.findIndex(x => x.id === v.id);
+      if (i >= 0) arr[i] = v; else arr.push(v);
+      st.ckViews = arr;
+      lsSet(KEY_CKCUR, v.id);
+    }
+  } else return;
+  ckSheetClose();
+  renderTodayRecords(taskStates());
+  markDirty(); if (state.conn) await saveSettings();
+}
+
 function renderTodayRecords(list){
   const box = document.getElementById("tk-today");
-  const sortSel = document.getElementById("ck-sort");
-  const mode = Object.assign({ sort: "slot" }, lsGet(KEY_CKVIEW, {})).sort;
-  if (sortSel) sortSel.value = mode;
   const day = checkDay(), yday = day !== taskDay();
   // 要再設定のタスクは出さない(今日のタブにも出ないので)。その日に記録を付けていたものだけは残す
   // 待機中(STAGE・WAVEが進行中でない)のタスクも出さない。その日に記録を付けていたものだけは残す
   const today = list.map(t => dayView(t, day)).filter(t => t.row && LIVE.includes(t.status) && (t.status !== "要再設定" || (t.check && t.check !== "未着手")) &&
     !(t.waiting && !yday && !(t.check && t.check !== "未着手")));
-  if (!today.length) { box.innerHTML = '<div class="empty">' + (yday ? "昨日" : "今日") + "のタスクはありません。</div>"; return; }
+  state.ckToday = today;
+  if (!today.length) { const vb = document.getElementById("ck-views"); if (vb) vb.innerHTML = ""; box.innerHTML = '<div class="empty">' + (yday ? "昨日" : "今日") + "のタスクはありません。</div>"; return; }
   const isDone = t => window.TaskEngine.DONE.has(t.check);
   // 絞り込み
   const fold = x => String(x || "").toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
-  const qEl = document.getElementById("ck-q"), mEl = document.getElementById("ck-min"), dEl = document.getElementById("ck-done");
-  const words = fold(qEl ? qEl.value : "").split(/\s+/).filter(Boolean), fm = mEl ? mEl.value : "", fd = dEl ? dEl.value : "";
-  if (mEl) { const mins = Array.from(new Set(today.flatMap(t => t.def.ministries || []))).sort((a, b) => a.localeCompare(b, "ja"));
-    mEl.innerHTML = '<option value="">すべての省</option>' + mins.map(m => '<option value="' + esc(m) + '"' + (m === fm ? " selected" : "") + ">" + esc(minName(m)) + "</option>").join(""); if (fm && !mins.includes(fm)) mEl.value = ""; }
-  const hitCk = t => (!words.length || words.every(w => fold([t.def.name].concat(t.def.aliases || []).join(" ")).includes(w))) &&
-    (!fm || (t.def.ministries || []).includes(fm)) && (!fd || (fd === "done" ? isDone(t) : !isDone(t)));
-  const filtering = !!(words.length || (mEl && mEl.value) || fd);
+  const qEl = document.getElementById("ck-q");
+  const words = fold(qEl ? qEl.value : "").split(/\s+/).filter(Boolean);
+  // r160 ビュー(ぜんぶ・種類・自分のビュー)で絞り、ビューごとの並べ方で並べる
+  const kc = t => cfgOf(state.settings, t.def.name), isK = t => kc(t).kind !== "normal";
+  const vlist = ckViewList(), view = vlist.find(v => v.id === ckCurId()) || vlist[0], mode = view.sort || "slot";
+  ckViewsRender(vlist, view, today, kc, isDone);
+  const hitCk = t => (!words.length || words.every(w => fold([t.def.name].concat(t.def.aliases || []).join(" ")).includes(w))) && ckMatch(view.c, t, kc, isDone);
+  const filtering = !!words.length || view.id !== "all";
   // 済みにしても、その場に✓で残す(折りたたむのは今日のタブの行軍表だけ)
   const isNA = t => t.check === "今日は該当しない";
   const open = today.filter(hitCk), fin = today.filter(isDone), naN = today.filter(isNA).length;
   state.ckShown = open.map(t => t.def.id);
-  let html = '<div class="rec-list"><h2>' + (yday ? "昨日(" + day.slice(5).replace("-", "/") + ")の記録" : "今日の記録") + '　<span style="font-size:.8rem;color:var(--sub);font-weight:400">' +
+  let html = '<div class="vw-edit"><button type="button" data-ckv-edit>' + (view.mine ? "このビューを直す" : "並べ方:" + VSORT[mode]) + '</button></div><div class="rec-list"><h2>' + (yday ? "昨日(" + day.slice(5).replace("-", "/") + ")の記録" : "今日の記録") + '　<span style="font-size:.8rem;color:var(--sub);font-weight:400">' +
              fin.length + " / " + (today.length - naN) + (naN ? "(該当しない " + naN + ")" : "") + (filtering ? "　絞り込み " + open.length + "件" : "") + "</span></h2>" +
              (yday ? '<p class="notice" style="font-size:.84rem">昨日の記録を直しています。直すと、今日の累計・連続・状況もすぐに数え直されます。国力には明日の朝の計算から入ります。</p>' : "") +
              qqHtml(null, "bulk") + (open.length > 1 ? '<details class="ck-bulk2"><summary>まとめて ▾</summary><div class="ck-bulk"><span>' + (filtering ? "絞り込んだ " : "表示中の ") + "<b>" + open.length + "</b>件をまとめて</span>" +
                [["完了", "完了"], ["不実行", "不実行"], ["今日は該当しない", "該当しない"], ["", "付けていない状態に戻す"]].map(([v, l]) => '<button type="button" class="btn ghost sm" data-ck-bulk="' + esc(v) + '">' + l + "</button>").join("") + "</div></details>" : "");
   // しない・きっかけ・ずっとやる:回・区切りに分かれた輪で付ける(押すと、その日の回・区切りが開く)
-  const kc = t => cfgOf(state.settings, t.def.name), isK = t => kc(t).kind !== "normal";
   const kindRow = t => {
     const c = kc(t), id = t.def.id, rec = (t.row && t.row.rec) || {}, sts = kindStates(c, rec, day, yday), varT = c.kind === "trigger" && !(c.trigN > 0), ok = sts.filter(x => x === "ok").length;
     if (tgNumOn(c)) return '<div class="rec" data-recrow="' + esc(id) + '"><span class="tz2 kz" style="--k:' + KIND_COL.trigger + '" title="きっかけ">' + kindIc("trigger", 15) + '</span><div class="rn">' + nameHtml(t.def.name) + hgHtml(isReach(t) ? 1 : isPreReach(t) ? 2 : 0) +
@@ -6968,11 +7087,18 @@ function bind(){
 
   // チェックの絞り込み(チェックの一覧だけを描き直す)
   document.getElementById("ck-q").addEventListener("input", () => renderTodayRecords(taskStates()));
-  ["ck-min", "ck-done"].forEach(id => document.getElementById(id).addEventListener("change", () => renderTodayRecords(taskStates())));
-  // チェックの並べ方
-  document.getElementById("ck-sort").addEventListener("change", e => {
-    lsSet(KEY_CKVIEW, { sort: e.target.value });
-    renderTasks();
+  // r160 ビューの札・虫眼鏡・ビューを作るシート
+  document.getElementById("view-check").addEventListener("click", e => {
+    const b = e.target.closest("button, i[data-vcol], #ck-vsh-bg"); if (!b) return;
+    if (b.id === "ck-vsh-bg") return ckSheetClose();
+    if (b.closest("#ck-vsh")) return ckSheetClick(b);
+    if (b.dataset.ckv) { lsSet(KEY_CKCUR, b.dataset.ckv); return renderTodayRecords(taskStates()); }
+    if (b.hasAttribute("data-ckv-add")) return ckSheetOpen(false);
+    if (b.hasAttribute("data-ckv-edit")) return ckSheetOpen(true);
+    if (b.hasAttribute("data-ck-find")) {
+      const q = document.getElementById("ck-q"); q.hidden = !q.hidden;
+      if (q.hidden) { if (q.value) { q.value = ""; renderTodayRecords(taskStates()); } } else q.focus();
+    }
   });
 
   document.querySelectorAll("[data-tkview]").forEach(b => b.addEventListener("click", () => {
