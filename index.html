@@ -951,6 +951,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 .vw button[aria-pressed="true"]{background:#2a2621;border-color:#2a2621;color:#fff}
 .vw button[aria-pressed="true"] b{background:rgba(255,255,255,.18);color:#fff}
 .vw button[aria-pressed="true"] .kz{background:#fff;border-radius:50%}
+.vw .vw-pen{display:flex;width:1rem;height:1rem;margin-left:.1rem;opacity:.75}.vw .vw-pen svg{width:100%;height:100%}
 .vw .vw-add{padding:0 .7rem;border-style:dashed;color:#8a8070}
 .vw .mine::before{content:"";width:.42rem;height:.42rem;border-radius:2px;background:var(--c,#8a8070)}
 .vw-edit{display:flex;justify-content:flex-end;margin:-.1rem 0 .1rem}
@@ -1239,7 +1240,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-15 r161";
+const APP_VERSION = "2026-12-15 r162";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1271,7 +1272,7 @@ const SLOT_ORDER = ["朝", "昼", "夜", "一日中"];
 const CHECK_OPTS = ["完了", "進行中", "不実行", "今日は該当しない"];      // 不完全な完了・超過完了は、量か%(実行率)で表す
 const LIVE = ["新規", "進行中", "定着", "熟達", "実験", "随時", "要再設定"];
 /* 絵:時間帯(朝=日の出、昼=太陽、一日中=時計、夜=月)、砂時計(黄=明日リーチ、赤=今日で要再設定)、⋯ */
-const RM_IC = { am: '<path d="M4 17h16"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 5v3M5.6 9.6l1.8 1.4M18.4 9.6l-1.8 1.4"/>', pm: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+const RM_IC = { pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>', am: '<path d="M4 17h16"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 5v3M5.6 9.6l1.8 1.4M18.4 9.6l-1.8 1.4"/>', pm: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
   all: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>', ev: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>', etc: '<circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/>',
   hour: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>', hour1: '<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/><path d="M9.5 19.5h5l-2.5-3z" fill="currentColor"/>',
   dots: '<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M7 7l10 10M17 7L7 17"/>', z: '<path d="M8 8h8l-8 8h8"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>' };
@@ -4961,7 +4962,7 @@ function ckViewsRender(list, cur, today, kc, isDone){
   const shown = list.filter(v => !v.kind || v.id === cur.id || (kinds.size > 1 && kinds.has(v.kind)));
   box.innerHTML = shown.map(v => { const n = left(v);
     return '<button type="button" class="' + (v.mine ? "mine" : "") + '"' + (v.col ? ' style="--c:' + esc(v.col) + '"' : "") + ' data-ckv="' + esc(v.id) + '" aria-pressed="' + (v.id === cur.id) + '">' +
-      (v.kind ? vKz(v.kind) : "") + esc(v.name) + '<b class="' + (n ? "" : "zero") + '">' + (n || "✓") + "</b></button>"; }).join("") +
+      (v.kind ? vKz(v.kind) : "") + esc(v.name) + '<b class="' + (n ? "" : "zero") + '">' + (n || "✓") + "</b>" + (v.id === cur.id ? '<i class="vw-pen" aria-label="このビューを直す">' + rmIc("pen", 2) + "</i>" : "") + "</button>"; }).join("") +
     '<button type="button" class="vw-add" data-ckv-add>＋ ビュー</button>';
   box.scrollLeft = sl;
   const on = box.querySelector('[aria-pressed="true"]');   // 選んでいる札が見えないところにあれば、見えるところまで寄せる
@@ -5064,7 +5065,7 @@ function renderTodayRecords(list){
   const isNA = t => t.check === "今日は該当しない";
   const open = today.filter(hitCk), fin = today.filter(isDone), naN = today.filter(isNA).length;
   state.ckShown = open.map(t => t.def.id);
-  let html = '<div class="vw-edit"><button type="button" data-ckv-edit>' + (view.mine ? "このビューを直す" : "並べ方:" + VSORT[mode]) + '</button></div><div class="rec-list"><h2>' + (yday ? "昨日(" + day.slice(5).replace("-", "/") + ")の記録" : "今日の記録") + '　<span style="font-size:.8rem;color:var(--sub);font-weight:400">' +
+  let html = '<div class="rec-list"><h2>' + (yday ? "昨日(" + day.slice(5).replace("-", "/") + ")の記録" : "今日の記録") + '　<span style="font-size:.8rem;color:var(--sub);font-weight:400">' +
              fin.length + " / " + (today.length - naN) + (naN ? "(該当しない " + naN + ")" : "") + (filtering ? "　絞り込み " + open.length + "件" : "") + "</span></h2>" +
              (yday ? '<p class="notice" style="font-size:.84rem">昨日の記録を直しています。直すと、今日の累計・連続・状況もすぐに数え直されます。国力には明日の朝の計算から入ります。</p>' : "") +
              qqHtml(null, "bulk") + (open.length > 1 ? '<details class="ck-bulk2"><summary>まとめて ▾</summary><div class="ck-bulk"><span>' + (filtering ? "絞り込んだ " : "表示中の ") + "<b>" + open.length + "</b>件をまとめて</span>" +
@@ -5115,7 +5116,7 @@ function renderTodayRecords(list){
       html += '<div class="rec-grp">' + tgRows(arr, t => t.def.name, t => recRow(t), { done: isDone, showNext: true, scope: "ck" }) + "</div>";
     }
     const ks = open.filter(isK).sort((a, b) => (["trigger", "nodo", "always"].indexOf(kc(a).kind) - ["trigger", "nodo", "always"].indexOf(kc(b).kind)) || byName(a, b));
-    if (ks.length) html += '<div class="rec-grp"><div class="rec-slot">時刻表の外</div>' + ks.map(recRow).join("") + "</div>";
+    if (ks.length) html += '<div class="rec-grp">' + ks.map(recRow).join("") + "</div>";
   } else {
     const score = mode === "prio" ? prioScore : settleScore;
     html += tgRows(open.slice().sort((a, b) => (score(b) - score(a)) || byName(a, b)), t => t.def.name, t => recRow(t), { done: isDone, showNext: true, scope: "ck" });
@@ -6765,7 +6766,8 @@ function cachePayload(){
 function normalizeSettings(s){
   const base = clone(DEFAULT_SETTINGS);
   if (!s) return base;
-  return {
+  // r162 ここに書いていない項目(ビュー・流れなど)も捨てずに残す。前は読み込むたびに消えていた
+  return Object.assign({}, s, {
     version: 1,
     blocks: (s.blocks && Object.keys(s.blocks).length) ? s.blocks : base.blocks,
     weights: Object.assign(base.weights, s.weights || {}),
@@ -6776,7 +6778,7 @@ function normalizeSettings(s){
       days: Array.isArray(p.days) ? p.days.map(Number).filter(n => n >= 0 && n <= 6) : [],
     })) : [],
     tasks: s.tasks || {},
-  };
+  });
 }
 
 async function saveSettings(){
@@ -7111,7 +7113,7 @@ function bind(){
     const b = e.target.closest("button, i[data-vcol], #ck-vsh-bg"); if (!b) return;
     if (b.id === "ck-vsh-bg") return ckSheetClose();
     if (b.closest("#ck-vsh")) return ckSheetClick(b);
-    if (b.dataset.ckv) { lsSet(KEY_CKCUR, b.dataset.ckv); return renderTodayRecords(taskStates()); }
+    if (b.dataset.ckv) { if (b.getAttribute("aria-pressed") === "true") return ckSheetOpen(true); lsSet(KEY_CKCUR, b.dataset.ckv); return renderTodayRecords(taskStates()); }
     if (b.hasAttribute("data-ckv-add")) return ckSheetOpen(false);
     if (b.hasAttribute("data-ckv-edit")) return ckSheetOpen(true);
     if (b.hasAttribute("data-ck-find")) {
