@@ -951,6 +951,22 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 .vw button[aria-pressed="true"]{background:#2a2621;border-color:#2a2621;color:#fff}
 .vw button[aria-pressed="true"] b{background:rgba(255,255,255,.18);color:#fff}
 .vw button[aria-pressed="true"] .kz{background:#fff;border-radius:50%}
+.mz-bar{position:relative;display:flex;height:3.2rem;border-radius:14px;overflow:hidden;margin-top:.55rem;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.mz-seg{position:relative;display:flex;align-items:center;gap:.45rem;padding:0 .75rem;background:var(--c);color:#fff;min-width:0;overflow:hidden;box-sizing:border-box}
+.mz-seg .mmark{background:#fff;color:var(--c)}
+.mz-seg b{font-size:.9rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mz-seg em{margin-left:auto;font-style:normal;font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mz-seg.narrow{justify-content:center;padding:0 .3rem}.mz-seg.narrow b,.mz-seg.narrow .mmark{display:none}.mz-seg.narrow em{margin:0}.mz-seg.tiny em{display:none}
+.mz-hd{position:absolute;top:0;bottom:0;width:2.4rem;margin-left:-1.2rem;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.mz-hd::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fbf8f2}
+.mz-hd i{position:relative;width:1.05rem;height:2rem;border-radius:999px;background:#fbf8f2;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .1s}
+.mz-hd i::before,.mz-hd i::after{content:"";width:.45rem;height:2px;border-radius:1px;background:#b9ae9c}
+.mz-bar.drag .mz-hd i{transform:scale(1.15)}
+.mz-foot{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;font-size:.86rem;color:#6c6356;min-height:2rem}
+.mz-eq{margin-left:auto;border:1.5px solid #d9d2c4;background:#fff;border-radius:999px;font:inherit;font-size:.8rem;font-weight:700;color:#3A342D;padding:.28rem .8rem;cursor:pointer;white-space:nowrap}
+.mz-eq[hidden]{display:none}
+.mz-chip{display:inline-flex;align-items:center;gap:.25rem;margin-left:.45rem;font-size:.78rem;font-weight:800;color:var(--c);vertical-align:.12em;font-variant-numeric:tabular-nums}
+.mz-chip i{width:.85rem;height:.85rem;border-radius:50%;background:conic-gradient(var(--c) var(--p),#EEE9DF 0)}
 .vw .vw-pen{display:flex;width:1rem;height:1rem;margin-left:.1rem;opacity:.75}.vw .vw-pen svg{width:100%;height:100%}
 .vw .vw-add{padding:0 .7rem;border-style:dashed;color:#8a8070}
 .vw .mine::before{content:"";width:.42rem;height:.42rem;border-radius:2px;background:var(--c,#8a8070)}
@@ -1240,7 +1256,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-15 r163";
+const APP_VERSION = "2026-12-15 r164";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4771,7 +4787,7 @@ function tkBoardRender(all){
       '<div class="pline2"><button type="button" class="pall' + (pg === "__all" ? " on" : "") + '" data-tkpg="__all">全部</button>' + (hasNone ? '<button type="button" class="pall' + (pg === "__none" ? " on" : "") + '" data-tkpg="__none">結びつきなし</button>' : "") + "</div></div>";
   h += rows.length ? '<div class="tkrows">' + rows.map(t => { const u = urg(t), unset = LIVE.includes(t.status) && !cfgOf(s, t.def.name).configured;
       return '<button type="button" class="tkr" data-tid="' + esc(t.def.id) + '">' + (sel === "__urg" ? minMark((t.def.ministries || [])[0] || "", "sm") : "") + (unset ? '<span class="udot" title="未設定"></span>' : "") +
-        '<span class="nm">' + nameHtml(t.def.name) + "<small>" + esc(t.waiting ? "待機中・" + (waitText(t) || "") : stepText(t)) + "</small></span>" + hgHtml(u) + ringHtml(t) + "</button>"; }).join("") + "</div>"
+        '<span class="nm">' + nameHtml(t.def.name) + mzChipHtml(t, sel) + "<small>" + esc(t.waiting ? "待機中・" + (waitText(t) || "") : stepText(t)) + "</small></span>" + hgHtml(u) + ringHtml(t) + "</button>"; }).join("") + "</div>"
     : '<div class="empty">' + (sel === "__urg" ? "急ぐタスクはありません。" : "当てはまるタスクはありません。") + "</div>";
   // そのほか(休止中・終わった・削除・WAVE・STAGE のリンク)は、今までどおり下に
   const rest = all.filter(t => !LIVE.includes(t.status));
@@ -5342,6 +5358,7 @@ function renderTaskDetail(){
   box.dataset.pane = pane || "top";
   if (box.dataset.last === (t.def.id + "|" + (pane || ""))) box.scrollTop = keep; else box.scrollTop = 0;
   box.dataset.last = t.def.id + "|" + (pane || "");
+  mzPaintAll();
 }
 // 板の上の帯:省の色・記号・名前・砂時計・×。big なら世代と道のりと経験値の棒も
 function sqBand(t, big){
@@ -5395,9 +5412,76 @@ function tgNumCard(t, c){
     '<div class="ms-say">' + esc(trigLab(c)) + "、「＋" + msFmt(q, m.dec) + esc(u) + "」を押して足す。" + (g ? "<b>" + msFmt(g, m.dec) + esc(u) + "</b>で満点、足りなければその割合。何も付けなかった日は 0。" : "目標を決めると、何割できたかが出来に入る。") + "</div>" + msGraphHtml(t);
   return h + "</div>";
 }
+/* r164 省の割り振り:複数の省に入っているタスクを、どの省にどれだけ数えるか(10分の1ずつ・合計1)
+   overlay の edits.minShare = { 省: 10分の1の数 }。決めていない・省が変わったときは等分 */
+function mzState(t){
+  const tags = realMins((t.def.ministries || []).filter(Boolean)), n = tags.length, ms = t.def.minShare || {};
+  const set = n > 1 && Object.keys(ms).length === n && tags.every(m => +ms[m] > 0);
+  const tenths = set ? tags.map(m => Math.round(+ms[m])) : tags.map((_, i) => Math.floor(10 / Math.max(1, n)) + (i < 10 - Math.floor(10 / Math.max(1, n)) * n ? 1 : 0));
+  return { tags, n, set, tenths };
+}
+const mzPart = (z, i) => z.set ? z.tenths[i] / z.tenths.reduce((a, b) => a + b, 0) : 1 / z.n;
+const mzFmt = (z, i) => { const v = mzPart(z, i); return (Math.round(v * 100) / 100).toString().replace(/^0(?=\.)/, "0"); };
+function mzCardHtml(t){
+  const z = mzState(t); if (z.n < 2) return "";
+  return '<div class="ms-pn mz-pn"><div class="ms-sec"><div class="ms-h">省</div><div class="mz-bar" data-mz="' + esc(t.def.id) + '">' +
+    z.tags.map((m, i) => '<div class="mz-seg" style="--c:' + minColor(m) + '">' + minMark(m, "sm") + "<b>" + esc(minName(m)) + "</b><em></em></div>").join("") +
+    z.tags.slice(1).map(() => '<div class="mz-hd"><i></i></div>').join("") + '</div><div class="mz-foot"><span class="mz-sum"></span>' +
+    '<button type="button" class="mz-eq" data-mz-eq="' + esc(t.def.id) + '"' + (z.set ? "" : " hidden") + ">等分にする</button></div></div></div>";
+}
+// 帯の幅・数・仕切り・合計の文を、今の割り振りに合わせる(描き直さずに)
+function mzPaint(bar, z){
+  const segs = bar.querySelectorAll(".mz-seg"), hds = bar.querySelectorAll(".mz-hd");
+  let acc = 0;
+  z.tags.forEach((m, i) => { const p = mzPart(z, i), sg = segs[i]; if (!sg) return;
+    sg.style.flex = "0 0 " + (p * 100).toFixed(3) + "%"; sg.classList.toggle("narrow", p < 0.25); sg.classList.toggle("tiny", p < 0.15);
+    sg.querySelector("em").textContent = mzFmt(z, i);
+    if (i < z.n - 1) { acc += p; if (hds[i]) hds[i].style.left = (acc * 100).toFixed(3) + "%"; } });
+  const sum = bar.parentElement.querySelector(".mz-sum");
+  if (sum) sum.innerHTML = "このタスク 1 ＝ " + z.tags.map((m, i) => '<b style="color:' + minColor(m) + '">' + esc(minName(m).replace(/省$/, "")) + " " + mzFmt(z, i) + "</b>").join(" ＋ ");
+}
+function mzPaintAll(){ document.querySelectorAll(".mz-bar[data-mz]").forEach(bar => { const t = taskStates().find(x => x.def.id === bar.dataset.mz); if (t) mzPaint(bar, mzState(t)); }); }
+// 一覧(省を選んでいるとき):その省の取り分
+function mzChipHtml(t, sel){
+  const z = mzState(t), i = z.tags.indexOf(sel); if (z.n < 2 || i < 0) return "";
+  return '<span class="mz-chip" style="--c:' + minColor(sel) + ";--p:" + (mzPart(z, i) * 100).toFixed(1) + '%" title="この省に数える分"><i></i>' + mzFmt(z, i) + "</span>";
+}
+async function mzSave(id, tags, tenths){
+  const eq = !tenths || tenths.every(v => v === tenths[0]);
+  const val = eq ? null : Object.fromEntries(tags.map((m, i) => [m, tenths[i]]));
+  await tgSetApply([id], { minShare: val });
+  renderTaskDetail();
+}
+{
+  let MZ = null;
+  const move = e => {
+    const r = MZ.bar.getBoundingClientRect(), x = Math.round((e.clientX - r.left) / r.width * 10), sh = MZ.sh, i = MZ.i;
+    const before = sh.slice(0, i).reduce((a, b) => a + b, 0), pair = sh[i] + sh[i + 1], v = Math.max(1, Math.min(pair - 1, x - before));
+    if (v !== sh[i]) { sh[i] = v; sh[i + 1] = pair - v; mzPaint(MZ.bar, { tags: MZ.tags, n: MZ.tags.length, set: true, tenths: sh }); }
+  };
+  document.addEventListener("pointerdown", e => {
+    const bar = e.target.closest && e.target.closest(".mz-bar[data-mz]"); if (!bar || e.button > 0) return;
+    const t = taskStates().find(x => x.def.id === bar.dataset.mz); if (!t) return;
+    const z = mzState(t); if (z.n < 2) return;
+    e.preventDefault(); try { bar.setPointerCapture(e.pointerId); } catch (x) {}
+    // 押したところにいちばん近い仕切りをつかむ(仕切りの上でなくても動かせる)
+    const r = bar.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 10;
+    let acc = 0, best = 0, bd = Infinity;
+    for (let i = 0; i < z.n - 1; i++) { acc += z.tenths[i]; const d = Math.abs(acc - px); if (d < bd) { bd = d; best = i; } }
+    MZ = { bar, id: t.def.id, tags: z.tags, sh: z.tenths.slice(), i: best, from: z.set ? z.tenths.join(",") : "" };
+    bar.classList.add("drag");
+    if (bd > 0.5) move(e);    // 仕切りから離れたところを押したら、そこへ寄せる
+  });
+  document.addEventListener("pointermove", e => { if (MZ) { e.preventDefault(); move(e); } }, { passive: false });
+  const end = () => { if (!MZ) return; const m = MZ; MZ = null; m.bar.classList.remove("drag");
+    if (m.sh.join(",") !== m.from) mzSave(m.id, m.tags, m.sh); };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mz-eq]"); if (!b) return;
+    const t = taskStates().find(x => x.def.id === b.dataset.mzEq); if (t) mzSave(t.def.id, mzState(t).tags, null); });
+}
 function sqKindHtml(t, c, sky, places){
   const k = c.kind || "normal";
-  const tiles = '<div class="sq-kinds">' + ["normal", "nodo", "trigger", "always"].map(v => '<button type="button" class="sq-pl' + (k === v ? " on" : "") + '" style="--pc:' + KIND_COL[v] + '" data-sq-kind="' + v + '" aria-pressed="' + (k === v) + '"><i>' + kindIc(v, 22) + "</i>" + KIND_NAME[v] + "</button>").join("") + "</div>";
+  const tiles = mzCardHtml(t) + '<div class="sq-kinds">' + ["normal", "nodo", "trigger", "always"].map(v => '<button type="button" class="sq-pl' + (k === v ? " on" : "") + '" style="--pc:' + KIND_COL[v] + '" data-sq-kind="' + v + '" aria-pressed="' + (k === v) + '"><i>' + kindIc(v, 22) + "</i>" + KIND_NAME[v] + "</button>").join("") + "</div>";
   const udot = c.configured ? "" : '<span class="udot" title="未設定"></span>';
   if (k === "normal") return tiles + msPanelHtml(t, c) + '<div class="sq-two"><div class="sq-card"><h5>いつ</h5>' + sky + '</div><div class="sq-card"><h5>どれくらい' + udot + "</h5>" + dialHtml(c.min) + "</div></div>" + '<div class="sq-places">' + places + "</div>";
   if (k === "trigger") {
@@ -5465,7 +5549,7 @@ function histSnap(t){
     if (m.type && m.move) put("目標を動かす", ({ early: "早める", late: "遅らせる", up: "上げる", down: "下げる" })[m.move] + " " + m.every + "日ごとに" + m.step + (m.type === "time" ? "分" : m.unit || "") + (m.last ? "(" + m.last + "まで)" : ""));
   }
   put("実行間隔", d.interval || "毎日"); put("重み", d.weight != null && d.weight !== "" ? +d.weight : 1); put("攻守", d.stance); put("型", d.kind);
-  put("1日の目標量", d.goal); put("1日の分量", d.quota); put("達成要件", d.requirement); put("省", d.ministries || []);
+  put("1日の目標量", d.goal); put("1日の分量", d.quota); put("達成要件", d.requirement); put("省", d.ministries || []); { const z = mzState({ def: d }); if (z.set) put("省の割り振り", z.tags.map((m, i) => minName(m) + " " + mzFmt(z, i)).join("・")); }
   put("WAVE・STAGE", (d.waves || []).map(w => typeof w === "string" ? w : w.label || ""));
   put("想定の量(0)", a.q0); put("想定の量(50)", a.q50); put("想定の量(100)", a.q100);
   put("想定の質(0)", a.k0); put("想定の質(50)", a.k50); put("想定の質(100)", a.k100);

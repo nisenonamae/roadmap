@@ -319,7 +319,7 @@
       generations  世代を上げた記録
     同じ変更がNotion経由でも入ってくることがあるが、2回効いても結果は同じになる。
   */
-  const EDIT_KEYS = ["name", "slot", "stance", "interval", "weight", "requirement", "quota", "goal", "kind", "assume"];   // assume:想定(量と質の 0・50・100、きつさ、価値)
+  const EDIT_KEYS = ["name", "slot", "stance", "interval", "weight", "requirement", "quota", "goal", "kind", "assume", "minShare"];   // assume:想定(量と質の 0・50・100、きつさ、価値)。minShare:省の割り振り({省: 10分の1の数}。無ければ等分)
   function mergeOverlay(def, ov, today) {
     ov = ov || {};
     const e = ov.edits || {};
