@@ -960,6 +960,8 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 .vsh.on{transform:none}
 .vsh-grab{width:2.6rem;height:.28rem;border-radius:2px;background:#d9d2c4;margin:0 auto .7rem}
 .vsh-name{display:flex;gap:.5rem;align-items:center}
+.vsh-q{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;border:1.5px solid #d8d0c2;border-radius:10px;background:#fff;padding:.5rem .65rem;outline:none}
+.vsh-q:focus{border-color:#2a2621}
 .vsh-name input{flex:1;min-width:0;font:inherit;font-size:1.05rem;font-weight:700;border:none;border-bottom:2px solid #2a2621;background:transparent;padding:.35rem .1rem;outline:none}
 .vsh-col{display:flex;gap:.3rem}.vsh-col i{width:1.3rem;height:1.3rem;border-radius:5px;cursor:pointer;border:2px solid transparent;box-sizing:border-box}.vsh-col i.on{border-color:#2a2621}
 .vsh .cg{margin-top:.9rem}.vsh .cg h4{margin:0 0 .35rem;font-size:.78rem;color:#9a9080;font-weight:700}
@@ -1237,7 +1239,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-14 r160";
+const APP_VERSION = "2026-12-15 r161";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4938,7 +4940,12 @@ function ckViewList(){
   fixed.forEach(v => { v.sort = so[v.id] || (v.id === "all" ? old : "") || "slot"; });
   return fixed.concat((s.ckViews || []).map(v => Object.assign({}, v, { mine: true, sort: v.sort || "slot", c: v.c || {} })));
 }
+// r161 名前で絞る:空白で区切った言葉のどれかが、名前(か別名)に入っていれば当てはまる
+const ckFold = x => String(x || "").toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const ckNameHit = (q, t) => { const ws = ckFold(q).split(/\s+/).filter(Boolean); if (!ws.length) return true;
+  const nm = ckFold([t.def.name].concat(t.def.aliases || []).join(" ")); return ws.some(w => nm.includes(w)); };
 function ckMatch(c, t, kc, isDone){
+  if (c.name && !ckNameHit(c.name, t)) return false;
   const has = (k, v) => !c[k] || !c[k].length || c[k].includes(v);
   return has("kind", kc(t).kind) && has("slot", CHECK_SLOTS.includes(t.def.slot) ? t.def.slot : "その他") && has("place", kc(t).place) &&
     (!c.min || !c.min.length || (t.def.ministries || []).some(m => c.min.includes(m))) && has("st", t.status) &&
@@ -4990,14 +4997,26 @@ function ckSheetDraw(){
   const n = today.filter(t => ckMatch(S.c, t, kc, isDone)).length;
   sh.innerHTML = '<div class="vsh-grab"></div><div class="vsh-name"><input id="ck-vsh-name" placeholder="ビューの名前" value="' + esc(S.name) + '"><span class="vsh-col">' +
       VCOLS.map(c => '<i data-vcol="' + c + '" class="' + (c === S.col ? "on" : "") + '" style="background:' + c + '"></i>').join("") + "</span></div>" +
+    '<div class="cg"><h4>名前</h4><input class="vsh-q" id="ck-vsh-q" placeholder="例: 誘惑断ち" value="' + esc(S.c.name || "") + '"></div>' +
     grp("kind", "種類", VKORD, k => vKz(k) + (k === "always" ? "ずっと" : KIND_NAME[k])) + grp("slot", "時間帯", slots, o => (o === "その他" ? "" : slotIc(o)) + esc(o)) +
     (places.length > 1 ? grp("place", "場所", places) : "") + (mins.length > 1 ? grp("min", "省", mins, o => esc(minName(o))) : "") + (sts.length > 1 ? grp("st", "状況", sts) : "") +
     '<div class="cg"><h4>しぼる</h4><div class="cs"><button type="button" data-vtg="reach" aria-pressed="' + !!S.c.reach + '">' + hgHtml(1) + '落ちそうなもの</button><button type="button" data-vtg="open" aria-pressed="' + !!S.c.open + '">まだのもの</button></div></div>' +
     sortG + '<div class="vsh-foot">' + (S.edit ? '<button type="button" class="del" data-vdel>消す</button>' : "") + '<span class="hit">当てはまる <b>' + n + '</b> 件</span><button type="button" class="go" data-vsave>' + (S.edit ? "直す" : "作る") + "</button></div>";
 }
+function ckSheetQ(){
+  const S = ckSheet, qi = document.getElementById("ck-vsh-q"); if (!S || !qi) return;
+  const q = qi.value.trim(); if (q) S.c.name = q; else delete S.c.name;
+}
+document.addEventListener("input", e => {
+  if (e.target.id !== "ck-vsh-q" || !ckSheet) return;
+  ckSheetQ();
+  const kc = t => cfgOf(state.settings, t.def.name), isDone = t => window.TaskEngine.DONE.has(t.check);
+  const hb = document.querySelector("#ck-vsh .hit b"); if (hb) hb.textContent = (state.ckToday || []).filter(t => ckMatch(ckSheet.c, t, kc, isDone)).length;
+});
 async function ckSheetClick(b){
   const S = ckSheet; if (!S) return;
   const ni = document.getElementById("ck-vsh-name"); if (ni) S.name = ni.value;
+  ckSheetQ();
   if (b.dataset.vcol) { S.col = b.dataset.vcol; return ckSheetDraw(); }
   if (b.dataset.vk) { const a = S.c[b.dataset.vk] = S.c[b.dataset.vk] || [], o = b.dataset.vo, i = a.indexOf(o); if (i < 0) a.push(o); else a.splice(i, 1); if (!a.length) delete S.c[b.dataset.vk]; return ckSheetDraw(); }
   if (b.dataset.vtg) { if (S.c[b.dataset.vtg]) delete S.c[b.dataset.vtg]; else S.c[b.dataset.vtg] = true; return ckSheetDraw(); }
