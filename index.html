@@ -951,7 +951,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 .vw button[aria-pressed="true"]{background:#2a2621;border-color:#2a2621;color:#fff}
 .vw button[aria-pressed="true"] b{background:rgba(255,255,255,.18);color:#fff}
 .vw button[aria-pressed="true"] .kz{background:#fff;border-radius:50%}
-.mz-bar{position:relative;display:flex;height:3.2rem;border-radius:14px;overflow:hidden;margin-top:.55rem;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.mz-bar{position:relative;isolation:isolate;display:flex;height:3.2rem;border-radius:14px;overflow:hidden;margin-top:.55rem;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize}
 .mz-seg{position:relative;display:flex;align-items:center;gap:.45rem;padding:0 .75rem;background:var(--c);color:#fff;min-width:0;overflow:hidden;box-sizing:border-box}
 .mz-seg .mmark{background:#fff;color:var(--c)}
 .mz-seg b{font-size:.9rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -1256,7 +1256,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-15 r164";
+const APP_VERSION = "2026-12-15 r165";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
