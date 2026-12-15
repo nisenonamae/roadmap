@@ -1240,7 +1240,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-15 r162";
+const APP_VERSION = "2026-12-15 r163";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4939,7 +4939,11 @@ function ckViewList(){
   const s = state.settings || {}, so = s.ckViewSort || {}, old = (lsGet(KEY_CKVIEW, {}) || {}).sort;
   const fixed = [{ id: "all", name: "ぜんぶ", c: {} }].concat(VKORD.map(k => ({ id: "k:" + k, kind: k, name: k === "always" ? "ずっと" : KIND_NAME[k], c: { kind: [k] } })));
   fixed.forEach(v => { v.sort = so[v.id] || (v.id === "all" ? old : "") || "slot"; });
-  return fixed.concat((s.ckViews || []).map(v => Object.assign({}, v, { mine: true, sort: v.sort || "slot", c: v.c || {} })));
+  // r163 種類の札も直せる・消せる。直したものは自分のビューとして同じ場所に置き、消したものは ckHidden に覚える
+  const mine = s.ckViews || [], hid = new Set(s.ckHidden || []), asMine = v => Object.assign({}, v, { mine: true, sort: v.sort || "slot", c: v.c || {} });
+  return fixed.filter(v => !hid.has(v.id)).map(v => { const o = mine.find(x => x.id === v.id); if (!o) return v;
+      const ks = (o.c && o.c.kind) || []; return Object.assign(asMine(o), { kind: ks.length === 1 && ks[0] === v.kind ? v.kind : undefined }); })
+    .concat(mine.filter(v => !fixed.some(f => f.id === v.id)).map(asMine));
 }
 // r161 名前で絞る:空白で区切った言葉のどれかが、名前(か別名)に入っていれば当てはまる
 const ckFold = x => String(x || "").toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
@@ -4971,7 +4975,7 @@ function ckViewsRender(list, cur, today, kc, isDone){
 let ckSheet = null;
 function ckSheetOpen(edit){
   const v = edit ? ckViewList().find(x => x.id === ckCurId()) : null;
-  ckSheet = { edit: !!v, fixed: !!(v && !v.mine), id: v ? v.id : null, name: v ? v.name : "", col: (v && v.col) || VCOLS[1], sort: (v && v.sort) || "slot", c: JSON.parse(JSON.stringify((v && v.c) || {})) };
+  ckSheet = { edit: !!v, fixed: !!(v && v.id === "all"), id: v ? v.id : null, name: v ? v.name : "", col: (v && v.col) || VCOLS[1], sort: (v && v.sort) || "slot", c: JSON.parse(JSON.stringify((v && v.c) || {})) };
   ckSheetDraw();
   document.getElementById("ck-vsh-bg").hidden = false;
   const sh = document.getElementById("ck-vsh"); sh.setAttribute("aria-hidden", "false"); requestAnimationFrame(() => sh.classList.add("on"));
@@ -4985,7 +4989,9 @@ function ckSheetDraw(){
   const today = state.ckToday || [], kc = t => cfgOf(state.settings, t.def.name), isDone = t => window.TaskEngine.DONE.has(t.check);
   const sortG = '<div class="cg"><h4>並べ方</h4><div class="cs">' + Object.keys(VSORT).map(k => '<button type="button" data-vsort="' + k + '" aria-pressed="' + (S.sort === k) + '">' + VSORT[k] + "</button>").join("") + "</div></div>";
   if (S.fixed) {
+    const hid = (state.settings.ckHidden || []).filter(id => id.startsWith("k:")), kn = id => { const k = id.slice(2); return vKz(k) + (k === "always" ? "ずっと" : KIND_NAME[k] || k); };
     sh.innerHTML = '<div class="vsh-grab"></div><div class="vsh-name"><b style="font-size:1.05rem">' + esc(S.name) + "</b></div>" + sortG +
+      (hid.length ? '<div class="cg"><h4>消したビューを戻す</h4><div class="cs">' + hid.map(id => '<button type="button" data-vrestore="' + esc(id) + '">' + kn(id) + "</button>").join("") + "</div></div>" : "") +
       '<div class="vsh-foot"><span class="hit"></span><button type="button" class="go" data-vsave>決める</button></div>';
     return;
   }
@@ -5023,9 +5029,14 @@ async function ckSheetClick(b){
   if (b.dataset.vtg) { if (S.c[b.dataset.vtg]) delete S.c[b.dataset.vtg]; else S.c[b.dataset.vtg] = true; return ckSheetDraw(); }
   if (b.dataset.vsort) { S.sort = b.dataset.vsort; return ckSheetDraw(); }
   const st = state.settings;
+  if (b.dataset.vrestore) {
+    st.ckHidden = (st.ckHidden || []).filter(id => id !== b.dataset.vrestore);
+    ckSheetDraw(); renderTodayRecords(taskStates()); markDirty(); if (state.conn) await saveSettings(); return;
+  }
   if (b.hasAttribute("data-vdel")) {
     if (!confirm("「" + S.name + "」を消しますか?")) return;
     st.ckViews = (st.ckViews || []).filter(v => v.id !== S.id); lsSet(KEY_CKCUR, "all");
+    if (String(S.id).startsWith("k:")) st.ckHidden = Array.from(new Set((st.ckHidden || []).concat([S.id])));
   } else if (b.hasAttribute("data-vsave")) {
     if (S.fixed) st.ckViewSort = Object.assign({}, st.ckViewSort || {}, { [S.id]: S.sort });
     else {
