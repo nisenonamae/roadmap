@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>書き板(試し21)</title>
+<title>書き板(試し22)</title>
 <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-static.css">
@@ -109,7 +109,7 @@ body.embed #side{right:52px;left:8px;width:auto;top:8px;bottom:8px}
 <div id="bgw"></div><canvas id="cv"></canvas>
 <div id="world"></div>
 <div id="bar" class="dock">
-  <button id="mpen" aria-label="ペン(ドラッグで書く)" title="ペン:ドラッグで書く(右ドラッグなら いつでも書ける)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
+  <button id="mpen" aria-label="ペン(ドラッグで書く)" title="ペン:ドラッグで書く。最後に少し止めると直線(Shift を押しながらでも)。右ドラッグなら いつでも書ける" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
   <button id="mer" aria-label="消しゴム(触れた線を消す)" title="消しゴム:触れた線がまるごと消える。押すだけで1本ずつも消せる(Shift+右ドラッグなら いつでも)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l5 5-9 9H7l-3-3z"/><path d="M8 20h12"/></svg></button>
   <button id="merp" aria-label="部分消しゴム(なぞった所だけ消す)" title="部分消しゴム:なぞった所だけ消す(線が途中で切れる)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l4 4-7 7H8l-2-2z"/><path d="M3 20h4M10 20h3M16 20h5"/></svg></button>
   <i></i>
@@ -155,7 +155,7 @@ body.embed #side{right:52px;left:8px;width:auto;top:8px;bottom:8px}
 </div>
 <div id="prevtag">前回の板書(見るだけ)</div>
 <div id="toast"><span id="tt"></span><button id="tb">戻す</button></div>
-<div id="hint">クリックで打つ ／ ドラッグで選ぶ ／ 右ドラッグで線・Shift+右ドラッグで消す ／ ホイールで動かす・Ctrl+ホイールで拡大</div>
+<div id="hint">クリックで打つ ／ ドラッグで選ぶ ／ 右ドラッグで線(最後に止めると直線)・Shift+右ドラッグで消す ／ ホイールで動かす・Ctrl+ホイールで拡大</div>
 <script>
 "use strict";
 /* 書き板(試し6)
@@ -243,7 +243,8 @@ function drawStroke(s){
   if (sel.has(s)) { g.strokeStyle = "rgba(47,111,208,.28)"; g.lineWidth = s.w + 9; path(s); g.stroke(); }
   if (s.dash) g.setLineDash([7, 6]);
   g.strokeStyle = s.c; g.lineWidth = s.w; path(s); g.stroke(); g.setLineDash([]);
-  if (s.arrow && p.length >= 2) { const a = p[p.length - 2], b = p[p.length - 1], t = Math.atan2(b[1] - a[1], b[0] - a[0]), L = 10 + s.w * 2;
+  if (s.arrow && p.length >= 2) { const b = p[p.length - 1]; let a = p[p.length - 2]; for (let i = p.length - 2; i >= 0; i--) { a = p[i]; if (a && Math.hypot(b[0] - a[0], b[1] - a[1]) > 14) break; }   // 曲線の矢印は少し手前の点から向きを取る
+    const t = Math.atan2(b[1] - a[1], b[0] - a[0]), L = 10 + s.w * 2;
     g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - L * Math.cos(t - .45), b[1] - L * Math.sin(t - .45)); g.moveTo(b[0], b[1]); g.lineTo(b[0] - L * Math.cos(t + .45), b[1] - L * Math.sin(t + .45)); g.stroke(); }
 }
 function redraw(){
@@ -254,7 +255,7 @@ function redraw(){
   let gap = 40; while (gap * z < 16) gap *= 2;   // 方眼の点(拡大・縮小がわかる)
   g.fillStyle = "#E6E0D3"; const r = 1.1 / z;
   for (let x = Math.floor(ax / gap) * gap; x < bx; x += gap) for (let y = Math.floor(ay / gap) * gap; y < by; y += gap) g.fillRect(x - r, y - r, r * 2, r * 2);
-  strokes.forEach(drawStroke); if (drawing) drawStroke(drawing); drawDraft();
+  strokes.forEach(drawStroke); if (drawing) drawStroke((drawing.straight || drawing.sh) ? Object.assign({}, drawing, { pts: straightPts(drawing.pts[0], [mouse.x, mouse.y]), arrow: arrow }) : Object.assign({}, drawing, { arrow: arrow })); drawDraft();
   if (guide !== null) { g.save(); g.strokeStyle = "rgba(47,111,208,.5)"; g.lineWidth = 1 / z; g.setLineDash([4 / z, 4 / z]); g.beginPath(); g.moveTo(guide, ay); g.lineTo(guide, by); g.stroke(); g.restore(); }
   if (marq) { const x = Math.min(marq.x0, marq.x1), y = Math.min(marq.y0, marq.y1), w = Math.abs(marq.x1 - marq.x0), h = Math.abs(marq.y1 - marq.y0);
     g.save(); g.fillStyle = "rgba(47,111,208,.07)"; g.fillRect(x, y, w, h); g.strokeStyle = "rgba(47,111,208,.55)"; g.lineWidth = 1 / z; g.setLineDash([5 / z, 4 / z]); g.strokeRect(x, y, w, h); g.restore(); }
@@ -268,19 +269,18 @@ function penMove(){
   if (Math.hypot(pen.x - l[0], pen.y - l[1]) * view.z > .8) drawing.pts.push([pen.x, pen.y]);
   redraw();
 }
+function straightPts(a, b){ let ex = b[0], ey = b[1]; const chord = Math.hypot(ex - a[0], ey - a[1]), ang = Math.atan2(ey - a[1], ex - a[0]), sn = Math.round(ang / (Math.PI / 4)) * (Math.PI / 4);
+  if (Math.abs(ang - sn) < .14) { ex = a[0] + Math.cos(sn) * chord; ey = a[1] + Math.sin(sn) * chord; } return [a, [ex, ey]]; }
 function relax(p){ for (let k = 0; k < 2; k++) { const q = p.map(v => v.slice()); for (let i = 1; i < p.length - 1; i++) { q[i][0] = (p[i - 1][0] + 2 * p[i][0] + p[i + 1][0]) / 4; q[i][1] = (p[i - 1][1] + 2 * p[i][1] + p[i + 1][1]) / 4; } p = q; } return p; }
 function penUp(){
   drawing.pts.push([mouse.x, mouse.y]);
   let p = relax(drawing.pts); const a = p[0], b = p[p.length - 1], z = view.z;
   let len = 0; for (let i = 1; i < p.length; i++) len += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
   if (len * z < 6) { drawing = null; redraw(); return; }   // 右クリックしただけ
-  const chord = Math.hypot(b[0] - a[0], b[1] - a[1]), straight = chord * z > 24 && len / chord < (arrow ? 1.25 : 1.08);
-  if (straight) {   // まっすぐな線(と矢印)は直線に。水平・垂直・45°に寄せる
-    let ex = b[0], ey = b[1]; const ang = Math.atan2(ey - a[1], ex - a[0]), sn = Math.round(ang / (Math.PI / 4)) * (Math.PI / 4);
-    if (Math.abs(ang - sn) < .14) { ex = a[0] + Math.cos(sn) * chord; ey = a[1] + Math.sin(sn) * chord; }
-    p = [a, [ex, ey]];
-  }
-  drawing.pts = p; drawing.arrow = arrow && straight;
+  const straight = (drawing.straight || drawing.sh) && Math.hypot(b[0] - a[0], b[1] - a[1]) * z > 8;
+  if (straight) p = straightPts(drawing.pts[0], [mouse.x, mouse.y]);   // 止めた・Shift:直線に。水平・垂直・45°に寄せる
+  delete drawing.straight; delete drawing.sh; delete drawing.ht;
+  drawing.pts = p; if (arrow) drawing.arrow = true;
   snap(); strokes.push(drawing); drawing = null; redraw(); saveSoon();
 }
 function segD(x, y, a, b){ const L = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / L)); return Math.hypot(a[0] + t * (b[0] - a[0]) - x, a[1] + t * (b[1] - a[1]) - y); }
@@ -455,8 +455,12 @@ function emptyGesture(e){   // 何もない所:クリック=打つ、ドラッ�
 function startDraw(e, cap){
   if (edOn) commit(false);
   const [x, y] = toW(e.clientX, e.clientY); mouse = { x, y }; pen = { x, y }; F.dx = F.dy = 0; F.t = performance.now() / 1000;
-  drawing = { c: col, w: 3.5, pts: [[x, y]], dash: dash || undefined };
-  track(cap, e.pointerId, q => { const [a, b] = toW(q.clientX, q.clientY); mouse = { x: a, y: b }; penMove(); }, () => penUp());
+  drawing = { c: col, w: 3.5, pts: [[x, y]], dash: dash || undefined, sh: e.shiftKey };
+  // 試し22 ふつうは描いたままの曲線。最後に少し止めると直線になる(止めている間に直線で見せる。また動かせば曲線に戻る)。Shift を押しながらでも直線
+  let hx = e.clientX, hy = e.clientY; const hold = () => { clearTimeout(drawing && drawing.ht); if (drawing) drawing.ht = setTimeout(() => { if (drawing) { drawing.straight = true; redraw(); } }, 450); }; hold();
+  track(cap, e.pointerId, q => { const [a, b] = toW(q.clientX, q.clientY); mouse = { x: a, y: b }; if (drawing) drawing.sh = q.shiftKey;
+    if (Math.hypot(q.clientX - hx, q.clientY - hy) > 5) { hx = q.clientX; hy = q.clientY; if (drawing) drawing.straight = false; hold(); }
+    penMove(); }, () => { if (drawing) clearTimeout(drawing.ht); penUp(); });
 }
 function startPan(e, cap){   // 中ボタン、または Space を押しながらドラッグで板を動かす
   const sx = e.clientX, sy = e.clientY, vx = view.x, vy = view.y; cv.classList.add("panning");
