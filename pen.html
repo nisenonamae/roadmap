@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>書き板(試し17)</title>
+<title>書き板(試し18)</title>
 <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-static.css">
@@ -12,6 +12,7 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#FDFCF8;font-family:"M PLUS Rounded 1c","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink)}
 #cv{position:fixed;inset:0;touch-action:none;z-index:1}
 #cv.pan{cursor:grab}#cv.panning{cursor:grabbing}
+#bgw{position:fixed;left:0;top:0;width:0;height:0;z-index:0;pointer-events:none;transform-origin:0 0}#bgw svg{display:block}
 #world{position:fixed;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none;transform-origin:0 0}
 #world math-field{position:absolute;display:inline-block;width:max-content;pointer-events:auto;background:transparent;border:0;outline:0;padding:2px 6px;border-radius:8px;min-width:24px;color:var(--c,#26221E);--caret-color:var(--gold);--selection-background-color:rgba(201,149,43,.25);--contains-highlight-background-color:transparent;--placeholder-color:#B9B0A0;cursor:default}
 #world math-field.ed{cursor:text;background:rgba(201,149,43,.09);box-shadow:0 0 0 1.5px rgba(201,149,43,.55)}
@@ -104,7 +105,7 @@ body.embed #side{right:52px;left:8px;width:auto;top:8px;bottom:8px}
 </style>
 </head>
 <body>
-<canvas id="cv"></canvas>
+<div id="bgw"></div><canvas id="cv"></canvas>
 <div id="world"></div>
 <div id="bar" class="dock">
   <button data-c="#26221E" aria-pressed="true" aria-label="黒"><span class="sw" style="--c:#26221E"></span></button>
@@ -160,7 +161,7 @@ const cv = document.getElementById("cv"), g = cv.getContext("2d"), world = docum
 const KEY = "kakiita5", OLD = "kakiita4", CFG = "kakiita-cfg";
 const EMBED = new URLSearchParams(location.search).has("embed");   // Anki2 の学習メモの中で使うとき(カードごとの板)
 if (EMBED) document.body.classList.add("embed");
-let cardId = null, prevData = null, viewingPrev = false, stash = null;
+let cardId = null, prevData = null, viewingPrev = false, stash = null, BG = null;   // BG:下に敷く絵(行軍表の整理の板の手描き。見るだけ)
 const toHost = m => { if (EMBED && parent !== window) parent.postMessage(m, location.origin); };
 let W, H, DPR = devicePixelRatio || 1;
 let col = "#26221E", fs = 34, arrow = false;
@@ -172,7 +173,7 @@ const toW = (cx, cy) => [(cx - view.x) / view.z, (cy - view.y) / view.z];
 
 /* ── 見る範囲(拡大・縮小・移動) ── */
 function applyView(){
-  world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`;
+  world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`; const bw = document.getElementById("bgw"); if (bw) bw.style.transform = world.style.transform;
   document.getElementById("zp").textContent = Math.round(view.z * 100) + "%";
   redraw(); saveSoon();
 }
@@ -186,6 +187,7 @@ function ptsOf(s){   // 範囲を調べる用の点(円は周りの点)
 }
 function fitAll(){
   const bs = [...items().map(itemRectW), ...strokes.map(s => { const xs = ptsOf(s).map(q => q[0]), ys = ptsOf(s).map(q => q[1]); return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) }; })];
+  if (BG) bs.push({ x0: 0, y0: 0, x1: BG.w, y1: BG.h });
   if (!bs.length) { view = { x: 0, y: 0, z: 1 }; applyView(); return; }
   const x0 = Math.min(...bs.map(b => b.x0)), y0 = Math.min(...bs.map(b => b.y0)), x1 = Math.max(...bs.map(b => b.x1)), y1 = Math.max(...bs.map(b => b.y1));
   const pad = 90, z = Math.min(2, Math.max(.15, Math.min((W - pad * 2) / Math.max(1, x1 - x0), (H - pad * 2) / Math.max(1, y1 - y0))));
@@ -1184,6 +1186,8 @@ if (EMBED) addEventListener("message", e => {
   if (e.origin !== location.origin || !e.data) return; const m = e.data;
   if (m.t === "pen-card") setCard(m.cid, m.data, m.prev);
   else if (m.t === "pen-focus") focusEd();
+  else if (m.t === "pen-bg") { BG = m.svg ? { w: m.w || 1600, h: m.h || 1000 } : null; document.getElementById("bgw").innerHTML = m.svg || "";
+    if (m.fit && BG) { const z = Math.min(2, (W - 70) / BG.w, (H - 60) / BG.h); view = { z, x: Math.round((W - 50 - BG.w * z) / 2), y: Math.round((H - BG.h * z) / 2) }; applyView(); } }
   else if (m.t === "pen-zoom") { if (m.k === 0) fitAll(); else if (m.f) zoomAt(m.x == null ? W / 2 : m.x, m.y == null ? H / 2 : m.y, view.z * m.f); else zoomAt(W / 2, H / 2, view.z * (m.k > 0 ? 1.25 : 0.8)); }
   else if (m.t === "pen-clear") { if (viewingPrev) togglePrev(); if (edOn) commit(false); if (!strokes.length && !items().length) return; snap(); strokes.length = 0; items().forEach(x => x.remove()); setSel([]); saveSoon(); }
 });
