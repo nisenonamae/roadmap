@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>書き板(試し24)</title>
+<title>書き板(試し25)</title>
 <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-static.css">
@@ -52,6 +52,7 @@ body.embed #bar{right:6px;padding:4px;gap:3px}
 body.embed #bar i{width:20px}
 body.embed #zoom{right:6px;bottom:6px}
 body.embed #side{right:52px;left:8px;width:auto;top:8px;bottom:8px}
+#rsz{position:fixed;z-index:6;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:4px;background:#fff;border:2px solid #2F6FD0;cursor:nwse-resize;display:none;touch-action:none}#rsz:hover{background:#2F6FD0}
 #fsz{font-weight:800;font-size:.72rem;color:var(--sub);text-align:center;padding:4px 0;cursor:ns-resize;user-select:none;touch-action:none;border-radius:8px}#fsz:hover{background:rgba(38,34,30,.06);color:var(--ink)}#bar sup{font-size:.6em;margin-left:1px}
 #bar .sw{width:18px;height:18px;border-radius:50%;background:var(--c)}
 #bar button[aria-pressed="true"] .sw{box-shadow:0 0 0 2px #fff}
@@ -108,7 +109,7 @@ body.embed #side{right:52px;left:8px;width:auto;top:8px;bottom:8px}
 </head>
 <body>
 <div id="bgw"></div><canvas id="cv"></canvas>
-<div id="world"></div>
+<div id="world"></div><div id="rsz" title="ドラッグで大きさを変える"></div>
 <div id="bar" class="dock">
   <button id="mpen" aria-label="ペン(ドラッグで書く)" title="ペン:ドラッグで書く。最後に少し止めると直線(Shift を押しながらでも)。右ドラッグなら いつでも書ける" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
   <button id="mer" aria-label="消しゴム(触れた線を消す)" title="消しゴム:触れた線がまるごと消える。押すだけで1本ずつも消せる(Shift+右ドラッグなら いつでも)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l5 5-9 9H7l-3-3z"/><path d="M8 20h12"/></svg></button>
@@ -251,7 +252,7 @@ function drawStroke(s){
     g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - L * Math.cos(t - .45), b[1] - L * Math.sin(t - .45)); g.moveTo(b[0], b[1]); g.lineTo(b[0] - L * Math.cos(t + .45), b[1] - L * Math.sin(t + .45)); g.stroke(); }
 }
 function redraw(){
-  if (!W) return;
+  if (!W) return; if (typeof rszPos === "function") rszPos();
   g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H);
   const z = view.z; g.setTransform(DPR * z, 0, 0, DPR * z, DPR * view.x, DPR * view.y);
   const [ax, ay] = toW(0, 0), [bx, by] = toW(W, H);
@@ -360,7 +361,7 @@ function focusEd(){   // MathLive の focus() は欄を動かした直後だと�
 function placeEd(x, y, latex, c, f){
   setSel([]);
   ED.style.left = x + "px"; ED.style.top = y + "px"; ED.style.setProperty("--c", c || col); ED.style.fontSize = (f || fs) + "px";
-  moves.length = 0; ED.value = latex || ""; ED.classList.add("ed"); ED.classList.remove("hid"); edOn = true; document.body.classList.add("typing"); lastEd = { x, y }; focusEd(); if (typeof showF === "function") showF();
+  moves.length = 0; ED.value = latex || ""; ED.classList.add("ed"); ED.classList.remove("hid"); edOn = true; document.body.classList.add("typing"); lastEd = { x, y }; focusEd(); if (typeof showF === "function") showF(); requestAnimationFrame(() => rszPos());
   if (latex) ED.executeCommand("moveToMathfieldEnd");
 }
 function commit(next){   // いま打っている式を置く。next なら ED は下の行へ
@@ -375,7 +376,7 @@ function commit(next){   // いま打っている式を置く。next なら ED �
   else hideEd();
   saveSoon();
 }
-function hideEd(){ document.body.classList.remove("typing"); edOn = false; ED.value = ""; ED.classList.remove("ed"); ED.classList.add("hid"); ED.style.left = "-99999px"; focusEd(); if (typeof showF === "function") showF(); }
+function hideEd(){ document.body.classList.remove("typing"); edOn = false; ED.value = ""; ED.classList.remove("ed"); ED.classList.add("hid"); ED.style.left = "-99999px"; focusEd(); if (typeof showF === "function") showF(); rszPos(); }
 function editItem(m){
   const o = ser(m); pend = state(); m.remove();
   placeEd(o.x, o.y, o.v, o.c, o.f); orig = o.v;
@@ -940,6 +941,7 @@ function makeEd(){
     if (ch === "." && !scPrefix(L, ".")) { pd(); ED.insert("_{#?}", { selectionMode: "placeholder", focus: true }); ED._sub = "l"; ED._subN = 0; } }, true);
   ED.addEventListener("keydown", e => { if (ED._sub && /^(Arrow|Backspace|Delete|Escape|Enter|Tab)/.test(e.key)) { ED._sub = null; ED._subN = 0; } }, true);
   ED.addEventListener("beforeinput", e => { const dl = dotsL(); if (dl && (e.data === "…" || e.data === "⋯")) { e.preventDefault(); ED.insert(dl, { focus: true, scrollIntoView: true }); } });
+  ED.addEventListener("input", () => rszPos());
   ED.addEventListener("input", () => { const dl = dotsL(); if (!dl) return; let v = ""; try { v = ED.getValue(0, ED.position, "latex"); } catch (e) { return; }
     if (/(・・・|．．．)$/.test(v)) { for (let i = 0; i < 3; i++) ED.executeCommand("deleteBackward"); ED.insert(dl, { focus: true }); } else if (/\\ldots$/.test(v) && ED._lastKey === "…") { ED.executeCommand("deleteBackward"); ED.insert(dl, { focus: true }); } });
   ED.addEventListener("keydown", e => { ED._lastKey = e.key; }, true);
@@ -1212,6 +1214,31 @@ document.getElementById("fdn").onclick = () => stepF(false);
 window.addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey)) return; const up = e.key === "]" || (e.shiftKey && (e.key === ">" || e.key === ".")), dn = e.key === "[" || (e.shiftKey && (e.key === "<" || e.key === ","));
   if (!up && !dn) return; e.preventDefault(); e.stopPropagation(); stepF(up); }, true);
 showF();
+/* 試し25 マウスで大きさを変える:打っている行・選んだもの(式も線も)の右下に出る□をドラッグ。左上を動かさずに広げ縮める */
+function rszBox(){
+  if (edOn) { const r = itemRectW(ED); return { ...r, ed: true }; }
+  if (!sel.size) return null; let b = null; const add = (x0, y0, x1, y1) => { b = b ? { x0: Math.min(b.x0, x0), y0: Math.min(b.y0, y0), x1: Math.max(b.x1, x1), y1: Math.max(b.y1, y1) } : { x0, y0, x1, y1 }; };
+  sel.forEach(o => { if (o.tagName) { const r = itemRectW(o); add(r.x0, r.y0, r.x1, r.y1); } else if (o.pts) { const ps = o.pts.filter(Boolean); if (ps.length) add(Math.min(...ps.map(p => p[0])), Math.min(...ps.map(p => p[1])), Math.max(...ps.map(p => p[0])), Math.max(...ps.map(p => p[1]))); } });
+  return b;
+}
+function rszPos(){ const h = document.getElementById("rsz"); if (!h) return; const b = (drawing || marq) ? null : rszBox();
+  if (!b || b.x1 - b.x0 < 1) { h.style.display = "none"; return; }
+  h.style.display = "block"; h.style.left = (b.x1 * view.z + view.x + 4) + "px"; h.style.top = (b.y1 * view.z + view.y + 4) + "px"; }
+document.getElementById("rsz").addEventListener("pointerdown", e => {
+  e.preventDefault(); e.stopPropagation(); const b = rszBox(); if (!b) return; const h = e.currentTarget; h.setPointerCapture(e.pointerId);
+  const ed = b.ed, ms = selF(), ss = [...sel].filter(o => !o.tagName && o.pts);
+  if (!ed) snap();
+  const f0 = ed ? (parseFloat(ED.style.fontSize) || fs) : 0, st = ms.map(o => [o, parseFloat(o.style.left), parseFloat(o.style.top), parseFloat(o.style.fontSize) || fs]),
+    sp = ss.map(o => [o, o.pts.map(p => p && [p[0], p[1]]), o.w]), d0 = (b.x1 - b.x0) + (b.y1 - b.y0);
+  const mv = q => { const [px, py] = toW(q.clientX, q.clientY); let k = Math.max(.08, ((px - b.x0) + (py - b.y0)) / d0);
+    if (ed) { const v = fclamp(f0 * k); ED.style.fontSize = v + "px"; fs = v; try { localStorage.setItem("kakiita-fs", fs); } catch (x) {} }
+    else { if (st.length) { const lo = Math.min(...st.map(t => t[3])), hi = Math.max(...st.map(t => t[3])); k = Math.max(FMIN / lo, Math.min(FMAX / hi, k)); }   // 字が限りを越えないように全体の比を抑える
+      st.forEach(([o, x, y, f]) => { o.style.left = (b.x0 + (x - b.x0) * k) + "px"; o.style.top = (b.y0 + (y - b.y0) * k) + "px"; o.style.fontSize = (Math.round(f * k * 10) / 10) + "px"; });
+      sp.forEach(([o, pts, w]) => { o.pts = pts.map(p => p && [b.x0 + (p[0] - b.x0) * k, b.y0 + (p[1] - b.y0) * k]); o.w = Math.max(1, Math.min(30, w * k)); }); }
+    showF(); redraw(); };
+  const up = () => { h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up); if (ed) ED.focus(); else saveSoon(); rszPos(); };
+  h.addEventListener("pointermove", mv); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+});
 document.getElementById("arw").onclick = e => { arrow = !arrow; e.currentTarget.setAttribute("aria-pressed", arrow); };
 document.getElementById("un").onclick = undo;
 document.getElementById("mpen").onclick = () => setMode("pen");
