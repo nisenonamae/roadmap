@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>書き板(試し23)</title>
+<title>書き板(試し24)</title>
 <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-static.css">
@@ -52,6 +52,7 @@ body.embed #bar{right:6px;padding:4px;gap:3px}
 body.embed #bar i{width:20px}
 body.embed #zoom{right:6px;bottom:6px}
 body.embed #side{right:52px;left:8px;width:auto;top:8px;bottom:8px}
+#fsz{font-weight:800;font-size:.72rem;color:var(--sub);text-align:center;padding:4px 0;cursor:ns-resize;user-select:none;touch-action:none;border-radius:8px}#fsz:hover{background:rgba(38,34,30,.06);color:var(--ink)}#bar sup{font-size:.6em;margin-left:1px}
 #bar .sw{width:18px;height:18px;border-radius:50%;background:var(--c)}
 #bar button[aria-pressed="true"] .sw{box-shadow:0 0 0 2px #fff}
 #zoom{right:12px;bottom:12px;padding:4px 6px;gap:2px}
@@ -117,7 +118,9 @@ body.embed #side{right:52px;left:8px;width:auto;top:8px;bottom:8px}
   <button data-c="#B5432F" aria-label="赤"><span class="sw" style="--c:#B5432F"></span></button>
   <button data-c="#2F4F8A" aria-label="青"><span class="sw" style="--c:#2F4F8A"></span></button>
   <i></i>
-  <button data-f="24" aria-label="小さい字">小</button><button data-f="34" aria-pressed="true" aria-label="中くらいの字">中</button><button data-f="48" aria-label="大きい字">大</button>
+  <button id="fup" aria-label="字を大きく" title="字を大きく(Ctrl+])"><span>A<sup>+</sup></span></button>
+  <div id="fsz" title="字の大きさ:上下にドラッグ・ホイールで自由に変える">34</div>
+  <button id="fdn" aria-label="字を小さく" title="字を小さく(Ctrl+[)"><span>A<sup>−</sup></span></button>
   <i></i>
   <button id="arw" aria-label="線を矢印にする" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg></button>
   <button id="shp" aria-label="図形" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h11L8.5 9.5z"/><circle cx="16.5" cy="8" r="4.5"/></svg></button>
@@ -169,7 +172,7 @@ if (EMBED) document.body.classList.add("embed");
 let cardId = null, prevData = null, viewingPrev = false, stash = null, BG = null;   // BG:下に敷く絵(行軍表の整理の板の手描き。見るだけ)
 const toHost = m => { if (EMBED && parent !== window) parent.postMessage(m, location.origin); };
 let W, H, DPR = devicePixelRatio || 1;
-let col = "#26221E", fs = 34, arrow = false;
+let col = "#26221E", fs = (() => { try { return +localStorage.getItem("kakiita-fs") || 34; } catch (e) { return 34; } })(), arrow = false;   // 試し24 字の大きさは自由(前に使った大きさを覚える)
 const strokes = [];
 let drawing = null, pen = { x: 0, y: 0 }, mouse = { x: 0, y: 0 }, hover = { x: -1, y: -1 };
 let sel = new Set(), marq = null, guide = null;
@@ -357,7 +360,7 @@ function focusEd(){   // MathLive の focus() は欄を動かした直後だと�
 function placeEd(x, y, latex, c, f){
   setSel([]);
   ED.style.left = x + "px"; ED.style.top = y + "px"; ED.style.setProperty("--c", c || col); ED.style.fontSize = (f || fs) + "px";
-  moves.length = 0; ED.value = latex || ""; ED.classList.add("ed"); ED.classList.remove("hid"); edOn = true; document.body.classList.add("typing"); lastEd = { x, y }; focusEd();
+  moves.length = 0; ED.value = latex || ""; ED.classList.add("ed"); ED.classList.remove("hid"); edOn = true; document.body.classList.add("typing"); lastEd = { x, y }; focusEd(); if (typeof showF === "function") showF();
   if (latex) ED.executeCommand("moveToMathfieldEnd");
 }
 function commit(next){   // いま打っている式を置く。next なら ED は下の行へ
@@ -372,7 +375,7 @@ function commit(next){   // いま打っている式を置く。next なら ED �
   else hideEd();
   saveSoon();
 }
-function hideEd(){ document.body.classList.remove("typing"); edOn = false; ED.value = ""; ED.classList.remove("ed"); ED.classList.add("hid"); ED.style.left = "-99999px"; focusEd(); }
+function hideEd(){ document.body.classList.remove("typing"); edOn = false; ED.value = ""; ED.classList.remove("ed"); ED.classList.add("hid"); ED.style.left = "-99999px"; focusEd(); if (typeof showF === "function") showF(); }
 function editItem(m){
   const o = ser(m); pend = state(); m.remove();
   placeEd(o.x, o.y, o.v, o.c, o.f); orig = o.v;
@@ -393,7 +396,7 @@ function bindItem(m){
 /* ── 選ぶ・動かす ── */
 function setSel(list){
   sel.forEach(o => o.classList && o.classList.remove("sel"));
-  sel = new Set(list); sel.forEach(o => o.classList && o.classList.add("sel")); redraw();
+  sel = new Set(list); sel.forEach(o => o.classList && o.classList.add("sel")); redraw(); if (typeof showF === "function") showF();
 }
 function moveSel(dx, dy){
   sel.forEach(o => { if (o.tagName) { o.style.left = parseFloat(o.style.left) + dx + "px"; o.style.top = parseFloat(o.style.top) + dy + "px"; } else { o.pts.forEach(q => { if (q) { q[0] += dx; q[1] += dy; } }); if (o.at) { o.at[0] += dx; o.at[1] += dy; } } });
@@ -1183,7 +1186,32 @@ addEventListener("pagehide", () => { commit(false); grab(); saveNow(); });   // 
 document.querySelectorAll(".dock > button, #zoom button").forEach(b => b.addEventListener("pointerdown", e => e.preventDefault()));   // 道具を押しても打っている欄から出ない
 function restyle(fn){ if (edOn) { fn(ED); return; } if (!sel.size) return; snap(); sel.forEach(o => fn(o)); redraw(); saveSoon(); }
 document.querySelectorAll("#bar [data-c]").forEach(b => b.onclick = () => { col = b.dataset.c; press("[data-c]", b); restyle(o => o.tagName ? o.style.setProperty("--c", col) : (o.c = col)); });
-document.querySelectorAll("#bar [data-f]").forEach(b => b.onclick = () => { fs = +b.dataset.f; press("[data-f]", b); restyle(o => { if (o.tagName) o.style.fontSize = fs + "px"; }); });
+/* 試し24 字の大きさ:A+ / A− で1段ずつ、数字を上下にドラッグ・ホイールで自由に。打っている行・選んだ式・これから打つ字に効く(選んだ式はそれぞれの大きさのまま比で変える) */
+const FMIN = 10, FMAX = 240, fclamp = v => Math.max(FMIN, Math.min(FMAX, Math.round(v)));
+const selF = () => [...sel].filter(o => o.tagName);
+function curF(){ if (edOn) return parseFloat(ED.style.fontSize) || fs; const m = selF()[0]; return m ? parseFloat(m.style.fontSize) || fs : fs; }
+function showF(){ const el = document.getElementById("fsz"); if (el) el.textContent = Math.round(curF()); }
+function fBase(){ const b = new Map([["fs", fs]]); if (edOn) b.set(ED, parseFloat(ED.style.fontSize) || fs); selF().forEach(o => b.set(o, parseFloat(o.style.fontSize) || fs)); return b; }
+function scaleF(k, base){
+  const ms = selF();
+  if (edOn) { const v = fclamp(base.get(ED) * k); ED.style.fontSize = v + "px"; fs = v; }
+  else if (ms.length) ms.forEach(o => { o.style.fontSize = fclamp(base.get(o) * k) + "px"; });
+  else fs = fclamp(base.get("fs") * k);
+  try { localStorage.setItem("kakiita-fs", fs); } catch (e) {}
+  showF(); redraw(); if (ms.length) saveSoon();
+}
+function stepF(up){ if (!edOn && selF().length) snap(); scaleF(up ? 1.15 : 1 / 1.15, fBase()); if (edOn) ED.focus(); }
+document.getElementById("fup").onclick = () => stepF(true);
+document.getElementById("fdn").onclick = () => stepF(false);
+(() => { const el = document.getElementById("fsz");
+  el.addEventListener("pointerdown", e => { e.preventDefault(); if (!edOn && selF().length) snap(); const base = fBase(), y0 = e.clientY; el.setPointerCapture(e.pointerId);
+    const mv = q => scaleF(Math.pow(1.012, y0 - q.clientY), base), up = () => { el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); if (edOn) ED.focus(); };
+    el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); });
+  let wt = 0; el.addEventListener("wheel", e => { e.preventDefault(); e.stopPropagation(); const now = Date.now(); if (now - wt > 600 && !edOn && selF().length) snap(); wt = now; scaleF(e.deltaY < 0 ? 1.06 : 1 / 1.06, fBase()); }, { passive: false });
+})();
+window.addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey)) return; const up = e.key === "]" || (e.shiftKey && (e.key === ">" || e.key === ".")), dn = e.key === "[" || (e.shiftKey && (e.key === "<" || e.key === ","));
+  if (!up && !dn) return; e.preventDefault(); e.stopPropagation(); stepF(up); }, true);
+showF();
 document.getElementById("arw").onclick = e => { arrow = !arrow; e.currentTarget.setAttribute("aria-pressed", arrow); };
 document.getElementById("un").onclick = undo;
 document.getElementById("mpen").onclick = () => setMode("pen");
