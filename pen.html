@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>書き板(試し22)</title>
+<title>書き板(試し23)</title>
 <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-static.css">
@@ -1242,7 +1242,9 @@ if (EMBED) addEventListener("message", e => {
   else if (m.t === "pen-bg") { const k = m.k || 1; if (m.hit) eraseBefore(); bgv = m.v == null ? null : m.v; BG = m.svg ? { w: (m.w || 1600) * k, h: (m.h || 1000) * k, k } : null; const bw = document.getElementById("bgw"); bw.innerHTML = m.svg || "";   // 試し19 板の拡大はそのまま(Anki2 と同じ打ち心地)。敷く絵のほうを縮める
     const sv = bw.querySelector("svg"); if (sv && BG) { sv.setAttribute("width", BG.w); sv.setAttribute("height", BG.h); } }
   else if (m.t === "pen-zoom") { if (m.k === 0) fitAll(); else if (m.f) zoomAt(m.x == null ? W / 2 : m.x, m.y == null ? H / 2 : m.y, view.z * m.f); else zoomAt(W / 2, H / 2, view.z * (m.k > 0 ? 1.25 : 0.8)); }
-  else if (m.t === "pen-clear") { if (viewingPrev) togglePrev(); if (edOn) commit(false); if (!strokes.length && !items().length) return; snap(); strokes.length = 0; items().forEach(x => x.remove()); setSel([]); saveSoon(); }
+  else if (m.t === "pen-undo") { m.redo ? redo() : undo(); }
+  else if (m.t === "pen-prev") { prevData = m.prev || null; document.body.classList.toggle("hasprev", !!prevData); }
+  else if (m.t === "pen-clear") { if (viewingPrev) togglePrev(); if (edOn) commit(false); if (!strokes.length && !items().length && !BG) return; snap(); strokes.length = 0; items().forEach(x => x.remove()); setSel([]); saveSoon(); }
 });
 function load(){
   if (EMBED) { boards = [blank()]; cur = null; show("card"); toHost({ t: "pen-ready" }); return; }

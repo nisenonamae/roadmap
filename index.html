@@ -1259,7 +1259,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-20 r171";
+const APP_VERSION = "2026-12-20 r172";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -8328,8 +8328,10 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-bd-restore]")) { const b = bdBlk(); bdPush(); const cur = { items: b.items, pen: b.prev.pen || null, at: b.at }; b.items = JSON.parse(JSON.stringify(b.prev.items)); b.prev = cur; BD.view = "now"; bdChanged(); bdRender(); return; }
   if (e.target.closest("[data-bd-clear]")) {
     if (!BD.clr) { BD.clr = true; bdRender(); setTimeout(() => { if (BD.clr) { BD.clr = false; bdRender(); } }, 3500); return; }
-    bdCommitText(); const b = bdBlk(); BD.clr = false; if (BD.kind === "type") { if (b.pen) { b.prev = Object.assign({ items: [] }, b.prev || {}, { pen: b.pen, at: b.at || new Date().toISOString() }); b.pen = null; bdChanged(); bdPenSend(true); } bdRender(); return; }
-    if (b.items.length) { bdPush(); b.prev = { items: b.items, pen: b.prev && b.prev.pen || null, at: b.at || new Date().toISOString() }; b.items = []; bdChanged(); } bdRender(); return; }
+    bdCommitText(); const b = bdBlk(); BD.clr = false;   // r172 打った分も描いた分も、まとめてまっさらに(前の板に取っておく)
+    if (b.items.length || b.pen) { bdPush(); b.prev = { items: b.items, pen: b.pen || null, at: b.at || new Date().toISOString() }; b.items = []; b.pen = null; bdChanged();
+      if (BD.pf && BD.pready && BD.psent === BD.cur) { try { const w = BD.pf.contentWindow; w.postMessage({ t: "pen-clear" }, location.origin); w.postMessage({ t: "pen-prev", prev: b.prev.pen }, location.origin); } catch (e) {} BD.pjson = "null"; bdPenBg(); } }
+    bdRender(); return; }
   const put = e.target.closest("[data-bd-put]"); if (put) { bdCommitText(); const items = bdItems(), n = items.filter(x => x.t === "k").length;
     bdPush(); items.push({ t: "k", id: bdId(), name: put.dataset.bdPut, x: 120 + (n % 4) * 340, y: 90 + Math.floor(n / 4) % 6 * 120 }); BD.tool = "move"; bdChanged(); bdRender(); return; }
 });
@@ -8375,8 +8377,9 @@ document.addEventListener("keydown", e => {
   if (e.target.id === "bd-ta") { if (e.key === "Escape") { e.preventDefault(); bdCommitText(); bdRender(); } return; }
   if (e.target.matches && e.target.matches("[data-bd-name]")) { if (e.key === "Enter" || e.key === "Escape") e.target.blur(); return; }
   if (e.key === "Escape") { bdClose(); return; }
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); if (e.shiftKey) bdRedo(); else bdUndo(); return; }
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); bdRedo(); return; }
+  const penOn = BD.kind === "type" && BD.mode === "block" && BD.view === "now" && BD.pf && BD.pready, penUndo = r => { try { BD.pf.contentWindow.postMessage({ t: "pen-undo", redo: r }, location.origin); } catch (x) {} };   // 打つの板が出ているときは、書き板の「戻す」に回す(下の手描きも一緒に戻る)
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); if (penOn) penUndo(e.shiftKey); else if (e.shiftKey) bdRedo(); else bdUndo(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); if (penOn) penUndo(true); else bdRedo(); return; }
   const ar = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
   if (ar && BD.mode === "block") { const [c, r] = bdCR(BD.cur), k = bdKey(c + ar[0], r + ar[1]); if (bdDoc().blocks[k]) { e.preventDefault(); bdGo(k); } return; }
   if (e.key === "m" && !e.ctrlKey && !e.metaKey) { BD.mode = BD.mode === "map" ? "block" : "map"; bdRender(); return; }
