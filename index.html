@@ -1259,7 +1259,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-20 r167";
+const APP_VERSION = "2026-12-20 r168";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -8224,7 +8224,7 @@ function bdPenSend(force){ const f = BD.pf; if (!f || !BD.pready || (state.conn 
   BD.pbg = null; bdPenBg(!b.pen); bdPenFocus(); }
 // r167 描くで書いたもの(線・文字・タスク)を、打つの板の下に敷く(見るだけ。打った式と一緒に動く・拡大する)
 function bdPenBg(fit){ const f = BD.pf; if (!f || !BD.pready || BD.psent !== BD.cur) return; const items = bdItems(), svg = items.length ? bdFullSvg(items) : "";
-  if (svg === BD.pbg && !fit) return; BD.pbg = svg; try { f.contentWindow.postMessage({ t: "pen-bg", svg, w: BD_W, h: BD_H, fit: !!fit && !!svg }, location.origin); } catch (e) {} }
+  if (svg === BD.pbg && !fit) return; BD.pbg = svg; try { f.contentWindow.postMessage({ t: "pen-bg", svg, w: BD_W, h: BD_H, k: 0.7 }, location.origin); } catch (e) {} }
 function bdFullSvg(items){
   const today = new Map(bdToday().map(x => [x.name, x]));
   let g = '<svg xmlns="http://www.w3.org/2000/svg" width="' + BD_W + '" height="' + BD_H + '" viewBox="0 0 ' + BD_W + " " + BD_H + '" style="font-family:inherit"><rect x="1" y="1" width="' + (BD_W - 2) + '" height="' + (BD_H - 2) + '" rx="14" fill="none" stroke="#E3DACA" stroke-width="2" stroke-dasharray="10 9"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">';
