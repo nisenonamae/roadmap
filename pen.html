@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<title>書き板(試し20)</title>
+<title>書き板(試し21)</title>
 <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-fonts.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-static.css">
@@ -28,7 +28,7 @@ math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:
 #bar i{width:24px;height:1px;margin:2px 0}
 body.typing #bar:not(:hover){opacity:.3}
 #pvb{display:none}body.hasprev #pvb{display:grid}
-body.mpen #cv,body.mpen #world math-field{cursor:crosshair}body.merase #cv,body.merase #world math-field{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='11.5' fill='rgba(255,255,255,.5)' stroke='%2326221E' stroke-width='1.5'/%3E%3C/svg%3E") 13 13, cell}
+body.mpen #cv,body.mpen #world math-field{cursor:crosshair}body.merase #cv,body.merase #world math-field,body.merasep #cv,body.merasep #world math-field{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='11.5' fill='rgba(255,255,255,.5)' stroke='%2326221E' stroke-width='1.5'/%3E%3C/svg%3E") 13 13, cell}
 #tools{right:66px;top:50%;transform:translateY(-50%);flex-direction:column;padding:6px;display:none}
 #tools.on{display:flex}
 #tools i{width:24px;height:1px;background:var(--line);margin:2px 0}
@@ -110,7 +110,8 @@ body.embed #side{right:52px;left:8px;width:auto;top:8px;bottom:8px}
 <div id="world"></div>
 <div id="bar" class="dock">
   <button id="mpen" aria-label="ペン(ドラッグで書く)" title="ペン:ドラッグで書く(右ドラッグなら いつでも書ける)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
-  <button id="mer" aria-label="消しゴム(なぞって消す)" title="消しゴム:なぞった所を消す(Shift+右ドラッグなら いつでも消せる)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l5 5-9 9H7l-3-3z"/><path d="M8 20h12"/></svg></button>
+  <button id="mer" aria-label="消しゴム(触れた線を消す)" title="消しゴム:触れた線がまるごと消える。押すだけで1本ずつも消せる(Shift+右ドラッグなら いつでも)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4l5 5-9 9H7l-3-3z"/><path d="M8 20h12"/></svg></button>
+  <button id="merp" aria-label="部分消しゴム(なぞった所だけ消す)" title="部分消しゴム:なぞった所だけ消す(線が途中で切れる)" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l4 4-7 7H8l-2-2z"/><path d="M3 20h4M10 20h3M16 20h5"/></svg></button>
   <i></i>
   <button data-c="#26221E" aria-pressed="true" aria-label="黒"><span class="sw" style="--c:#26221E"></span></button>
   <button data-c="#B5432F" aria-label="赤"><span class="sw" style="--c:#B5432F"></span></button>
@@ -302,16 +303,16 @@ function hitStroke(cx, cy){   // 画面の位置で
    ペン:左ドラッグ(指・タッチペンでも)で線。消しゴム:なぞった所だけ消す(手書きの線は途中で切れる。図形・式はまるごと)
    ボタンを押さなくても、右ドラッグで線・Shift+右ドラッグで消しゴム。Esc でふつうに戻る */
 let mode = null;
-function setMode(m){ mode = mode === m ? null : m; if (mode && tool) setTool(tool); document.body.classList.toggle("mpen", mode === "pen"); document.body.classList.toggle("merase", mode === "erase");
-  document.getElementById("mpen").setAttribute("aria-pressed", mode === "pen"); document.getElementById("mer").setAttribute("aria-pressed", mode === "erase"); if (mode) setSel([]); }
+function setMode(m){ mode = mode === m ? null : m; if (mode && tool) setTool(tool); document.body.classList.toggle("mpen", mode === "pen"); document.body.classList.toggle("merase", mode === "erase"); document.body.classList.toggle("merasep", mode === "erasep");
+  document.getElementById("mpen").setAttribute("aria-pressed", mode === "pen"); document.getElementById("mer").setAttribute("aria-pressed", mode === "erase"); document.getElementById("merp").setAttribute("aria-pressed", mode === "erasep"); if (mode) setSel([]); }
 function dens(p, step){ const out = []; for (let i = 0; i < p.length; i++) { const q = p[i], a = p[i - 1];
   if (q && a) { const d = Math.hypot(q[0] - a[0], q[1] - a[1]), n = Math.floor(d / step); for (let k = 1; k < n; k++) out.push([a[0] + (q[0] - a[0]) * k / n, a[1] + (q[1] - a[1]) * k / n]); }
   out.push(q); } return out; }
-function eraseAt(x, y, r, before){
+function eraseAt(x, y, r, before, part){
   let changed = false;
   for (let i = strokes.length - 1; i >= 0; i--) { const s = strokes[i], rr = r + (s.w || 3.5) / 2;
     if (!hitS(s, x, y, rr)) continue; before(); changed = true;
-    if (s.k || s.closed || s.fill) { strokes.splice(i, 1); continue; }
+    if (!part || s.k || s.closed || s.fill) { strokes.splice(i, 1); continue; }
     const pts = dens(s.pts, Math.max(1, r / 3)), runs = []; let run = [];
     for (const q of pts) { if (!q || Math.hypot(q[0] - x, q[1] - y) < rr) { if (run.length > 1) runs.push(run); run = []; } else run.push(q); }
     if (run.length > 1) runs.push(run);
@@ -321,14 +322,17 @@ function eraseAt(x, y, r, before){
   for (const m of items()) { const b = itemRectW(m); if (x > b.x0 - r && x < b.x1 + r && y > b.y0 - r && y < b.y1 + r) { before(); changed = true; m.remove(); } }
   return changed;
 }
-function startErase(e, cap){
+let eraseBefore = () => {};   // 下に敷いた絵(行軍表の手描き)を消したと知らせが来たときも、同じひとなぞりの「戻す」にまとめる
+function startErase(e, cap, part){
   if (edOn) commit(false); setSel([]);
-  let snapped = false; const before = () => { if (!snapped) { snap(); snapped = true; } };
+  let snapped = false; const st0 = state(), before = () => { if (!snapped) { const s = U(); s.u.push(st0); if (s.u.length > 150) s.u.shift(); s.r.length = 0; snapped = true; } }; eraseBefore = before;
   let last = toW(e.clientX, e.clientY);
-  const at = q => { const p = toW(q.clientX, q.clientY), r = 12 / view.z, d = Math.hypot(p[0] - last[0], p[1] - last[1]), n = Math.max(1, Math.ceil(d / (r * .7))); let ch = false;
-    for (let k = 1; k <= n; k++) ch = eraseAt(last[0] + (p[0] - last[0]) * k / n, last[1] + (p[1] - last[1]) * k / n, r, before) || ch;   // 速くなぞっても間を飛ばさない
-    last = p; if (ch) redraw(); };
-  if (eraseAt(last[0], last[1], 12 / view.z, before)) redraw();
+  const go = (pts, r) => { let ch = false; for (const [x, y] of pts) ch = eraseAt(x, y, r, before, part) || ch; if (ch) redraw();
+    if (BG && EMBED) toHost({ t: "pen-bg-erase", pts: pts.map(([x, y]) => [x / BG.k, y / BG.k]), r: r / BG.k, part: !!part }); };
+  const at = q => { const p = toW(q.clientX, q.clientY), r = 12 / view.z, d = Math.hypot(p[0] - last[0], p[1] - last[1]), n = Math.max(1, Math.ceil(d / (r * .7))), pts = [];
+    for (let k = 1; k <= n; k++) pts.push([last[0] + (p[0] - last[0]) * k / n, last[1] + (p[1] - last[1]) * k / n]);   // 速くなぞっても間を飛ばさない
+    last = p; go(pts, r); };
+  go([last], 12 / view.z);
   track(cap, e.pointerId, at, () => { if (snapped) saveSoon(); });
 }
 
@@ -377,7 +381,7 @@ function bindItem(m){
   m.addEventListener("pointerdown", e => {
     e.preventDefault(); e.stopPropagation();
     if (e.button === 1 || spaceHeld || viewingPrev) return startPan(e, m);
-    if ((e.button === 2 && e.shiftKey) || (e.button === 0 && mode === "erase")) return startErase(e, m);
+    if ((e.button === 2 && e.shiftKey) || (e.button === 0 && /^erase/.test(mode || ""))) return startErase(e, m, mode === "erasep" && e.button === 0);
     if (e.button === 2 || e.altKey || (e.button === 0 && mode === "pen")) return startDraw(e, m);
     if (e.button === 0 && tool) return toolDown(e, m);
     if (e.button === 0) objGesture(e, m, m);
@@ -461,7 +465,7 @@ function startPan(e, cap){   // 中ボタン、または Space を押しなが�
 let spaceHeld = false;
 cv.addEventListener("pointerdown", e => {
   if (e.button === 1 || spaceHeld || viewingPrev) { e.preventDefault(); return startPan(e, cv); }
-  if ((e.button === 2 && e.shiftKey) || (e.button === 0 && mode === "erase")) { e.preventDefault(); return startErase(e, cv); }
+  if ((e.button === 2 && e.shiftKey) || (e.button === 0 && /^erase/.test(mode || ""))) { e.preventDefault(); return startErase(e, cv, mode === "erasep" && e.button === 0); }
   if (e.button === 2 || e.altKey || (e.button === 0 && mode === "pen")) return startDraw(e, cv);
   if (e.button !== 0) return;
   if (tool) return toolDown(e, cv);
@@ -476,10 +480,11 @@ addEventListener("keyup", e => { if (e.key === " " && spaceHeld) { spaceHeld = f
 /* ── 戻す・やり直す(板ごとに、まるごと写しを取っておく) ── */
 const stacks = {};
 const U = () => stacks[cur] || (stacks[cur] = { u: [], r: [] });
-const state = () => JSON.stringify({ s: strokes, m: items().map(ser) });
+let bgv = null;   // 下に敷いた絵の版(戻す・やり直すで、絵も一緒に戻す)
+const state = () => JSON.stringify({ s: strokes, m: items().map(ser), b: bgv });
 function snap(){ const s = U(); s.u.push(state()); if (s.u.length > 150) s.u.shift(); s.r.length = 0; }
 function restore(st){
-  const d = JSON.parse(st); strokes.length = 0; d.s.forEach(s => strokes.push(s));
+  const d = JSON.parse(st); if (EMBED && d.b != null && d.b !== bgv) toHost({ t: "pen-bg-to", v: d.b }); strokes.length = 0; d.s.forEach(s => strokes.push(s));
   items().forEach(m => m.remove()); d.m.forEach(o => item(o.x, o.y, o.v, o.c, o.f)); setSel([]); saveSoon();
 }
 function undo(){ if (edOn) commit(false); const s = U(); if (!s.u.length) return; s.r.push(state()); restore(s.u.pop()); }
@@ -1179,6 +1184,7 @@ document.getElementById("arw").onclick = e => { arrow = !arrow; e.currentTarget.
 document.getElementById("un").onclick = undo;
 document.getElementById("mpen").onclick = () => setMode("pen");
 document.getElementById("mer").onclick = () => setMode("erase");
+document.getElementById("merp").onclick = () => setMode("erasep");
 document.getElementById("cl").onclick = () => { if (edOn) commit(false); snap(); strokes.length = 0; items().forEach(m => m.remove()); setSel([]); saveSoon(); };
 document.getElementById("kp").onclick = e => { const on = !side.classList.contains("on"); side.classList.toggle("on", on); e.currentTarget.setAttribute("aria-pressed", on); rec = null; ed = null; if (on) render(); };
 document.getElementById("zi").onclick = () => zoomAt(W / 2, H / 2, view.z * 1.25);
@@ -1229,7 +1235,7 @@ if (EMBED) addEventListener("message", e => {
   if (e.origin !== location.origin || !e.data) return; const m = e.data;
   if (m.t === "pen-card") setCard(m.cid, m.data, m.prev);
   else if (m.t === "pen-focus") focusEd();
-  else if (m.t === "pen-bg") { const k = m.k || 1; BG = m.svg ? { w: (m.w || 1600) * k, h: (m.h || 1000) * k } : null; const bw = document.getElementById("bgw"); bw.innerHTML = m.svg || "";   // 試し19 板の拡大はそのまま(Anki2 と同じ打ち心地)。敷く絵のほうを縮める
+  else if (m.t === "pen-bg") { const k = m.k || 1; if (m.hit) eraseBefore(); bgv = m.v == null ? null : m.v; BG = m.svg ? { w: (m.w || 1600) * k, h: (m.h || 1000) * k, k } : null; const bw = document.getElementById("bgw"); bw.innerHTML = m.svg || "";   // 試し19 板の拡大はそのまま(Anki2 と同じ打ち心地)。敷く絵のほうを縮める
     const sv = bw.querySelector("svg"); if (sv && BG) { sv.setAttribute("width", BG.w); sv.setAttribute("height", BG.h); } }
   else if (m.t === "pen-zoom") { if (m.k === 0) fitAll(); else if (m.f) zoomAt(m.x == null ? W / 2 : m.x, m.y == null ? H / 2 : m.y, view.z * m.f); else zoomAt(W / 2, H / 2, view.z * (m.k > 0 ? 1.25 : 0.8)); }
   else if (m.t === "pen-clear") { if (viewingPrev) togglePrev(); if (edOn) commit(false); if (!strokes.length && !items().length) return; snap(); strokes.length = 0; items().forEach(x => x.remove()); setSel([]); saveSoon(); }

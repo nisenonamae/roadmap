@@ -1259,7 +1259,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-20 r169";
+const APP_VERSION = "2026-12-20 r170";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -8223,8 +8223,26 @@ function bdPenSend(force){ const f = BD.pf; if (!f || !BD.pready || (state.conn 
   try { f.contentWindow.postMessage({ t: "pen-card", cid: BD.cur, data: b.pen || null, prev: (b.prev && b.prev.pen) || null }, location.origin); } catch (e) {}
   BD.pbg = null; bdPenBg(!b.pen); bdPenFocus(); }
 // r167 描くで書いたもの(線・文字・タスク)を、打つの板の下に敷く(見るだけ。打った式と一緒に動く・拡大する)
-function bdPenBg(fit){ const f = BD.pf; if (!f || !BD.pready || BD.psent !== BD.cur) return; const items = bdItems(), svg = items.length ? bdFullSvg(items) : "";
-  if (svg === BD.pbg && !fit) return; BD.pbg = svg; try { f.contentWindow.postMessage({ t: "pen-bg", svg, w: BD_W, h: BD_H, k: 0.7 }, location.origin); } catch (e) {} }
+function bdPenBg(fit, hit, v){ const f = BD.pf; if (!f || !BD.pready || BD.psent !== BD.cur) return; const items = bdItems(), svg = items.length ? bdFullSvg(items) : "";
+  if (svg === BD.pbg && !fit && !hit && v == null) return; BD.pbg = svg;
+  if (v == null) { v = BD.bgvN = (BD.bgvN || 0) + 1; (BD.bgHist = BD.bgHist || {})[v] = { k: BD.cur, items: JSON.stringify(items) }; }   // 版ごとに覚えておく(書き板の「戻す」で戻せるように)
+  try { f.contentWindow.postMessage({ t: "pen-bg", svg, w: BD_W, h: BD_H, k: 0.7, v, hit: !!hit }, location.origin); } catch (e) {} }
+// r170 書き板の消しゴムで、下に敷いた手描きも消す(触れた線・文字・タスクの札をまるごと。部分消しゴムなら線はなぞった所だけ)
+function bdEraseBg(items, x, y, r, part){
+  let ch = false;
+  for (let i = items.length - 1; i >= 0; i--) { const it = items[i];
+    if (it.t === "s") { if (!bdHitStroke(it, [x, y], r)) continue; ch = true;
+      if (!part) { items.splice(i, 1); continue; }
+      const rr = r + it.w / 2, pts = [], runs = []; let run = [];
+      it.p.forEach((q, j) => { const a = it.p[j - 1]; if (a) { const n = Math.floor(Math.hypot(q[0] - a[0], q[1] - a[1]) / Math.max(1, r / 3)); for (let k = 1; k < n; k++) pts.push([a[0] + (q[0] - a[0]) * k / n, a[1] + (q[1] - a[1]) * k / n]); } pts.push(q); });
+      pts.forEach(q => { if (Math.hypot(q[0] - x, q[1] - y) < rr) { if (run.length > 1) runs.push(run); run = []; } else run.push([Math.round(q[0] * 10) / 10, Math.round(q[1] * 10) / 10]); });
+      if (run.length > 1) runs.push(run);
+      items.splice(i, 1, ...runs.map(p => Object.assign({}, it, { p }))); continue; }
+    let w, h; if (it.t === "x") { const z = it.z || 26, ls = String(it.s).split("\n"); w = Math.max(...ls.map(l => l.length)) * z; h = ls.length * z * 1.35; }
+    else if (it.t === "k") { w = 50 + String(it.name).length * 25 + 60; h = 52; } else continue;
+    if (x > it.x - r && x < it.x + w + r && y > it.y - r && y < it.y + h + r) { items.splice(i, 1); ch = true; } }
+  return ch;
+}
 function bdFullSvg(items){
   const today = new Map(bdToday().map(x => [x.name, x]));
   let g = '<svg xmlns="http://www.w3.org/2000/svg" width="' + BD_W + '" height="' + BD_H + '" viewBox="0 0 ' + BD_W + " " + BD_H + '" style="font-family:inherit"><rect x="1" y="1" width="' + (BD_W - 2) + '" height="' + (BD_H - 2) + '" rx="14" fill="none" stroke="#E3DACA" stroke-width="2" stroke-dasharray="10 9"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">';
@@ -8241,6 +8259,8 @@ function bdPenFocus(){ if (!BD.pf || !matchMedia("(pointer: fine)").matches) ret
 window.addEventListener("message", e => { if (e.origin !== location.origin || !BD.pf || e.source !== BD.pf.contentWindow) return; const m = e.data || {};
   if (m.t === "pen-ready") { BD.pready = true; BD.psent = null; bdPenPos(); }
   else if (m.t === "pen-data") { const b = bdDoc().blocks[m.cid]; if (!b || JSON.stringify(m.data || null) === JSON.stringify(b.pen || null)) return; b.pen = m.data || null; if (m.cid === BD.cur) BD.pjson = JSON.stringify(b.pen); bdChanged(m.cid); }
+  else if (m.t === "pen-bg-erase") { if (BD.psent !== BD.cur) return; const items = bdItems(); let ch = false; (m.pts || []).forEach(([x, y]) => { ch = bdEraseBg(items, x, y, m.r, m.part) || ch; }); if (ch) { bdChanged(); bdPenBg(false, true); } }
+  else if (m.t === "pen-bg-to") { const h = BD.bgHist && BD.bgHist[m.v]; if (!h || h.k !== BD.cur || BD.psent !== BD.cur) return; bdBlk().items = JSON.parse(h.items); bdChanged(); bdPenBg(false, false, m.v); }
   else if (m.t === "pen-esc") { try { BD.pf.blur(); window.focus(); } catch (x) {} } });
 function bdFit(){
   bdPenPos(); const st = document.querySelector("#bd .bd-stage"), pp = document.getElementById("bd-paper"); if (!st || !pp) return;
