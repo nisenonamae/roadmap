@@ -1270,7 +1270,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-23 r181";
+const APP_VERSION = "2026-12-23 r182";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -8158,7 +8158,7 @@ const bdIn = (c, r) => Math.abs(c) < 200 && Math.abs(r) < 200;
 function bdBounds(ring){ const ks = Object.keys(bdDoc().blocks).map(bdCR); if (!ks.length) ks.push(bdCR(BD_HOME));
   const cs = ks.map(x => x[0]), rs = ks.map(x => x[1]); return { c0: Math.min(...cs) - ring, c1: Math.max(...cs) + ring, r0: Math.min(...rs) - ring, r1: Math.max(...rs) + ring }; }
 // r181 右下の小さい地図:マスは小さくしすぎない(22px のまま)。区画が多いときは、いまいる区画のまわり 横9×縦7 だけを出す
-function bdMmBounds(){ const G = bdBounds(0), [cc, cr] = bdCR(BD.cur || BD_HOME), W = 9, H = 7, clip = (a0, a1, cur, n) => { if (a1 - a0 + 1 <= n) return [a0, a1]; let s0 = Math.max(a0, cur - Math.floor(n / 2)); s0 = Math.min(s0, a1 - n + 1); return [s0, s0 + n - 1]; };
+function bdMmBounds(){ const G = bdBounds(0), [cc, cr] = bdCR(BD.cur || BD_HOME), W = window.innerWidth < 600 ? 5 : 9, H = window.innerWidth < 600 ? 4 : 7, clip = (a0, a1, cur, n) => { if (a1 - a0 + 1 <= n) return [a0, a1]; let s0 = Math.max(a0, cur - Math.floor(n / 2)); s0 = Math.min(s0, a1 - n + 1); return [s0, s0 + n - 1]; };
   const [c0, c1] = clip(G.c0, G.c1, cc, W), [r0, r1] = clip(G.r0, G.r1, cr, H); return { c0, c1, r0, r1 }; }
 const BD_DIR = [[0, -1, "t", "↑"], [-1, 0, "l", "↑"], [1, 0, "r", "↑"], [0, 1, "b", "↓"]];   // 左右の札は90度まわすので、矢印は ↑ を書く(まわすと ← と → になる)
 function bdCanAdd(k){ const [c, r] = bdCR(k), B = bdDoc().blocks; return bdIn(c, r) && !B[k] && BD_DIR.some(([dc, dr]) => B[bdKey(c + dc, r + dr)]); }
@@ -8337,7 +8337,12 @@ function bdFit(){
 function bdRender(){
   const el = document.getElementById("bd"); if (!el || !BD.open) return;
   let ui = document.getElementById("bd-ui"); if (!ui) { ui = document.createElement("div"); ui.id = "bd-ui"; el.prepend(ui); }   // r167 書き板は #bd の中に置いたまま(描き直しで消えないように)。小さな地図を書き板の上に出せる
+  // r182 地図:描き直してもスクロールの位置を保つ。地図に入ったときは、いまの区画を真ん中に出す
+  const om = ui.querySelector(".bd-map"), keep = om && BD.mode === "map" && BD._lastMode === "map" ? [om.scrollLeft, om.scrollTop] : null;
   ui.innerHTML = bdTopHtml() + (BD.mode === "map" ? bdMapHtml() : bdBlockHtml()); bdFit();
+  if (BD.mode === "map") { const nm = ui.querySelector(".bd-map"); if (nm) { if (keep) { nm.scrollLeft = keep[0]; nm.scrollTop = keep[1]; }
+    else { const cur = nm.querySelector(".bd-cell.cur") || nm.querySelector(".bd-cell"); if (cur) { const a = cur.getBoundingClientRect(), m = nm.getBoundingClientRect(); nm.scrollLeft += a.left + a.width / 2 - (m.left + m.width / 2); nm.scrollTop += a.top + a.height / 2 - (m.top + m.height / 2); } } } }
+  BD._lastMode = BD.mode;
   const ta = document.getElementById("bd-ta"); if (ta) { bdGrow(ta); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
 }
 function bdGrow(ta){ ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; ta.style.width = "auto"; ta.style.width = Math.max(220, Math.min(900, ta.scrollWidth + 12)) + "px"; }
