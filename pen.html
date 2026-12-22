@@ -951,7 +951,8 @@ function makeEd(){
     const c = comboOf(e); if (!c) return;
     const stop = () => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); };
     // 「次へ」をうっかり押したら:すぐの Backspace(または「前へ」)で、押す前の場所に戻る。何度でも戻れる
-    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && lit) {   // / → 分数 にした直後の Ctrl+Z は「/ という文字」に戻す
+    if (lit && (c === "Backspace" || ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z"))) {   // 直後の Backspace でも「/ という文字」に戻す(もう一度押せば ふつうに消える)
+        // / → 分数 にした直後の Ctrl+Z は「/ という文字」に戻す
       stop(); const L = lit; lit = null; moves.length = 0;
       ED.value = L.v; ED.selection = L.sel; if (ED.mode !== L.mode) ED.executeCommand(["switchMode", L.mode]);
       ED.insert(L.mode === "text" ? L.ch : (LIT[L.ch] || L.ch)); return; }
