@@ -154,10 +154,11 @@
     const imported = def.importedUntil || null;
     const wk = weeklySpec(def.interval);
     const days = [];
-    if (!def.created || def.created > until) return { days, next: st, gen };
+    const start0 = logFor && logFor.first && def.created && logFor.first < def.created ? logFor.first : def.created;   // e14 作った日より前にさかのぼって付けた記録があれば、そこから
+    if (!start0 || start0 > until) return { days, next: st, gen };
 
     let ei = 0;
-    for (let day = def.created; day <= until; day = addDays(day, 1)) {
+    for (let day = start0; day <= until; day = addDays(day, 1)) {
       const todays = [];
       while (ei < events.length && events[ei].date <= day) {
         if (events[ei].date === day) todays.push(events[ei]);
@@ -170,6 +171,8 @@
       }
 
       let rec = logFor(day);
+      // e14 作った日より前は、さかのぼって付けた日にだけ行を立てる(付けていない日は、やらなかった日にしない)
+      if (def.created && day < def.created && !(rec && rec.check)) continue;
       // 取り込んだ最後の日に、ルールでは行が立つはずなのにNotionに行が無かったタスクは、
       // Notionでもうやめていたもの。切り替えのあとは行を立てず、アーカイブとして扱う
       // (実行間隔で休みの日だったものは、行が無くて当然なので当てはまらない)
@@ -354,13 +357,18 @@
 
   // その日の記録。アプリでつけたものがあれば、取り込んだものより優先する
   function mergedLogFor(logs, applogs, id) {
-    return day => {
+    const f = day => {
       const m = day.slice(0, 7);
       const a = (((logs || {})[m] || {})[day] || {})[id];
       const b = (((applogs || {})[m] || {})[day] || {})[id];
       if (!a && !b) return undefined;
       return Object.assign({}, a || {}, b || {});
     };
+    // e14 さかのぼって付けた記録:アプリで付けた記録(check あり)のいちばん早い日。作った日より前なら、そこから数える
+    let first = null;
+    for (const m of Object.keys(applogs || {})) for (const d of Object.keys(applogs[m] || {})) { const r = (applogs[m][d] || {})[id]; if (r && r.check && (!first || d < first)) first = d; }
+    f.first = first;
+    return f;
   }
 
   // その日の世代の目標回数
@@ -462,6 +470,6 @@
     return (g.pages || []).filter(p => p.status !== "進行中" || heldOn(p.holds, day)).map(p => p.status === "進行中" && heldOn(p.holds, day)
       ? Object.assign({}, p, { status: "待機させている", hold: (p.holds || []).filter(h => heldOn([h], day)).slice(-1)[0] }) : p);
   }
-  const ENGINE_VERSION = "2026-12-06 e13";
+  const ENGINE_VERSION = "2026-12-23 e14";
   return { ENGINE_VERSION, weeklySpec, ratioOf, subtractHolds, heldOn, waitingOn, applyGates, gateOpen, replay, makeLogFor, cycleIndex, cycleTrack, mergeOverlay, allDefs, mergedLogFor, targetAt, nextStatus, isDue, addDays, daysBetween, DONE, EXCUSED, AUTO_DONE, GENERATED, RULES };
 });

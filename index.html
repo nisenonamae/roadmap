@@ -954,6 +954,8 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 .ms-lg .dt{width:.55rem;height:.55rem;border-radius:50%;background:var(--c)}.ms-lg .ln{width:.9rem;height:3px;border-radius:2px;background:var(--c)}.ms-lg .bx{width:.8rem;height:.6rem;border-radius:2px;background:var(--c);opacity:.25}
 /* r160 チェックのビュー:札(ぜんぶ・種類・自分のビュー)と、ビューを作るシート */
 .ck-top{display:flex;align-items:center;gap:.6rem}.ck-top .seg{margin:0}
+.ckpick{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:0 .8rem;cursor:pointer;font-size:.85rem;font-weight:700;color:var(--sub);border-left:1px solid var(--rule)}.ckpick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.ckpick.on{background:var(--ink);color:#fff}
+.ckback{margin-left:.4rem;font-size:.68rem;font-weight:800;color:#fff;background:#8A5A2B;border-radius:999px;padding:.1rem .5rem;vertical-align:middle}
 .ck-q{width:100%;margin:.6rem 0 0;padding:.4rem .6rem;border:1px solid var(--rule);border-radius:6px;font:inherit;background:#fff;box-sizing:border-box}
 .vw{display:flex;gap:.4rem;overflow-x:auto;padding:.8rem 0 .5rem;scrollbar-width:none}.vw::-webkit-scrollbar{display:none}
 .vw button{flex:0 0 auto;display:flex;align-items:center;gap:.32rem;height:2.15rem;padding:0 .75rem 0 .6rem;border:1.5px solid #d9d2c4;border-radius:999px;background:#fff;font:inherit;font-size:.9rem;font-weight:700;color:#3A342D;cursor:pointer;white-space:nowrap}
@@ -1099,7 +1101,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
       <h1>チェック</h1>
       <div class="date" id="ck-date">—</div>
     </header>
-    <div class="ck-top"><div class="seg" role="group" aria-label="記録する日"><button type="button" data-ckday="0" aria-pressed="true">今日</button><button type="button" data-ckday="1" aria-pressed="false">昨日</button></div>
+    <div class="ck-top"><div class="seg" role="group" aria-label="記録する日"><button type="button" data-ckday="0" aria-pressed="true">今日</button><button type="button" data-ckday="1" aria-pressed="false">昨日</button><label class="ckpick" aria-label="日付を選んで、さかのぼって付ける"><span id="ckpick-l">日付</span><input type="date" data-ckpick></label></div>
       <button type="button" class="tk-find" data-ck-find aria-label="名前で探す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></div>
     <input id="ck-q" class="ck-q" type="search" placeholder="名前で探す" autocomplete="off" hidden>
     <div class="vw" id="ck-views" role="group" aria-label="ビュー"></div>
@@ -1268,7 +1270,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-22 r178";
+const APP_VERSION = "2026-12-23 r179";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -4978,8 +4980,13 @@ const SETTLE_RANK = { "熟達": 6, "定着": 5, "進行中": 4, "新規": 3, "�
 function settleScore(t){ return (SETTLE_RANK[t.status] || 0) * 1e6 + t.streak * 1000 + t.best; }
 
 // チェックのタブで記録する日。今日か昨日(昨日の直しのため)
-function checkDay(){ return state.checkDayOffset ? addDays(taskDay(), -1) : taskDay(); }
+// r179 日付を選ぶと、何日前でもさかのぼって付けられる(作る前の日でもよい。国力は次の計算で、その日にさかのぼって入る)
+function checkDay(){ return state.checkDayPick || (state.checkDayOffset ? addDays(taskDay(), -1) : taskDay()); }
 // その日の行で見たタスクの状態
+// r179 さかのぼって付ける日:その日に行が無いタスク(作る前・休みの日)も、付けられるように仮の行で出す
+function ckDayView(t, day){ const v = dayView(t, day); if (v.row || !state.checkDayPick || day !== state.checkDayPick) return v;
+  const rec = ((state.appLogs[day.slice(0, 7)] || {})[day] || {})[t.def.id] || {};
+  return Object.assign({}, t, { row: { date: day, status: t.status }, check: rec.check || null, status: t.status, streak: null, miss: null, cycle: null }); }
 function dayView(t, day){
   if (day === taskDay()) return t;
   const row = (t.days || []).find(x => x.date === day) || null;
@@ -5112,10 +5119,12 @@ function renderTodayRecords(list){
   const day = checkDay(), yday = day !== taskDay();
   // 要再設定のタスクは出さない(今日のタブにも出ないので)。その日に記録を付けていたものだけは残す
   // 待機中(STAGE・WAVEが進行中でない)のタスクも出さない。その日に記録を付けていたものだけは残す
-  const today = list.map(t => dayView(t, day)).filter(t => t.row && LIVE.includes(t.status) && (t.status !== "要再設定" || (t.check && t.check !== "未着手")) &&
+  // 日付を選んでさかのぼるときは、その日に行が無いタスク(作る前・休みの日)も出す。付けると、その日に行が立つ
+  const today = list.map(t => ckDayView(t, day))
+    .filter(t => t.row && LIVE.includes(t.status) && (t.status !== "要再設定" || (t.check && t.check !== "未着手")) &&
     !(t.waiting && !yday && !(t.check && t.check !== "未着手")));
   state.ckToday = today;
-  if (!today.length) { const vb = document.getElementById("ck-views"); if (vb) vb.innerHTML = ""; box.innerHTML = '<div class="empty">' + (yday ? "昨日" : "今日") + "のタスクはありません。</div>"; return; }
+  if (!today.length) { const vb = document.getElementById("ck-views"); if (vb) vb.innerHTML = ""; box.innerHTML = '<div class="empty">' + (state.checkDayPick ? day.slice(5).replace("-", "/") : yday ? "昨日" : "今日") + "のタスクはありません。</div>"; return; }
   const isDone = t => window.TaskEngine.DONE.has(t.check);
   // 絞り込み
   const fold = x => String(x || "").toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
@@ -5131,9 +5140,9 @@ function renderTodayRecords(list){
   const isNA = t => t.check === "今日は該当しない";
   const open = today.filter(hitCk), fin = today.filter(isDone), naN = today.filter(isNA).length;
   state.ckShown = open.map(t => t.def.id);
-  let html = '<div class="rec-list"><h2>' + (yday ? "昨日(" + day.slice(5).replace("-", "/") + ")の記録" : "今日の記録") + '　<span style="font-size:.8rem;color:var(--sub);font-weight:400">' +
+  let html = '<div class="rec-list"><h2>' + (state.checkDayPick ? (+day.slice(5, 7)) + "/" + (+day.slice(8, 10)) + " の記録<small class=\"ckback\">さかのぼり</small>" : yday ? "昨日(" + day.slice(5).replace("-", "/") + ")の記録" : "今日の記録") + '　<span style="font-size:.8rem;color:var(--sub);font-weight:400">' +
              fin.length + " / " + (today.length - naN) + (naN ? "(該当しない " + naN + ")" : "") + (filtering ? "　絞り込み " + open.length + "件" : "") + "</span></h2>" +
-             (yday ? '<p class="notice" style="font-size:.84rem">昨日の記録を直しています。直すと、今日の累計・連続・状況もすぐに数え直されます。国力には明日の朝の計算から入ります。</p>' : "") +
+             (state.checkDayPick ? '<p class="notice" style="font-size:.84rem">' + (+day.slice(5, 7)) + "/" + (+day.slice(8, 10)) + ' の記録を付けています。作る前の日でも付けられます。国力には明日の朝の計算から、この日にさかのぼって入ります。</p>' : "") + (yday && !state.checkDayPick ? '<p class="notice" style="font-size:.84rem">昨日の記録を直しています。直すと、今日の累計・連続・状況もすぐに数え直されます。国力には明日の朝の計算から入ります。</p>' : "") +
              qqHtml(null, "bulk") + (open.length > 1 ? '<details class="ck-bulk2"><summary>まとめて ▾</summary><div class="ck-bulk"><span>' + (filtering ? "絞り込んだ " : "表示中の ") + "<b>" + open.length + "</b>件をまとめて</span>" +
                [["完了", "完了"], ["不実行", "不実行"], ["今日は該当しない", "該当しない"], ["", "付けていない状態に戻す"]].map(([v, l]) => '<button type="button" class="btn ghost sm" data-ck-bulk="' + esc(v) + '">' + l + "</button>").join("") + "</div></details>" : "");
   // しない・きっかけ・ずっとやる:回・区切りに分かれた輪で付ける(押すと、その日の回・区切りが開く)
@@ -5258,7 +5267,7 @@ function renderRecordSheet(){
   if (!dim) { dim = document.createElement("div"); dim.id = "sheet-dim"; dim.addEventListener("click", () => { state.recordOpen = null; renderRecordSheet(); }); document.body.appendChild(dim); }
   dim.hidden = !state.recordOpen;
   const t0 = state.recordOpen && taskStates().find(x => x.def.id === state.recordOpen);
-  const t = t0 && dayView(t0, checkDay());
+  const t = t0 && ckDayView(t0, checkDay());
   if (!t || !t.row) { box.innerHTML = ""; return; }
   const d = t.def;
   let rec = "";
@@ -7240,7 +7249,14 @@ function bind(){
   });
 
   // 今日/昨日
+  const pickEl = document.querySelector("[data-ckpick]"), pickL = document.getElementById("ckpick-l");
+  const pickShow = () => { const v = state.checkDayPick, lab = pickEl && pickEl.closest(".ckpick"); if (lab) lab.classList.toggle("on", !!v); if (pickL) pickL.textContent = v ? (+v.slice(5, 7)) + "/" + (+v.slice(8, 10)) : "日付"; if (pickEl) { pickEl.max = taskDay(); if (!v) pickEl.value = ""; } };
+  if (pickEl) pickEl.addEventListener("change", () => { const v = pickEl.value; const t0 = taskDay(), y = addDays(t0, -1);
+    state.checkDayPick = v && v < y ? v : null; state.checkDayOffset = v === y ? 1 : 0;
+    document.querySelectorAll("[data-ckday]").forEach(x => x.setAttribute("aria-pressed", String(!state.checkDayPick && +x.dataset.ckday === state.checkDayOffset)));
+    pickShow(); state.recordOpen = null; state.qq = null; renderTasks(); });
   document.querySelectorAll("[data-ckday]").forEach(b => b.addEventListener("click", () => {
+    state.checkDayPick = null; pickShow();
     state.checkDayOffset = +b.dataset.ckday;
     document.querySelectorAll("[data-ckday]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
     state.recordOpen = null;
@@ -7388,7 +7404,7 @@ function bind(){
       if (v === "完了") { state.qq = { where: "bulk", ids, day, qty: null, qual: null }; renderTasks(); return; }
       if (!confirm("表示中の " + ids.length + " 件を、まとめて「" + label + "」にしますか。")) return;
       const m = day.slice(0, 7), before = {}; ids.forEach(id => { before[id] = (((state.appLogs[m] || {})[day] || {})[id] || {}).check || null; });
-      await commitAppLog(day, () => ids.forEach(id => { const t0 = taskStates().find(x => x.def.id === id), t = t0 && dayView(t0, day); if (!t || !t.row) return;
+      await commitAppLog(day, () => ids.forEach(id => { const t0 = taskStates().find(x => x.def.id === id), t = t0 && ckDayView(t0, day); if (!t || !t.row) return;
         setAppRecord(day, id, { check: v ? v : uncheckValue(day, t) }); }));
       showToast(ids.length + "件を「" + label + "」にしました", () => commitAppLog(day, () => ids.forEach(id => setAppRecord(day, id, { check: before[id] }))));
       return;
@@ -7400,7 +7416,7 @@ function bind(){
     if (q) {
       const id = q.dataset.quick;
       const t0 = taskStates().find(x => x.def.id === id);
-      const t = t0 && dayView(t0, today);
+      const t = t0 && ckDayView(t0, today);
       if (!t || !t.row) return;
       const on = !window.TaskEngine.DONE.has(t.check);
       const before = (((state.appLogs[today.slice(0, 7)] || {})[today] || {})[id] || {}).check || null;
