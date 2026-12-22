@@ -799,7 +799,8 @@ iframe.bd-pen{position:fixed;z-index:3;border:0;border-radius:14px;background:#F
 .qq-big.qq-skip{background:#B5432F;border-color:#B5432F}
 .sq-cond{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.2rem .5rem;width:100%;text-align:left;border:1.5px solid var(--ink);border-radius:14px;padding:.55rem .7rem;background:#fff;margin:.7rem 0 0;font:inherit;color:var(--ink);cursor:pointer}.sq-cond i{font-style:normal;font-size:.68rem;font-weight:800;color:#fff;background:var(--ink);border-radius:6px;padding:.1rem .4rem;margin-top:.15rem}.sq-cond span{flex:1;min-width:0;font-size:.86rem;font-weight:700;line-height:1.5;white-space:pre-wrap}.sq-cond em{flex-basis:100%;font-style:normal;font-size:.72rem;color:var(--sub)}.sq-cond.add{border-style:dashed;border-color:var(--rule);color:var(--sub);font-weight:800;font-size:.82rem;justify-content:center}
 .sq-condt{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;line-height:1.6;border:1px solid var(--rule);border-radius:10px;padding:.55rem .6rem;background:#fff;resize:vertical}
-.sq-cfail{display:flex;flex-direction:column;gap:.35rem}.sq-cfail button{font:inherit;font-weight:700;font-size:.86rem;text-align:left;padding:.5rem .7rem;border-radius:10px;border:1.5px solid var(--rule);background:#fff;color:var(--ink)}.sq-cfail button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.qq-cnt b input{width:4.2rem;font:inherit;font-weight:700;text-align:center;border:1.5px solid var(--rule);border-radius:8px;padding:.15rem .2rem;background:#fff}.qq-more{display:flex;align-items:center;gap:.35rem;margin:.1rem 0 .4rem;font-size:.8rem;color:var(--sub)}.qq-more[hidden]{display:none}.qq-more button{margin-left:auto;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:.2rem .8rem;font:inherit;font-weight:700;color:var(--ink,#222)}.qq-more input{width:4rem;font:inherit;font-weight:700;text-align:center;border:1.5px solid var(--rule);border-radius:8px;padding:.15rem .2rem;background:#fff}
+.sq-cfail{display:flex;flex-direction:column;gap:.35rem}.sq-cfail button{font:inherit;font-weight:700;font-size:.86rem;text-align:left;padding:.5rem .7rem;border-radius:10px;border:1.5px solid var(--rule);background:#fff;color:var(--ink)}.sq-cfail button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.qq-cnt b input{width:4.2rem;font:inherit;font-weight:700;text-align:center;border:1.5px solid var(--rule);border-radius:8px;padding:.15rem .2rem;background:#fff}.qq-go{display:block;width:100%;margin:.6rem 0 .2rem;padding:.7rem;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.qq-more{display:flex;align-items:center;gap:.35rem;margin:.1rem 0 .4rem;font-size:.8rem;color:var(--sub)}.qq-more[hidden]{display:none}.qq-more button{margin-left:auto;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:.2rem .8rem;font:inherit;font-weight:700;color:var(--ink,#222)}.qq-more input{width:4rem;font:inherit;font-weight:700;text-align:center;border:1.5px solid var(--rule);border-radius:8px;padding:.15rem .2rem;background:#fff}
 .qq-tmr{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.15rem}.qq-tmr input{width:4.6rem;font-size:1.05rem;padding:.3rem .45rem;border:1.5px solid var(--rule);border-radius:10px;text-align:right}.qq-tmr span{font-size:.85rem}.qq-tmr button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.78rem}
 .qq-big{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:.6rem .75rem;font:inherit;text-align:left;cursor:pointer}
 .qq-big b{font-size:1rem}.qq-big span{font-size:.76rem;color:#D8D1C4;text-align:right;line-height:1.3}.qq-big span em{display:block;font-style:normal;color:#fff;font-size:1.05rem;font-weight:700}
@@ -1267,7 +1268,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-22 r177";
+const APP_VERSION = "2026-12-22 r178";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -3067,7 +3068,7 @@ function qqTrack(k, v, ticks){
 // 2倍より多くやった日:目盛りを右端(2倍)まで動かすと「何倍」を打てる。STAGE の土地はその分だけ増える
 function qqMore(q){
   if (q.qty == null || q.qty < 100) return '<div class="qq-more" data-qq-more hidden></div>';
-  return '<div class="qq-more" data-qq-more>2倍より多い <input type="number" inputmode="decimal" min="2" step="0.5" data-qq-mult enterkeyhint="done" value="' + (q.qty > 100 ? +(q.qty / 50).toFixed(2) : "") + '" placeholder="何"> 倍<button type="button" data-qq-moreok>付ける</button></div>';
+  return '<div class="qq-more" data-qq-more>2倍より多い <input type="number" inputmode="decimal" min="2" step="0.5" data-qq-mult enterkeyhint="done" value="' + (q.qty > 100 ? +(q.qty / 50).toFixed(2) : "") + '" placeholder="何"> 倍</div>';
 }
 function qqSlider(label, k, v, ticks, an){
   return '<div class="qq-sl"><div class="qq-lh"><b>' + label + '</b><span class="qq-v' + (v == null ? " empty" : "") + '" data-qq-v="' + k + '">' + (v == null ? "触って決める" : Math.round(v)) + "</span></div>" + qqTrack(k, v, ticks) + (an ? '<p class="qq-an">' + an + "</p>" : "") + "</div>";
@@ -3122,10 +3123,10 @@ function condHtml(t, q){ const c = cfgOf(state.settings, t.def.name); if (!c.con
 function qqHtml(t, where){
   const q = state.qq; if (!q || q.where !== where || (where !== "bulk" && q.id !== t.def.id)) return "";
   const x = '<button type="button" class="btn ghost sm" data-qq-x>やめる</button>';
-  if (where === "bulk") return '<div class="qqp"><p class="qq-h">' + q.ids.length + "件をまとめて完了にします。量と質を入れると完了になります(想定がまだのタスクは外します)。</p>" +
+  if (where === "bulk") return '<div class="qqp"><p class="qq-h">' + q.ids.length + "件をまとめて完了にします(想定がまだのタスクは外します)。</p>" +
     qqSlider("量", "qty", q.qty, ["0", "半分", "想定", "1.5倍", "2倍"]) + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"]) +
     (() => { const ts = q.ids.map(id => taskStates().find(x => x.def.id === id)).filter(t => t && t.def.assume && !qqInstant(t)); return ts.length ? '<p class="qq-an">かかった時間(それぞれ)</p>' + ts.map(t => qqTimeHtml(t, q, t.def.id)).join("") : ""; })() +
-    '<div class="qq-b">' + x + "</div></div>";
+    '<button type="button" class="qq-go" data-qq-go>これで付ける</button><div class="qq-b">' + x + "</div></div>";
   if (q.np) return condHtml(t, q) + npHtml(t, q);
   const a = t.def.assume;
   if (!a) return '<div class="qqp"><p class="qq-h">このタスクの想定(50点になる状態)がまだありません。初めてのチェックの前に決めておくと、毎回同じ物差しで付けられます。</p><div class="qq-b"><button type="button" class="btn sm" data-qq-assume="' + esc(t.def.id) + '">想定を決める</button>' + x + "</div></div>";
@@ -3141,7 +3142,7 @@ function qqHtml(t, where){
     : '<div class="qq-big nt"><b>想定どおり</b><span class="qq-bigin"><input type="number" inputmode="numeric" min="1" step="1" data-qq-asismin placeholder="何分">分</span></div>';
   const what = '<p class="qq-src">想定:' + (num ? (+a.n) + esc(unit) : esc(a.q50 || "ふつう")) + "(量)・" + esc(a.k50 || "ふつう") + "(質)" + (au ? "" : " ・ 時間を打つと完了") + (() => { const ts = qqTimeStats(t); return ts ? " ・ 時間の平均 " + ts.avg + "分(" + ts.n + "回)" : ""; })() + "</p>";
   const tog = '<button type="button" class="qq-diff" data-qq-open aria-expanded="' + !!q.open + '"><span>ずれたときだけ</span><u>量・質・時間を直す ' + (q.open ? "▴" : "▾") + "</u></button>";
-  const fix = q.open ? qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + '<p class="qq-an">' + (inst ? "量と質を入れると完了になります(一瞬で済むタスクなので、時間は所要時間の " + qqSetMin(t) + "分で残します)。" : "量・質・かかった時間がそろうと完了になります。") + "</p>" : "";
+  const fix = q.open ? qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + (inst ? '<p class="qq-an">時間は所要時間の ' + qqSetMin(t) + "分で残します。</p>" : "") + '<button type="button" class="qq-go" data-qq-go>これで付ける</button>' : "";
   return '<div class="qqp' + (tmOn && !q.tm ? " tm-need" : "") + '">' + condHtml(t, q) + tmF + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
 }
 // 欄を開く。想定に数があれば、量は想定の数から始める
@@ -3164,7 +3165,12 @@ function qqAsis(min){
   const a = t.def.assume; q.qty = 50; q.qual = 50; q.min = min; q.asis = true; if (+a.n > 0) q.cnt = +a.n;
   qqMaybeCommit();
 }
-// 量と質がそろったら完了にする
+// r178「これで付ける」:そろっていなければ、足りないところを知らせる
+async function qqGo(){ const q = state.qq; if (!q) return; const id0 = q.id, ids0 = q.ids; await qqMaybeCommit(); const q2 = state.qq;
+  if (q2 && q2 === q) { const miss = []; if (q.where === "bulk") { if (q.qty == null) miss.push("量"); if (q.qual == null) miss.push("質"); } else { const t = taskStates().find(x => x.def.id === q.id), num = t && +((t.def.assume || {}).n) > 0;
+      if (!num && q.qty == null) miss.push("量"); if (q.qual == null) miss.push("質"); if (t && msTimeOn(t) && !q.tm) miss.push("時刻"); else if (q.min == null && !(t && qqInstant(t))) miss.push("かかった時間"); }
+    showToast((miss.length ? miss.join("・") : "足りないところ") + "を入れると付けられます"); } }
+// 量と質がそろったら完了にする(「想定どおり」と「これで付ける」から)
 async function qqMaybeCommit(){
   const q = state.qq; if (!q) return;
   if (q.where === "bulk") {
@@ -3207,7 +3213,7 @@ async function qqMaybeCommit(){
     const box = el.closest(".qqp"), lab = box && box.querySelector('[data-qq-v="' + el.dataset.qqK + '"]'); if (lab) { lab.textContent = v; lab.classList.remove("empty"); }
     if (el.dataset.qqK === "qty" && box) { const mo = box.querySelector("[data-qq-more]"); if (mo) { const w = v >= 100; if (w && mo.hidden) { mo.outerHTML = qqMore(state.qq); } else if (!w && !mo.hidden) { mo.hidden = true; mo.innerHTML = ""; } } }
   };
-  document.addEventListener("keydown", e => { if (e.key === "Enter" && state.qq && e.target.closest && e.target.closest("[data-qq-mult]")) { e.preventDefault(); qqMaybeCommit(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Enter" && state.qq && e.target.closest && e.target.closest("[data-qq-mult]")) { e.preventDefault(); e.target.blur(); } });
   document.addEventListener("input", e => {
     if (!state.qq) return;
     const ci = e.target.closest && e.target.closest("[data-qq-cntin]");
@@ -3217,7 +3223,8 @@ async function qqMaybeCommit(){
   });
   document.addEventListener("pointerdown", e => { const el = e.target.closest && e.target.closest(".qqt"); if (!el || !state.qq) return; e.preventDefault(); drag = el; try { el.setPointerCapture(e.pointerId); } catch (x) {} setV(el, e); });
   document.addEventListener("pointermove", e => { if (drag && state.qq) setV(drag, e); });
-  const end = () => { if (!drag) return; const k = drag.dataset.qqK; drag = null; if (k === "qty" && state.qq && state.qq.qty === 100 && state.qq.where !== "bulk") { const mi = document.querySelector("[data-qq-mult]"); if (mi) mi.focus({ preventScroll: true }); return; } qqMaybeCommit(); };
+  // r178 目盛りを動かしても、すぐには付けない(「これで付ける」を押したときに付ける)
+  const end = () => { if (!drag) return; drag = null; };
   document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
   document.addEventListener("click", e => {
     if (!state.qq) return;
@@ -3226,16 +3233,15 @@ async function qqMaybeCommit(){
     const as = e.target.closest("[data-qq-assume]"); if (as) { state.qqAfter = state.qq; state.taskOpen = as.dataset.qqAssume; state.taskMode = null; state.sqPane = "assume"; renderTaskDetail(); return; }
     const ab = e.target.closest("[data-qq-asis]"); if (ab) { qqAsis(+ab.dataset.qqAsis); return; }
     if (e.target.closest("[data-qq-open]")) { state.qq.open = !state.qq.open; qqRerender(); return; }
-    if (e.target.closest("[data-qq-moreok]")) { qqMaybeCommit(); return; }
+    if (e.target.closest("[data-qq-go]")) { qqGo(); return; }
     if (e.target.closest("[data-qq-condopen]")) { state.qq.condOpen = !state.qq.condOpen; qqRerender(); return; }
-    const sn = e.target.closest("[data-qq-since]"); if (sn) { state.qq.min = +sn.dataset.qqSince; const i = sn.parentElement.querySelector("[data-qq-min]"); if (i) i.value = sn.dataset.qqSince; qqMaybeCommit(); return; }
+    const sn = e.target.closest("[data-qq-since]"); if (sn) { state.qq.min = +sn.dataset.qqSince; const i = sn.parentElement.querySelector("[data-qq-min]"); if (i) i.value = sn.dataset.qqSince; return; }
   });
   // かかった時間:打つたびに覚え(描き直さない)、打ち終えたら完了にできるか見る
   const minOf = el => { const v = Math.round(+el.value); return el.value.trim() !== "" && v > 0 ? v : null; };
   document.addEventListener("input", e => { const el = e.target.closest && e.target.closest("[data-qq-min]"); if (!el || !state.qq) return;
     if (el.dataset.qqMin) (state.qq.mins = state.qq.mins || {})[el.dataset.qqMin] = minOf(el); else state.qq.min = minOf(el); });
   document.addEventListener("change", e => { const tm = e.target.closest && e.target.closest("[data-qq-tm]"); if (tm && state.qq) { state.qq.tm = tm.value || ""; qqRerender(); return; }
-    const el = e.target.closest && e.target.closest("[data-qq-min]"); if (el && state.qq) qqMaybeCommit();
     const am = e.target.closest && e.target.closest("[data-qq-asismin]"); if (am && state.qq) { const v = minOf(am); if (v) qqAsis(v); } });
 })();
 // 直す板の「想定」:量と質の 0・50・100、想定の数、きつさ(身体・精神)、価値。決めると重みも決まる
