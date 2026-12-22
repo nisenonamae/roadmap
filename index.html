@@ -693,7 +693,7 @@ body.bd-on{overflow:hidden}
 .bd-w{width:34px;height:26px;border:none;background:none;border-radius:8px;display:grid;place-items:center;padding:0}.bd-w i{display:block;border-radius:50%;background:#26221E}.bd-w.on{background:#EEE8DC}
 .bd-stage{flex:1;position:relative;overflow:hidden;margin:6px}
 .bd-penbox{position:absolute;inset:30px 40px;border-radius:14px;background:#FFFDF8;box-shadow:0 0 0 1px #E9E2D3}
-#bd-ui{display:contents}.bd-pm .bd-mm{right:auto;left:52px;z-index:5}
+#bd-ui{display:contents}.bd-pm .bd-mm{right:auto;left:52px;z-index:5}@media(max-width:600px){.bd-pm .bd-mm{bottom:60px}}
 iframe.bd-pen{position:fixed;z-index:3;border:0;border-radius:14px;background:#FFFDF8;display:none}
 .bd-paper{position:absolute;top:0;width:1600px;height:1000px;transform-origin:0 0;background:#FFFDF8 radial-gradient(circle,#DDD5C5 1.3px,transparent 1.6px) 0 0/32px 32px;border-radius:14px;box-shadow:0 0 0 1px #E9E2D3;touch-action:none;user-select:none;-webkit-user-select:none}
 .bd-paper.tool-pen{cursor:crosshair}.bd-paper.tool-text{cursor:text}.bd-paper.tool-erase{cursor:cell}.bd-paper.tool-move .bd-x,.bd-paper.tool-move .bd-k{cursor:grab}
@@ -1270,7 +1270,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-23 r182";
+const APP_VERSION = "2026-12-23 r183";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
