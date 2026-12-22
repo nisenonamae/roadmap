@@ -791,7 +791,7 @@ iframe.bd-pen{position:fixed;z-index:3;border:0;border-radius:14px;background:#F
 .qqt .mid{position:absolute;left:50%;top:7px;width:2px;height:18px;background:#B9B1A4;transform:translateX(-1px)}
 .qqt .knob{position:absolute;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-10px)}
 .qq-tk{display:flex;justify-content:space-between;font-size:.64rem;color:var(--sub)}.qq-tk span{flex:1;text-align:center}.qq-tk span:first-child{text-align:left}.qq-tk span:last-child{text-align:right}.qq-tk .m{font-weight:700;color:var(--ink)}
-.qq-cnt{display:flex;align-items:center;gap:.45rem;margin-top:.15rem}.qq-cnt button{width:2.1rem;height:2.1rem;border-radius:50%;border:1.5px solid var(--rule);background:#fff;font-weight:700;font-size:1rem}.qq-cnt b{font-size:1.05rem;min-width:3.4rem;text-align:center}.qq-cnt small{color:var(--sub);font-size:.72rem}
+.qq-cnt{display:flex;align-items:center;gap:.45rem;margin-top:.15rem}.qq-cnt button{width:2.1rem;height:2.1rem;border-radius:50%;border:1.5px solid var(--rule);background:#fff;font-weight:700;font-size:1rem}.qq-cnt b{font-size:1.05rem;min-width:3.4rem;text-align:center}.qq-cnt small{color:var(--sub);font-size:.72rem}.qq-cnt b input{width:4.2rem;font:inherit;font-weight:700;text-align:center;border:1.5px solid var(--rule);border-radius:8px;padding:.15rem .2rem;background:#fff}.qq-more{display:flex;align-items:center;gap:.35rem;margin:.1rem 0 .4rem;font-size:.8rem;color:var(--sub)}.qq-more[hidden]{display:none}.qq-more button{margin-left:auto;border:1.5px solid var(--rule);background:#fff;border-radius:999px;padding:.2rem .8rem;font:inherit;font-weight:700;color:var(--ink,#222)}.qq-more input{width:4rem;font:inherit;font-weight:700;text-align:center;border:1.5px solid var(--rule);border-radius:8px;padding:.15rem .2rem;background:#fff}
 .qq-tmr{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.15rem}.qq-tmr input{width:4.6rem;font-size:1.05rem;padding:.3rem .45rem;border:1.5px solid var(--rule);border-radius:10px;text-align:right}.qq-tmr span{font-size:.85rem}.qq-tmr button{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:.25rem .65rem;font-size:.78rem}
 .qq-big{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:.6rem .75rem;font:inherit;text-align:left;cursor:pointer}
 .qq-big b{font-size:1rem}.qq-big span{font-size:.76rem;color:#D8D1C4;text-align:right;line-height:1.3}.qq-big span em{display:block;font-style:normal;color:#fff;font-size:1.05rem;font-weight:700}
@@ -1259,7 +1259,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-20 r174";
+const APP_VERSION = "2026-12-22 r175";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1954,7 +1954,7 @@ async function npCommit(){
   const g = msNumGoal(t, c, day), au = qqAuto(t, day);
   const patch = { check: "完了", nv: v, nvs: nvs.length ? nvs : null, ng: g || null };
   if (au && au.min > 0 && !b.seconds) patch.seconds = au.min * 60;
-  if (m.what === "act" && g) { const r = v / g; patch.ratio = qqRound(Math.min(1, r) * 100); patch.qty = qqRound(Math.min(1, r) * 50); patch.qual = b.qual != null ? b.qual : 50; patch.quality = qqRound(1 + patch.qual * 0.08); patch.did = v; }
+  if (m.what === "act" && g) { const r = v / g; patch.ratio = qqRound(Math.min(1, r) * 100); patch.qty = qqRound(r * 50); patch.qual = b.qual != null ? b.qual : 50; patch.quality = qqRound(1 + patch.qual * 0.08); patch.did = v; }
   state.qq = null;
   await commitAppLog(day, () => setAppRecord(day, id, patch));
   const u = msUnit(c, t);
@@ -2727,7 +2727,7 @@ async function tgNumAdd(date, id, dir){
   if (dir > 0) nvs.push([nowHM(), q]); else if (nvs.length) nvs.pop(); else return;
   const v = +nvs.reduce((a, x) => a + (+x[1] || 0), 0).toFixed(m.dec), g = msNumGoal(t, c, date);
   const patch = nvs.length ? { nv: v, nvs, ng: g || null, check: g && v >= g ? "完了" : null } : { nv: null, nvs: null, ng: null, check: null, ratio: null, qty: null, qual: null, quality: null, did: null };
-  if (nvs.length && g) { const r = Math.min(1, v / g); patch.ratio = qqRound(r * 100); patch.qty = qqRound(r * 50); patch.qual = b.qual != null ? b.qual : 50; patch.quality = qqRound(1 + patch.qual * 0.08); patch.did = v; }
+  if (nvs.length && g) { const r = Math.min(1, v / g); patch.ratio = qqRound(r * 100); patch.qty = qqRound(v / g * 50); patch.qual = b.qual != null ? b.qual : 50; patch.quality = qqRound(1 + patch.qual * 0.08); patch.did = v; }
   await commitAppLog(date, () => setAppRecord(date, id, patch));
 }
 function tgNumHtml(t, c, date){
@@ -3055,6 +3055,11 @@ function qqTrack(k, v, ticks){
   return '<div class="qqt" data-qq-k="' + k + '"><span class="bg"></span>' + (has ? '<span class="fill" style="width:' + w + '%"></span>' : "") + '<span class="mid"></span>' + (has ? '<span class="knob" style="left:' + w + '%"></span>' : "") + "</div>" +
     '<div class="qq-tk">' + ticks.map((x, i) => '<span class="' + (i === 2 ? "m" : "") + '">' + esc(x) + "</span>").join("") + "</div>";
 }
+// 2倍より多くやった日:目盛りを右端(2倍)まで動かすと「何倍」を打てる。STAGE の土地はその分だけ増える
+function qqMore(q){
+  if (q.qty == null || q.qty < 100) return '<div class="qq-more" data-qq-more hidden></div>';
+  return '<div class="qq-more" data-qq-more>2倍より多い <input type="number" inputmode="decimal" min="2" step="0.5" data-qq-mult enterkeyhint="done" value="' + (q.qty > 100 ? +(q.qty / 50).toFixed(2) : "") + '" placeholder="何"> 倍<button type="button" data-qq-moreok>付ける</button></div>';
+}
 function qqSlider(label, k, v, ticks, an){
   return '<div class="qq-sl"><div class="qq-lh"><b>' + label + '</b><span class="qq-v' + (v == null ? " empty" : "") + '" data-qq-v="' + k + '">' + (v == null ? "触って決める" : Math.round(v)) + "</span></div>" + qqTrack(k, v, ticks) + (an ? '<p class="qq-an">' + an + "</p>" : "") + "</div>";
 }
@@ -3111,9 +3116,9 @@ function qqHtml(t, where){
   const a = t.def.assume;
   if (!a) return '<div class="qqp"><p class="qq-h">このタスクの想定(50点になる状態)がまだありません。初めてのチェックの前に決めておくと、毎回同じ物差しで付けられます。</p><div class="qq-b"><button type="button" class="btn sm" data-qq-assume="' + esc(t.def.id) + '">想定を決める</button>' + x + "</div></div>";
   const num = +a.n > 0, unit = a.unit || "";
-  const qty = num ? '<div class="qq-sl"><div class="qq-lh"><b>量</b><span class="qq-v">' + Math.round(Math.min(100, 50 * q.cnt / +a.n)) + '</span></div><div class="qq-cnt"><button type="button" data-qq-cnt="-1" aria-label="へらす">−</button><b>' + q.cnt + esc(unit) +
+  const qty = num ? '<div class="qq-sl"><div class="qq-lh"><b>量</b><span class="qq-v" data-qq-cntv>' + Math.round(50 * q.cnt / +a.n) + '</span></div><div class="qq-cnt"><button type="button" data-qq-cnt="-1" aria-label="へらす">−</button><b><input type="number" inputmode="numeric" min="0" step="1" data-qq-cntin data-n="' + (+a.n) + '" value="' + q.cnt + '">' + esc(unit) +
       '</b><button type="button" data-qq-cnt="1" aria-label="ふやす">＋</button><small>想定 ' + (+a.n) + esc(unit) + " = 50点</small></div>" + (a.q100 ? '<p class="qq-an">100:' + esc(a.q100) + "</p>" : "") + "</div>"
-    : qqSlider("量", "qty", q.qty, ["0", "半分", a.q50 || "想定", "1.5倍", "2倍"], a.q100 ? "100:" + esc(a.q100) : "");
+    : qqSlider("量", "qty", q.qty, ["0", "半分", a.q50 || "想定", "1.5倍", "2倍"], a.q100 ? "100:" + esc(a.q100) : "") + qqMore(q);
   const an = ["50:" + esc(a.k50 || "ふつう"), a.k100 ? "100:" + esc(a.k100) : "", a.k0 ? "0:" + esc(a.k0) : ""].filter(Boolean).join(" / ");
   const inst = qqInstant(t), au = qqAuto(t, q.day);
   const tmOn = msTimeOn(t), tmF = tmOn ? '<label class="qq-tmf' + (q.tm ? "" : " need") + '"><span>' + (cfgOf(state.settings, t.def.name).ms.at === "start" ? "始めた時刻" : "終えた時刻") + '</span><input type="time" data-qq-tm value="' + esc(q.tm || "") + '">' + (q.tm ? "" : "<em>入れると完了できる</em>") + "</label>" : "";
@@ -3165,7 +3170,7 @@ async function qqMaybeCommit(){
   const a = t.def.assume, num = +a.n > 0;
   if ((num ? q.cnt == null : q.qty == null) || q.qual == null) return;
   const sec = qqInstant(t) ? qqSetMin(t) * 60 : (q.min > 0 ? q.min * 60 : null); if (sec == null) return;
-  const qty = num ? qqRound(Math.min(100, 50 * q.cnt / +a.n)) : q.qty, ratio = num ? qqRound(q.cnt / +a.n * 100) : qqRound(q.qty * 2);
+  const qty = num ? qqRound(50 * q.cnt / +a.n) : q.qty, ratio = num ? qqRound(q.cnt / +a.n * 100) : qqRound(q.qty * 2);
   const patch = { check: "完了", qty, qual: q.qual, ratio, quality: qqRound(1 + q.qual * 0.08), seconds: sec, asis: q.asis ? true : null };
   if (num) patch.did = q.cnt;
   if (msTimeOn(t)) msApplyTime(t, q.day, q.tm, patch);
@@ -3186,10 +3191,19 @@ async function qqMaybeCommit(){
     if (!knob) { knob = document.createElement("span"); knob.className = "knob"; el.appendChild(knob); }
     fill.style.width = v + "%"; knob.style.left = v + "%";
     const box = el.closest(".qqp"), lab = box && box.querySelector('[data-qq-v="' + el.dataset.qqK + '"]'); if (lab) { lab.textContent = v; lab.classList.remove("empty"); }
+    if (el.dataset.qqK === "qty" && box) { const mo = box.querySelector("[data-qq-more]"); if (mo) { const w = v >= 100; if (w && mo.hidden) { mo.outerHTML = qqMore(state.qq); } else if (!w && !mo.hidden) { mo.hidden = true; mo.innerHTML = ""; } } }
   };
+  document.addEventListener("keydown", e => { if (e.key === "Enter" && state.qq && e.target.closest && e.target.closest("[data-qq-mult]")) { e.preventDefault(); qqMaybeCommit(); } });
+  document.addEventListener("input", e => {
+    if (!state.qq) return;
+    const ci = e.target.closest && e.target.closest("[data-qq-cntin]");
+    if (ci) { const n = Math.max(0, Math.round(+ci.value || 0)); state.qq.cnt = n; const lab = ci.closest(".qqp") && ci.closest(".qqp").querySelector("[data-qq-cntv]"); if (lab) lab.textContent = Math.round(50 * n / +ci.dataset.n); return; }
+    const mi = e.target.closest && e.target.closest("[data-qq-mult]");
+    if (mi) { const x = +mi.value; state.qq.qty = x > 2 ? qqRound(50 * x) : 100; const lab = mi.closest(".qqp") && mi.closest(".qqp").querySelector('[data-qq-v="qty"]'); if (lab) lab.textContent = Math.round(state.qq.qty); }
+  });
   document.addEventListener("pointerdown", e => { const el = e.target.closest && e.target.closest(".qqt"); if (!el || !state.qq) return; e.preventDefault(); drag = el; try { el.setPointerCapture(e.pointerId); } catch (x) {} setV(el, e); });
   document.addEventListener("pointermove", e => { if (drag && state.qq) setV(drag, e); });
-  const end = () => { if (!drag) return; drag = null; qqMaybeCommit(); };
+  const end = () => { if (!drag) return; const k = drag.dataset.qqK; drag = null; if (k === "qty" && state.qq && state.qq.qty === 100 && state.qq.where !== "bulk") { const mi = document.querySelector("[data-qq-mult]"); if (mi) mi.focus({ preventScroll: true }); return; } qqMaybeCommit(); };
   document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
   document.addEventListener("click", e => {
     if (!state.qq) return;
@@ -3198,6 +3212,7 @@ async function qqMaybeCommit(){
     const as = e.target.closest("[data-qq-assume]"); if (as) { state.qqAfter = state.qq; state.taskOpen = as.dataset.qqAssume; state.taskMode = null; state.sqPane = "assume"; renderTaskDetail(); return; }
     const ab = e.target.closest("[data-qq-asis]"); if (ab) { qqAsis(+ab.dataset.qqAsis); return; }
     if (e.target.closest("[data-qq-open]")) { state.qq.open = !state.qq.open; qqRerender(); return; }
+    if (e.target.closest("[data-qq-moreok]")) { qqMaybeCommit(); return; }
     const sn = e.target.closest("[data-qq-since]"); if (sn) { state.qq.min = +sn.dataset.qqSince; const i = sn.parentElement.querySelector("[data-qq-min]"); if (i) i.value = sn.dataset.qqSince; qqMaybeCommit(); return; }
   });
   // かかった時間:打つたびに覚え(描き直さない)、打ち終えたら完了にできるか見る
@@ -3239,7 +3254,7 @@ function asEvoFactor(ev){ return (ev || []).reduce((f, e) => f * asEvoOne(e), 1)
 function asEvoHold(t){
   const ev = (t && t.def.assume && t.def.assume.evo) || [], since = ev.length ? ev[ev.length - 1].date || "" : "", TE = window.TaskEngine || {}, N = (TE.RULES && TE.RULES.TO_SETTLED) || 14;
   const v = x => x != null && x !== "" && !isNaN(+x) ? +x : 50;
-  const xs = ((t && t.days) || []).filter(d => d.date >= since && TE.DONE && TE.DONE.has(d.check)).slice(-N).map(d => { const r = d.rec || {}; return v(r.qty) / 50 * v(r.qual) / 50; });
+  const xs = ((t && t.days) || []).filter(d => d.date >= since && TE.DONE && TE.DONE.has(d.check)).slice(-N).map(d => { const r = d.rec || {}; return Math.min(100, v(r.qty)) / 50 * v(r.qual) / 50; });
   return { p: xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 1, n: xs.length };
 }
 function asEvoHtml(a, min, t){
@@ -5245,7 +5260,7 @@ function renderRecordSheet(){
         '<div class="f"><label for="rc-next">次回の予約</label><input id="rc-next" data-rk="nextBooking" type="text" value="' + esc(r.nextBooking || "") + '"></div>' +
         '<div class="f"><label>かかった時間</label><div class="dur"><input data-rk="min" type="number" min="0" placeholder="分" value="' + (sec ? Math.floor(sec / 60) : "") +
           '">分<input data-rk="sec" type="number" min="0" max="59" placeholder="秒" value="' + (sec ? Math.round(sec % 60) : "") + '">秒</div></div>' +
-        '<div class="f"><label for="rc-qty">量(0〜100。想定 = 50' + (d.assume && d.assume.q50 ? ":" + esc(d.assume.q50) : "") + ')</label><input id="rc-qty" data-rk="qty" type="number" step="1" min="0" max="100" value="' + (r.qty != null ? r.qty : r.ratio != null ? Math.min(100, Math.round(r.ratio / 2)) : "") + '"></div>' +
+        '<div class="f"><label for="rc-qty">量(想定 = 50・2倍 = 100' + (d.assume && d.assume.q50 ? ":" + esc(d.assume.q50) : "") + ')</label><input id="rc-qty" data-rk="qty" type="number" step="1" min="0" value="' + (r.qty != null ? r.qty : r.ratio != null ? Math.min(100, Math.round(r.ratio / 2)) : "") + '"></div>' +
         '<div class="f"><label for="rc-qual">質(0〜100。ふつう = 50)</label><input id="rc-qual" data-rk="qual" type="number" step="1" min="0" max="100" value="' + (r.qual != null ? r.qual : r.quality != null ? Math.round((r.quality - 1) / 0.08) : "") + '"></div>' +
         ((+d.goal || +d.quota) > 0 ? '<div class="f"><label for="rc-did">やった量(目標 ' + (+d.goal || +d.quota) + ')</label><input id="rc-did" data-rk="did" type="number" step="any" min="0" value="' + (r.did != null ? r.did : "") + '"></div>' : "") +
         (() => { const c = cfgOf(state.settings, d.name); if (!msOn(c) || c.ms.type !== "time") return ""; const a = msActual(r, c);   // 時刻で測るタスク:時刻を直す(直すと出来も出し直す)
@@ -7180,7 +7195,7 @@ function bind(){
     // 量・質(0〜100、想定 = 50)。完了にするときは両方いる
     const qy = val("qty"), ql = val("qual");
     if (window.TaskEngine.DONE.has(patch.check) && (qy === "" || ql === "")) { const ms = box.querySelector(".rec-err") || box.querySelector("[data-rec-save]").insertAdjacentElement("afterend", Object.assign(document.createElement("p"), { className: "rec-err" })); ms.textContent = "完了にするときは、量と質を入れてください。"; ms.style.color = "#B5432F"; return; }
-    patch.qty = qy === "" ? null : Math.max(0, Math.min(100, +qy)); patch.qual = ql === "" ? null : Math.max(0, Math.min(100, +ql));
+    patch.qty = qy === "" ? null : Math.max(0, +qy); patch.qual = ql === "" ? null : Math.max(0, Math.min(100, +ql));
     patch.ratio = patch.qty == null ? null : Math.round(patch.qty * 20) / 10; patch.quality = patch.qual == null ? null : Math.round((1 + patch.qual * 0.08) * 10) / 10;
     if (box.querySelector('[data-rk="did"]')) { patch.did = val("did") === "" ? null : +val("did"); if (patch.did != null && qy === "") patch.ratio = null; }
     if (box.querySelector('[data-rk="progress"]')) {
