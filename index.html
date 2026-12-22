@@ -1270,7 +1270,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-23 r179";
+const APP_VERSION = "2026-12-23 r180";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -8152,7 +8152,11 @@ function bdDoc(){ if (!BD.doc) BD.doc = bdNorm(lsGet(KEY_BOARD, null)); return B
 const bdBlk = k => bdDoc().blocks[k || BD.cur] || bdDoc().blocks[BD_HOME];
 const bdItems = () => bdBlk().items;
 const bdKey = (c, r) => c + "," + r, bdCR = k => k.split(",").map(Number);
-const bdIn = (c, r) => c >= 0 && r >= 0 && c < BD_GW && r < BD_GH;
+// r180 区画の数に上限なし:いまある区画のとなりなら、どの向きにもいくらでも足せる(上・左にも)
+const bdIn = (c, r) => Math.abs(c) < 200 && Math.abs(r) < 200;
+// いまある区画が入る範囲(ring=1 で、まわりに1つずつ足せる場所も入れる)
+function bdBounds(ring){ const ks = Object.keys(bdDoc().blocks).map(bdCR); if (!ks.length) ks.push(bdCR(BD_HOME));
+  const cs = ks.map(x => x[0]), rs = ks.map(x => x[1]); return { c0: Math.min(...cs) - ring, c1: Math.max(...cs) + ring, r0: Math.min(...rs) - ring, r1: Math.max(...rs) + ring }; }
 const BD_DIR = [[0, -1, "t", "↑"], [-1, 0, "l", "↑"], [1, 0, "r", "↑"], [0, 1, "b", "↓"]];   // 左右の札は90度まわすので、矢印は ↑ を書く(まわすと ← と → になる)
 function bdCanAdd(k){ const [c, r] = bdCR(k), B = bdDoc().blocks; return bdIn(c, r) && !B[k] && BD_DIR.some(([dc, dr]) => B[bdKey(c + dc, r + dr)]); }
 async function bdLoad(){
@@ -8232,16 +8236,16 @@ function bdTopHtml(){
     '<button type="button" class="bd-close" data-bd-close aria-label="閉じる">' + bdIc('<path d="M6 6l12 12M18 6L6 18"/>') + "</button></div>";
 }
 function bdMapHtml(){
-  const B = bdDoc().blocks; let cells = "";
-  for (let r = 0; r < BD_GH; r++) for (let c = 0; c < BD_GW; c++) {
-    const k = bdKey(c, r), b = B[k], pos = "grid-column:" + (c + 1) + ";grid-row:" + (r + 1);
+  const B = bdDoc().blocks, G = bdBounds(1), nc = G.c1 - G.c0 + 1; let cells = "";
+  for (let r = G.r0; r <= G.r1; r++) for (let c = G.c0; c <= G.c1; c++) {
+    const k = bdKey(c, r), b = B[k], pos = "grid-column:" + (c - G.c0 + 1) + ";grid-row:" + (r - G.r0 + 1);
     if (b) cells += '<div class="bd-cell' + (k === BD.cur ? " cur" : "") + '" style="' + pos + '"><button type="button" class="bd-go" data-bd-go="' + k + '" aria-label="' + esc(b.name) + 'に入る">' + bdMiniSvg(b.items) + "</button>" +
       '<span class="bd-nm' + (k === BD_HOME ? " home" : "") + '">' + esc(b.name) + '</span><span class="bd-ago">' + bdAgo(b.at) + "</span>" +
       (k !== BD_HOME ? '<button type="button" class="bd-del' + (BD.del === k ? " sure" : "") + '" data-bd-del="' + k + '">' + (BD.del === k ? "本当に消す" : "消す") + "</button>" : "") + "</div>";
     else if (bdCanAdd(k)) cells += '<button type="button" class="bd-add" style="' + pos + '" data-bd-add="' + k + '"><i>＋</i>ここに区画を足す</button>';
     else cells += '<div class="bd-void" style="' + pos + '"></div>';
   }
-  return '<div class="bd-map"><div class="bd-grid">' + cells + '</div><p class="bd-mapnote">押すと、その区画に入って描ける。区画は いまある区画のとなりにだけ足せる(横' + BD_GW + "×縦" + BD_GH + "まで)。赤い札が家の区画で、開くとまずここ</p></div>";
+  return '<div class="bd-map"><div class="bd-grid" style="grid-template-columns:repeat(' + nc + ',minmax(150px,1fr));max-width:' + Math.max(1500, nc * 300) + 'px">' + cells + '</div><p class="bd-mapnote">押すと、その区画に入って描ける。区画は いまある区画のとなりに、いくつでも足せる。赤い札が家の区画で、開くとまずここ</p></div>';
 }
 function bdBlockHtml(){
   const b = bdBlk(), prev = BD.view === "prev" && b.prev, items = prev ? b.prev.items : b.items, { svg, html } = bdItemsHtml(items, !prev);
@@ -8252,7 +8256,7 @@ function bdBlockHtml(){
   const edges = BD_DIR.map(([dc, dr, side, ar]) => { const k = bdKey(c + dc, r + dr), nb = B[k];
     if (nb) return '<button type="button" class="bd-edge ' + side + '" data-bd-go="' + k + '">' + (side === "r" || side === "b" ? esc(nb.name) + " " + ar : ar + " " + esc(nb.name)) + "</button>";
     if (bdIn(c + dc, r + dr)) return '<button type="button" class="bd-edge ' + side + ' add" data-bd-add="' + k + '">' + ar + " ＋ 区画を足す</button>"; return ""; }).join("");
-  let mm = ""; for (let rr = 0; rr < BD_GH; rr++) for (let cc = 0; cc < BD_GW; cc++) { const k = bdKey(cc, rr); mm += B[k] ? '<button type="button" class="' + (k === BD.cur ? "c" : "u") + (k === BD_HOME ? " h" : "") + '" data-bd-go="' + k + '" title="' + esc(B[k].name) + '"></button>' : "<span></span>"; }
+  let mm = ""; const MB = bdBounds(0); for (let rr = MB.r0; rr <= MB.r1; rr++) for (let cc = MB.c0; cc <= MB.c1; cc++) { const k = bdKey(cc, rr); mm += B[k] ? '<button type="button" class="' + (k === BD.cur ? "c" : "u") + (k === BD_HOME ? " h" : "") + '" data-bd-go="' + k + '" title="' + esc(B[k].name) + '"></button>' : "<span></span>"; }
   return '<div class="bd-main">' + (prev ? "" : '<div class="bd-tools">' + T.map(([k, l, s]) => '<button type="button" class="bd-t' + (BD.tool === k ? " on" : "") + '" data-bd-tool="' + k + '" title="' + l + '">' + s + "<span>" + l + "</span></button>").join("") +
         '<i class="bd-sep"></i>' + BD_COLS.map((cl, i) => '<button type="button" class="bd-c' + (BD.col === i ? " on" : "") + '" data-bd-col="' + i + '" style="background:' + cl + '" aria-label="色"></button>').join("") +
         '<i class="bd-sep"></i>' + BD_WS.map((w, i) => '<button type="button" class="bd-w' + (BD.wid === i ? " on" : "") + '" data-bd-wid="' + i + '" aria-label="太さ"><i style="width:' + (w + 3) + "px;height:" + (w + 3) + 'px"></i></button>').join("") +
@@ -8260,7 +8264,7 @@ function bdBlockHtml(){
         '<button type="button" class="bd-t" data-bd-redo title="やり直す"' + (BD.redo.length ? "" : " disabled") + ">" + bdIc('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>') + "<span>進む</span></button></div>") +
       '<div class="bd-stage">' + (prev ? "" : edges) + '<div class="bd-paper tool-' + (prev ? "view" : BD.tool) + '" id="bd-paper"><svg class="bd-svg" viewBox="0 0 ' + BD_W + " " + BD_H + '" width="' + BD_W + '" height="' + BD_H + '"><g fill="none" stroke-linecap="round" stroke-linejoin="round">' + svg + '<path id="bd-live" d=""/></g></svg>' + html +
         (ed ? '<textarea class="bd-ta" id="bd-ta" style="left:' + ed.x + "px;top:" + ed.y + "px;color:" + ed.c + ";font-size:" + (ed.z || 26) + 'px" rows="1" placeholder="ここに書く">' + esc(ed.s) + "</textarea>" : "") + "</div>" +
-        (Object.keys(B).length > 1 ? '<div class="bd-mm" style="grid-template-columns:repeat(' + BD_GW + ',22px)">' + mm + "</div>" : "") + "</div></div>" +
+        (Object.keys(B).length > 1 ? '<div class="bd-mm" style="grid-template-columns:repeat(' + (bdBounds(0).c1 - bdBounds(0).c0 + 1) + ',' + (bdBounds(0).c1 - bdBounds(0).c0 + 1 > 8 ? 12 : 22) + 'px)">' + mm + "</div>" : "") + "</div></div>" +
     (prev ? "" : '<div class="bd-tray"><span>今日のタスクを置く</span>' + (tday.length ? tday.map(x => '<button type="button" class="bd-chip' + (placed.has(x.name) ? " used" : "") + (x.done ? " done" : "") + '" data-bd-put="' + esc(x.name) + '"><i style="background:' + x.col + '"></i>' + esc(x.name) + "</button>").join("") : '<em>今日のタスクがまだ届いていません</em>') + "</div>");
 }
 function bdEdges(){ const [c, r] = bdCR(BD.cur), B = bdDoc().blocks;
@@ -8268,8 +8272,8 @@ function bdEdges(){ const [c, r] = bdCR(BD.cur), B = bdDoc().blocks;
     if (nb) return '<button type="button" class="bd-edge ' + side + '" data-bd-go="' + k + '">' + (side === "r" || side === "b" ? esc(nb.name) + " " + ar : ar + " " + esc(nb.name)) + "</button>";
     if (bdIn(c + dc, r + dr)) return '<button type="button" class="bd-edge ' + side + ' add" data-bd-add="' + k + '">' + ar + " ＋ 区画を足す</button>"; return ""; }).join(""); }
 function bdMm(){ const B = bdDoc().blocks; if (Object.keys(B).length < 2) return ""; let mm = "";
-  for (let rr = 0; rr < BD_GH; rr++) for (let cc = 0; cc < BD_GW; cc++) { const k = bdKey(cc, rr); mm += B[k] ? '<button type="button" class="' + (k === BD.cur ? "c" : "u") + (k === BD_HOME ? " h" : "") + '" data-bd-go="' + k + '" title="' + esc(B[k].name) + '"></button>' : "<span></span>"; }
-  return '<div class="bd-mm" style="grid-template-columns:repeat(' + BD_GW + ',22px)">' + mm + "</div>"; }
+  const MB = bdBounds(0); for (let rr = MB.r0; rr <= MB.r1; rr++) for (let cc = MB.c0; cc <= MB.c1; cc++) { const k = bdKey(cc, rr); mm += B[k] ? '<button type="button" class="' + (k === BD.cur ? "c" : "u") + (k === BD_HOME ? " h" : "") + '" data-bd-go="' + k + '" title="' + esc(B[k].name) + '"></button>' : "<span></span>"; }
+  return '<div class="bd-mm" style="grid-template-columns:repeat(' + (bdBounds(0).c1 - bdBounds(0).c0 + 1) + ',' + (bdBounds(0).c1 - bdBounds(0).c0 + 1 > 8 ? 12 : 22) + 'px)">' + mm + "</div>"; }
 /* r166 「打つ」:Anki2 の書き板(pen.html)をそのまま区画の中に置く。区画ごとの中身は board.json の blocks[区画].pen に残る(ほかの端末にも)
    書き板は作り直すと読み込み直しになるので、1つだけ作って区画の紙の上に重ねる */
 function bdPenPos(){
