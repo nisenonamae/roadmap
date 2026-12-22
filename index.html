@@ -791,7 +791,8 @@ iframe.bd-pen{position:fixed;z-index:3;border:0;border-radius:14px;background:#F
 .qqt .mid{position:absolute;left:50%;top:7px;width:2px;height:18px;background:#B9B1A4;transform:translateX(-1px)}
 .qqt .knob{position:absolute;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-10px)}
 .qq-tk{display:flex;justify-content:space-between;font-size:.64rem;color:var(--sub)}.qq-tk span{flex:1;text-align:center}.qq-tk span:first-child{text-align:left}.qq-tk span:last-child{text-align:right}.qq-tk .m{font-weight:700;color:var(--ink)}
-.qq-cnt{display:flex;align-items:center;gap:.45rem;margin-top:.15rem}.qq-cnt button{width:2.1rem;height:2.1rem;border-radius:50%;border:1.5px solid var(--rule);background:#fff;font-weight:700;font-size:1rem}.qq-cnt b{font-size:1.05rem;min-width:3.4rem;text-align:center}.qq-cnt small{color:var(--sub);font-size:.72rem}.qq-cond{border:1.5px solid var(--ink);border-radius:12px;padding:.55rem .6rem;margin:0 0 .55rem;background:#fff}.qq-cond.need{border-color:#C07A00;background:#FFF8EA}.qq-cond.ng{border-color:#B5432F;background:#FBEEEA}.qq-cond.ok{border-color:#3D7A55}
+.qq-cnt{display:flex;align-items:center;gap:.45rem;margin-top:.15rem}.qq-cnt button{width:2.1rem;height:2.1rem;border-radius:50%;border:1.5px solid var(--rule);background:#fff;font-weight:700;font-size:1rem}.qq-cnt b{font-size:1.05rem;min-width:3.4rem;text-align:center}.qq-cnt small{color:var(--sub);font-size:.72rem}.qq-cond2{margin:0 0 .5rem}.qq-cond2>button{font:inherit;font-size:.78rem;font-weight:800;padding:.2rem .7rem;border:1.5px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}.qq-cond2.on>button{border-color:var(--ink)}.qq-ctx{margin-top:.35rem;padding:.5rem .6rem;border-left:3px solid var(--ink);background:#FBF8F1;border-radius:0 8px 8px 0;font-size:.84rem;line-height:1.6;white-space:pre-wrap}
+.qq-cond{border:1.5px solid var(--ink);border-radius:12px;padding:.55rem .6rem;margin:0 0 .55rem;background:#fff}.qq-cond.need{border-color:#C07A00;background:#FFF8EA}.qq-cond.ng{border-color:#B5432F;background:#FBEEEA}.qq-cond.ok{border-color:#3D7A55}
 .qq-ct{display:flex;gap:.5rem;align-items:flex-start;font-size:.86rem;line-height:1.55;font-weight:700}.qq-ct i{font-style:normal;flex:0 0 auto;font-size:.68rem;font-weight:800;color:#fff;background:var(--ink);border-radius:6px;padding:.1rem .4rem;margin-top:.15rem}
 .qq-cseg{display:flex;gap:.35rem;margin-top:.45rem}.qq-cseg button{flex:1;font:inherit;font-weight:800;font-size:.86rem;padding:.45rem 0;border-radius:10px;border:1.5px solid var(--rule);background:#fff;color:var(--ink)}.qq-cseg button[data-qq-cond=ok][aria-pressed=true]{background:#3D7A55;border-color:#3D7A55;color:#fff}.qq-cseg button[data-qq-cond=ng][aria-pressed=true]{background:#B5432F;border-color:#B5432F;color:#fff}
 .qq-cond small{display:block;margin-top:.35rem;font-size:.72rem;color:var(--sub)}.qq-cond small.qq-cf{color:#B5432F;font-weight:800}.qq-cond.shake{animation:qqshake .35s}@keyframes qqshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -1266,7 +1267,7 @@ select.ms-lk.add{border:1.5px dashed #CFC6B5;color:var(--sub);font:inherit;font-
 /* ───────── 定数 ───────── */
 
 // アプリの版。新しいものを置いたら変える。接続タブに出るので、届いたか確かめられる
-const APP_VERSION = "2026-12-22 r176";
+const APP_VERSION = "2026-12-22 r177";
 
 const TASKS_PATH = "roadmap/tasks.json";
 const SETTINGS_PATH = "roadmap/settings.json";
@@ -1655,8 +1656,7 @@ function cfgOf(settings, name){
     kind: TKINDS.some(k => k[0] === s.kind) ? s.kind : (s.nodo ? "nodo" : String(s.trigger || "").trim() ? "trigger" : "normal"),
     trigger: (s.kind && s.kind !== "trigger") ? "" : String(s.trigger || "").trim(),   // きっかけ(これが起きたらやる)。付けたタスクは時刻表に置かない
     timeBy: String(s.timeBy || "").trim(),     // 時刻は、このタスクで決める(その日に決めた時刻だけで置く)
-    cond: String(s.cond || "").trim(),        // r176 タスク条件(自由に書く)。完了にするときに出して、守れたかを決める
-    condFail: ["skip", "half", "mark"].includes(s.condFail) ? s.condFail : "skip",   // 守れなかったとき:やらなかったことに/質を半分/印だけ
+    cond: String(s.cond || "").trim(),        // r177 タスク条件:自由に書くメモ(守れなかったときのことも一緒に)。付けるときは自分で決める。アプリは判定しない
     keystone: !!s.keystone,                    // 要石:終わっていないと、ほかのタスクにも影が落ちるタスク(統治の安寧で使う)
     nodo: s.kind ? s.kind === "nodo" : !!s.nodo,   // しないタスク(「〇〇をしない」)。時刻表には置かず、区切りごとに自分でチェックする
     always: s.kind === "always",                   // ずっとやるタスク。しないタスクと同じく、区切りごとに「できた」「できなかった」を押す
@@ -1964,7 +1964,6 @@ async function npCommit(){
   const patch = { check: "完了", nv: v, nvs: nvs.length ? nvs : null, ng: g || null };
   if (au && au.min > 0 && !b.seconds) patch.seconds = au.min * 60;
   if (m.what === "act" && g) { const r = v / g; patch.ratio = qqRound(Math.min(1, r) * 100); patch.qty = qqRound(r * 50); patch.qual = b.qual != null ? b.qual : 50; patch.quality = qqRound(1 + patch.qual * 0.08); patch.did = v; }
-  if (!condPatch(t, q, patch)) return;
   state.qq = null;
   await commitAppLog(day, () => setAppRecord(day, id, patch));
   const u = msUnit(c, t);
@@ -3115,40 +3114,11 @@ function qqTimeHtml(t, q, id){
   return '<div class="qq-sl qq-tm"><div class="qq-lh"><b>' + (id ? esc(t.def.name) : "かかった時間") + '</b></div><div class="qq-tmr"><input type="number" inputmode="numeric" min="1" step="1" data-qq-min="' + (id || "") + '" value="' + (v != null ? v : "") + '"><span>分</span>' +
     (since != null ? '<button type="button" data-qq-since="' + since + '">前のタスクを済ませてから ' + since + "分</button>" : "") + "</div></div>";
 }
-/* ───────── r176 タスク条件 ─────────
-   自由に書く。完了にするとき、その条件を出して「守れた/守れなかった」を決める(決めるまで完了にならない)。
-   書いた中に時刻の範囲(5:00〜9:00・5時〜9時・9時まで・17時以降)があれば、終えた時刻(今)で自動で決める(変えられる)。
-   守れなかったとき:やらなかったことにする(不実行)/完了にして質を半分/完了にして印だけ */
-const COND_FAIL = { skip: "やらなかったことにする", half: "完了・質を半分", mark: "完了・印だけ" };
-function condWin(text){
-  const T = "(\\d{1,2})(?:[:：](\\d{2})|時(?:(\\d{1,2})分|(半))?)", mm = (h, a, b, hf) => (+h) * 60 + (a ? +a : b ? +b : hf ? 30 : 0), x = String(text || "").replace(/[０-９]/g, d => String.fromCharCode(d.charCodeAt(0) - 0xFEE0));
-  let m = new RegExp(T + "\\s*(?:[~〜～\\-－ー]|から|より)\\s*" + T).exec(x); if (m) return { start: mm(m[1], m[2], m[3], m[4]), end: mm(m[5], m[6], m[7], m[8]) };
-  m = new RegExp(T + "\\s*(?:まで|までに|より前)").exec(x); if (m) return { start: null, end: mm(m[1], m[2], m[3], m[4]) };
-  m = new RegExp(T + "\\s*(?:以降|から|より後|過ぎ)").exec(x); if (m) return { start: mm(m[1], m[2], m[3], m[4]), end: null };
-  return null;
-}
-// 終えた時刻:時刻で測るタスクは入れた時刻、今日の分は今。前の日の分はわからない
-function condAt(q){ if (q.tm) return toMin(q.tm); return q.day === taskDay() ? toMin(nowHM()) : null; }
-function condAuto(t, q){ const c = cfgOf(state.settings, t.def.name); if (!c.cond) return null; const w = condWin(c.cond), at = condAt(q); if (!w || at == null) return null;
-  const inW = v => (w.start == null || v >= w.start) && (w.end == null || v <= w.end), ok = inW(at) || (w.start != null && w.end != null && w.end < w.start && (at >= w.start || at <= w.end));
-  return ok ? "ok" : "ng"; }
-function condEff(t, q){ return q.cond || condAuto(t, q); }
-function condHtml(t, q){ const c = cfgOf(state.settings, t.def.name); if (!c.cond) return ""; const au = condAuto(t, q), eff = q.cond || au, at = condAt(q);
-  return '<div class="qq-cond' + (eff === "ng" ? " ng" : eff === "ok" ? " ok" : " need") + '"><div class="qq-ct"><i>条件</i><span>' + esc(c.cond) + "</span></div>" +
-    '<div class="qq-cseg"><button type="button" data-qq-cond="ok" aria-pressed="' + (eff === "ok") + '">守れた</button><button type="button" data-qq-cond="ng" aria-pressed="' + (eff === "ng") + '">守れなかった</button></div>' +
-    (au && !q.cond ? '<small>' + msHM(at) + " に終えた → 自動で決めた</small>" : eff ? "" : "<small>どちらかを選ぶと完了にできる</small>") +
-    (eff === "ng" ? '<small class="qq-cf">→ ' + COND_FAIL[c.condFail] + "</small>" : "") + "</div>"; }
-// 守れなかった・やらなかったことにする:量・質の欄は出さず、このボタンだけ
-const condSkipHtml = () => '<button type="button" class="qq-big qq-skip" data-qq-condskip><b>やらなかったことにする</b><span>条件を守れなかった</span></button>';
-async function condSkip(){ const q = state.qq; if (!q) return; const t = taskStates().find(x => x.def.id === q.id); if (!t) return; const day = q.day, id = q.id, b = (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || {});
-  state.qq = null; await commitAppLog(day, () => setAppRecord(day, id, { check: "不実行", cond: false }));
-  showToast("「" + t.def.name + "」は条件を守れなかったので、やらなかったことにしました", () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, cond: b.cond ?? null }))); qqRerender(); }
-// 完了にする前に:条件があれば、決まっているか・守れなかったときの付け方
-function condPatch(t, q, patch){ const c = cfgOf(state.settings, t.def.name); if (!c.cond) return true; const eff = condEff(t, q);
-  if (!eff) { const el = document.querySelector(".qq-cond"); if (el) { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); } return false; }
-  if (eff === "ok") { patch.cond = true; return true; }
-  if (c.condFail === "skip") { condSkip(); return false; }
-  patch.cond = false; if (c.condFail === "half" && patch.qual != null) { patch.qual = qqRound(patch.qual / 2); patch.quality = qqRound(1 + patch.qual * 0.08); } return true; }
+/* ───────── r177 タスク条件 ─────────
+   自由に書くメモ(条件も、守れなかったときどうするかも、一緒に書く)。アプリは判定しない。
+   付けるときに「条件」を押すと見られる(ふだんは閉じておく)。完了・不実行・質などは、いつもどおり自分で付ける */
+function condHtml(t, q){ const c = cfgOf(state.settings, t.def.name); if (!c.cond) return "";
+  return '<div class="qq-cond2' + (q.condOpen ? " on" : "") + '"><button type="button" data-qq-condopen aria-expanded="' + !!q.condOpen + '">条件 ' + (q.condOpen ? "▴" : "▾") + "</button>" + (q.condOpen ? '<div class="qq-ctx">' + esc(c.cond) + "</div>" : "") + "</div>"; }
 function qqHtml(t, where){
   const q = state.qq; if (!q || q.where !== where || (where !== "bulk" && q.id !== t.def.id)) return "";
   const x = '<button type="button" class="btn ghost sm" data-qq-x>やめる</button>';
@@ -3156,7 +3126,7 @@ function qqHtml(t, where){
     qqSlider("量", "qty", q.qty, ["0", "半分", "想定", "1.5倍", "2倍"]) + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"]) +
     (() => { const ts = q.ids.map(id => taskStates().find(x => x.def.id === id)).filter(t => t && t.def.assume && !qqInstant(t)); return ts.length ? '<p class="qq-an">かかった時間(それぞれ)</p>' + ts.map(t => qqTimeHtml(t, q, t.def.id)).join("") : ""; })() +
     '<div class="qq-b">' + x + "</div></div>";
-  if (q.np) return condHtml(t, q) + (condEff(t, q) === "ng" && cfgOf(state.settings, t.def.name).condFail === "skip" ? '<div class="qqp">' + condSkipHtml() + '<div class="qq-b"><button type="button" class="btn ghost sm" data-qq-x>やめる</button></div></div>' : npHtml(t, q));
+  if (q.np) return condHtml(t, q) + npHtml(t, q);
   const a = t.def.assume;
   if (!a) return '<div class="qqp"><p class="qq-h">このタスクの想定(50点になる状態)がまだありません。初めてのチェックの前に決めておくと、毎回同じ物差しで付けられます。</p><div class="qq-b"><button type="button" class="btn sm" data-qq-assume="' + esc(t.def.id) + '">想定を決める</button>' + x + "</div></div>";
   const num = +a.n > 0, unit = a.unit || "";
@@ -3172,8 +3142,7 @@ function qqHtml(t, where){
   const what = '<p class="qq-src">想定:' + (num ? (+a.n) + esc(unit) : esc(a.q50 || "ふつう")) + "(量)・" + esc(a.k50 || "ふつう") + "(質)" + (au ? "" : " ・ 時間を打つと完了") + (() => { const ts = qqTimeStats(t); return ts ? " ・ 時間の平均 " + ts.avg + "分(" + ts.n + "回)" : ""; })() + "</p>";
   const tog = '<button type="button" class="qq-diff" data-qq-open aria-expanded="' + !!q.open + '"><span>ずれたときだけ</span><u>量・質・時間を直す ' + (q.open ? "▴" : "▾") + "</u></button>";
   const fix = q.open ? qty + qqSlider("質", "qual", q.qual, ["0", "", "ふつう", "", "100"], an) + qqTimeHtml(t, q) + '<p class="qq-an">' + (inst ? "量と質を入れると完了になります(一瞬で済むタスクなので、時間は所要時間の " + qqSetMin(t) + "分で残します)。" : "量・質・かかった時間がそろうと完了になります。") + "</p>" : "";
-  const cf = cfgOf(state.settings, t.def.name), skipNow = cf.cond && condEff(t, q) === "ng" && cf.condFail === "skip";
-  return '<div class="qqp' + (tmOn && !q.tm ? " tm-need" : "") + '">' + condHtml(t, q) + tmF + (skipNow ? condSkipHtml() : big + what + tog + fix) + '<div class="qq-b">' + x + "</div></div>";
+  return '<div class="qqp' + (tmOn && !q.tm ? " tm-need" : "") + '">' + condHtml(t, q) + tmF + big + what + tog + fix + '<div class="qq-b">' + x + "</div></div>";
 }
 // 欄を開く。想定に数があれば、量は想定の数から始める
 function qqOpen(id, where, day){
@@ -3219,11 +3188,10 @@ async function qqMaybeCommit(){
   const patch = { check: "完了", qty, qual: q.qual, ratio, quality: qqRound(1 + q.qual * 0.08), seconds: sec, asis: q.asis ? true : null };
   if (num) patch.did = q.cnt;
   if (msTimeOn(t)) msApplyTime(t, q.day, q.tm, patch);
-  if (!condPatch(t, q, patch)) return;
   const day = q.day, id = q.id, b = Object.assign({}, (((state.appLogs[day.slice(0, 7)] || {})[day] || {})[id] || {}));
   state.qq = null;
   await commitAppLog(day, () => setAppRecord(day, id, patch));
-  showToast("「" + t.def.name + "」を" + (patch.cond === false ? "(条件外)" : "") + (q.asis ? "想定どおり" : (num ? q.cnt + (a.unit || "") : "量 " + Math.round(qty)) + "・質 " + q.qual) + "・" + Math.round(sec / 60) + "分 で完了にしました" + natGlowFor(t),
+  showToast("「" + t.def.name + "」を" + (q.asis ? "想定どおり" : (num ? q.cnt + (a.unit || "") : "量 " + Math.round(qty)) + "・質 " + q.qual) + "・" + Math.round(sec / 60) + "分 で完了にしました" + natGlowFor(t),
     () => commitAppLog(day, () => setAppRecord(day, id, { check: b.check || null, qty: b.qty ?? null, qual: b.qual ?? null, ratio: b.ratio ?? null, quality: b.quality ?? null, did: b.did ?? null, seconds: b.seconds ?? null, asis: b.asis ?? null, at: b.at ?? null, start: b.start ?? null, tgt: b.tgt ?? null, ts: b.ts ?? null })));
 }
 // 目盛りを指で触る・なぞる(画面は描き直さず、その目盛りだけ動かす。スクロールの位置も変えない)
@@ -3259,8 +3227,7 @@ async function qqMaybeCommit(){
     const ab = e.target.closest("[data-qq-asis]"); if (ab) { qqAsis(+ab.dataset.qqAsis); return; }
     if (e.target.closest("[data-qq-open]")) { state.qq.open = !state.qq.open; qqRerender(); return; }
     if (e.target.closest("[data-qq-moreok]")) { qqMaybeCommit(); return; }
-    const qc = e.target.closest("[data-qq-cond]"); if (qc) { state.qq.cond = qc.dataset.qqCond; qqRerender(); return; }
-    if (e.target.closest("[data-qq-condskip]")) { condSkip(); return; }
+    if (e.target.closest("[data-qq-condopen]")) { state.qq.condOpen = !state.qq.condOpen; qqRerender(); return; }
     const sn = e.target.closest("[data-qq-since]"); if (sn) { state.qq.min = +sn.dataset.qqSince; const i = sn.parentElement.querySelector("[data-qq-min]"); if (i) i.value = sn.dataset.qqSince; qqMaybeCommit(); return; }
   });
   // かかった時間:打つたびに覚え(描き直さない)、打ち終えたら完了にできるか見る
@@ -5573,10 +5540,8 @@ function sqKindHtml(t, c, sky, places){
       '<div class="sq-card"' + (k === "nodo" ? "" : ' style="grid-column:1/-1"') + "><h5>どれくらい(1日ぶん)" + udot + "</h5>" + dialHtml(c.min) + "</div></div>";
 }
 function sqCondHtml(t){
-  const c = cfgOf(state.settings, t.def.name), w = condWin(c.cond), hm = v => v == null ? "" : msHM(v);
-  return '<div class="sq-body"><div class="sq-cardx"><h5>このタスクを完了にしてよい条件</h5><textarea class="sq-condt" data-sq-k="cond" rows="4" placeholder="例:朝5:00〜9:00の間に入ったら達成。それより後は朝風呂ではない">' + esc(c.cond) + "</textarea>" +
-    (w ? '<p class="sq-hint2">⏱ ' + (w.start != null && w.end != null ? hm(w.start) + "〜" + hm(w.end) : w.end != null ? hm(w.end) + " まで" : hm(w.start) + " 以降") + " は、終えた時刻で自動で決める</p>" : c.cond ? '<p class="sq-hint2">完了にするとき、守れたかを自分で選ぶ</p>' : "") + "</div>" +
-    '<div class="sq-cardx"><h5>守れなかったら</h5><div class="sq-cfail">' + Object.entries(COND_FAIL).map(([k, l]) => '<button type="button" data-sq-set="condFail" data-v="' + k + '" aria-pressed="' + (c.condFail === k) + '">' + l + "</button>").join("") + "</div></div>" +
+  const c = cfgOf(state.settings, t.def.name);
+  return '<div class="sq-body"><div class="sq-cardx"><h5>条件</h5><textarea class="sq-condt" data-sq-k="cond" rows="7" placeholder="思ったまま書く。守れなかったときのことも。&#10;例:朝5〜9時に入ったら完了。9時すぎは質を半分にする。昼に入ったら不実行">' + esc(c.cond) + "</textarea></div>" +
     (c.cond ? '<button type="button" class="linkx" data-sq-condclr style="margin:.4rem 0 0;color:var(--shu)">条件をなくす</button>' : "") + "</div>";
 }
 function sqTopHtml(t, strip, dates){
@@ -5588,7 +5553,7 @@ function sqTopHtml(t, strip, dates){
   const places = (s.places || []).map((p, i) => { const col = PLACE_COL[i % PLACE_COL.length]; return '<button type="button" class="sq-pl' + (c.configured && c.place === p ? " on" : "") + '" style="--pc:' + col + '" data-sq-place="' + esc(p) + '"><i>' + (PLACE_IC[p] ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + PLACE_IC[p] + "</svg>" : esc(p.slice(0, 1))) + "</i>" + esc(p) + "</button>"; }).join("");
   return sqBand(t, true) + '<div class="sq-body"><div class="strip sq-strip">' + strip + '</div><div class="strip-d sq-strip-d">' + dates + "</div>" +
     sqKindHtml(t, c, sky, places) +
-    (c.cond ? '<button type="button" class="sq-cond" data-sq-pane="cond"><i>条件</i><span>' + esc(c.cond) + "</span><em>守れなかったら:" + COND_FAIL[c.condFail] + "</em></button>" : '<button type="button" class="sq-cond add" data-sq-pane="cond">＋ 条件</button>') +
+    (c.cond ? '<button type="button" class="sq-cond" data-sq-pane="cond"><i>条件</i><span>' + esc(c.cond) + "</span></button>" : '<button type="button" class="sq-cond add" data-sq-pane="cond">＋ 条件</button>') +
     '<div class="sq-doors"><button type="button" class="sq-door" data-sq-pane="build"><i>' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></i>組み立て</button>' +
       '<button type="button" class="sq-door" data-sq-pane="assume"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M12 18V6"/><path d="M8 10l4-4 4 4"/></svg></i>想定' + (t.def.assume ? "" : '<span class="udot" title="まだ"></span>') + "</button>" +
       '<button type="button" class="sq-door" data-sq-pane="state"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i>状況・中身</button>' +
@@ -5610,7 +5575,7 @@ function histSnap(t){
   put("どれくらい", c.configured ? hsMin(c.min) : ""); put("場所", c.configured ? c.place : ""); put("ふさがる器官", c.configured ? c.organs : []);
   put("固定の時刻", c.fixed); put("このタスクだけの枠", hsRange(c.winStart, c.winEnd)); put("時刻を決めるタスク", c.timeBy);
   put("価値", c.priority ? (c.priority > 0 ? "+" : "") + c.priority : ""); put("集中の型", c.mode); put("この後に続ける", c.next);
-  put("ながら", c.nagara ? HS_NAG[c.nagara] : ""); put("一緒にやりたい", c.pair); put("一緒にしない", c.avoid); put("要石", c.keystone ? "あり" : ""); put("条件", c.cond); put("守れなかったら", c.cond ? COND_FAIL[c.condFail] : "");
+  put("ながら", c.nagara ? HS_NAG[c.nagara] : ""); put("一緒にやりたい", c.pair); put("一緒にしない", c.avoid); put("要石", c.keystone ? "あり" : ""); put("条件", c.cond);
   if (c.kind === "trigger") { put("きっかけ", c.trigger); if (!tgNumOn(c)) put("1日に来る回数", c.trigN ? c.trigN + "回" : "決まっていない"); put("呼び名", c.trigNames); }
   if (c.kind === "nodo" || c.kind === "always") { put(c.kind === "nodo" ? "守る時間" : "意識する時間", hsRange(c.avStart, c.avEnd)); put("区切り", c.avSeg); put("代わりに", c.instead); }
   if (c.kind === "normal" || tgNumOn(c)) {
