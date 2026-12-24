@@ -354,8 +354,11 @@ function item(x, y, latex, c, f){
   m.style.left = x + "px"; m.style.top = y + "px"; m.style.setProperty("--c", c || col); m.style.fontSize = (f || fs) + "px";
   world.appendChild(m); m.value = latex; bindItem(m); return m;
 }
+/* スマホでキーボードを出す:MathLive は指でさわる端末だと、受け口を inputmode="none"(キーボードを出さない)にしてしまう。
+   自分の数式キーボードは使わない(manual)ので、ふつうのキーボードが出るように text に戻す */
+function kbOn(mf){ const k = mf && mf.shadowRoot && mf.shadowRoot.querySelector(".ML__keyboard-sink"); if (k && k.getAttribute("inputmode") !== "text") k.setAttribute("inputmode", "text"); return k; }
 function focusEd(){   // MathLive の focus() は欄を動かした直後だと少し遅れる。中の受け口に直接入れて、打った瞬間から受け取る
-  ED.focus(); const k = ED.shadowRoot && ED.shadowRoot.querySelector(".ML__keyboard-sink");
+  kbOn(ED); ED.focus(); const k = kbOn(ED);
   if (k && ED.shadowRoot.activeElement !== k) k.focus({ preventScroll: true });
 }
 function placeEd(x, y, latex, c, f){
@@ -1129,7 +1132,7 @@ function openEd(key, keep){
   const del = key === "new" ? "" : `<button class="rd" data-x="del">${s ? (symOf(s).off ? "使う" : "使わない") : "消す"}</button>`;
   slot.innerHTML = `<div class="edc"><math-field id="ef"></math-field><div class="r"><input id="efa" value="${esc(a)}" placeholder="略語" spellcheck="false"><button data-x="ph" title="空欄を入れる">□</button></div>
     <div class="r"><button class="go" data-x="ok">決める</button>${back}${del}<span style="flex:1"></span><button data-x="close" aria-label="閉じる">×</button></div></div>`;
-  EF = document.getElementById("ef"); EF.mathVirtualKeyboardPolicy = "manual"; EF.smartFence = true;
+  EF = document.getElementById("ef"); EF.mathVirtualKeyboardPolicy = "manual"; EF.smartFence = true; EF.addEventListener("pointerdown", () => kbOn(EF), true); EF.addEventListener("focusin", () => kbOn(EF));
   EF.value = l.replace(/#\?/g, "\\placeholder{}");
   if (ED) EF.inlineShortcuts = ED.inlineShortcuts;
   EF.addEventListener("input", () => { ed.l = EF.value.replace(/\\placeholder\{\}/g, "#?"); });
